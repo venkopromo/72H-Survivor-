@@ -38,12 +38,11 @@ body{
   background-attachment:fixed;
   color:var(--tx);
   font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
-  padding-bottom:108px;
+  padding-bottom:112px;
 }
 button,input,select,textarea{font-family:inherit}
 :focus-visible{outline:2px solid var(--org);outline-offset:2px}
 
-/* HEADER */
 .hdr{
   position:sticky;top:0;z-index:1000;
   background:rgba(9,13,16,0.93);
@@ -83,7 +82,6 @@ button,input,select,textarea{font-family:inherit}
 }
 .lang-toggle button.on{background:var(--org);color:#fff}
 
-/* CARDS & PROGRESS */
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -110,7 +108,6 @@ button,input,select,textarea{font-family:inherit}
 .bar{height:9px;background:rgba(0,0,0,.65);border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--org),#f59e0b,var(--ol));transition:width .35s ease}
 
-/* BUTTONS */
 .btn{
   background:var(--card2);border:1px solid var(--line);color:#fff;
   border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;
@@ -124,7 +121,6 @@ button,input,select,textarea{font-family:inherit}
 .btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
 .link{background:none;border:0;color:var(--org);font-size:12px;font-weight:700;cursor:pointer;padding:0}
 
-/* ROTATION & BAGS */
 .rot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .big{font-weight:900;font-size:16px;color:#fff;margin-top:2px}
 .big.red{color:var(--red)}
@@ -137,7 +133,6 @@ button,input,select,textarea{font-family:inherit}
 .seg small{font:10.5px var(--mono)}
 .seg.on{background:rgba(249,115,22,.18);border-color:var(--org);color:#fff;box-shadow:0 4px 14px rgba(249,115,22,0.15)}
 
-/* CHIPS & SEARCH */
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{
@@ -154,7 +149,6 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--org)}
 textarea{font:13px/1.5 var(--mono);resize:vertical}
 
-/* CHECKLIST ITEMS & SHOP LINKS */
 .list{display:grid;gap:9px}
 .item{
   display:flex;align-items:flex-start;gap:11px;
@@ -184,13 +178,13 @@ textarea{font:13px/1.5 var(--mono);resize:vertical}
   transition:all .15s ease;
 }
 .shop-link:hover{background:rgba(56,189,248,0.22);border-color:var(--sky);color:#fff}
-.shop-link.outdoor{background:rgba(249,115,22,0.12);color:#fdba74;border-color:rgba(249,115,22,0.35)}
-.shop-link.pet{background:rgba(132,204,22,0.12);color:#bef264;border-color:rgba(132,204,22,0.35)}
-.shop-link.pharma{background:rgba(244,63,94,0.12);color:#fda4af;border-color:rgba(244,63,94,0.35)}
+.shop-link.outdoor{background:rgba(249,115,22,0.12);color:#fdba74;border:1px solid rgba(249,115,22,0.35)}
+.shop-link.pet{background:rgba(132,204,22,0.12);color:#bef264;border:1px solid rgba(132,204,22,0.35)}
+.shop-link.pharma{background:rgba(244,63,94,0.12);color:#fda4af;border:1px solid rgba(244,63,94,0.35)}
 .del{background:none;border:0;color:var(--mu);font-size:16px;padding:4px 6px;cursor:pointer}
 .del:hover{color:var(--red)}
 
-/* REAL LEAFLET + GEOJSON EUROPE MAP */
+/* LEAFLET MAP + GEOJSON EUROPE MAP */
 .map-box{
   position:relative;width:100%;height:400px;
   background:#09131d;border:1.5px solid var(--line);
@@ -244,9 +238,7 @@ textarea{font:13px/1.5 var(--mono);resize:vertical}
 }
 .city-tooltip::before{display:none !important}
 
-.nav-metrics{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-}
+.nav-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .metric-tile{
   background:rgba(0,0,0,0.42);border:1px solid var(--line);
   border-radius:12px;padding:9px;text-align:center;
@@ -259,6 +251,72 @@ textarea{font:13px/1.5 var(--mono);resize:vertical}
 }
 .place-card.active{border-color:var(--org);background:rgba(249,115,22,0.08)}
 .cc-tag{font:800 10px var(--mono);padding:2px 6px;border-radius:5px;background:rgba(56,189,248,0.16);color:var(--sky);border:1px solid rgba(56,189,248,0.35)}
+
+/* TACTICAL & CASUALTY PROTOCOL TAB */
+.subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.subtab{
+  background:var(--card);border:1.5px solid var(--line);color:var(--mu);
+  border-radius:12px;padding:9px 6px;font-size:11.5px;font-weight:800;
+  cursor:pointer;text-align:center;transition:all .15s ease;
+}
+.subtab.on{background:rgba(249,115,22,0.18);border-color:var(--org);color:#fff}
+
+.proto-banner{
+  border-radius:14px;padding:12px 14px;display:grid;gap:4px;
+  border:1.5px solid rgba(132,204,22,0.5);background:rgba(20,83,45,0.28);
+}
+.proto-banner.warn-amber{
+  border-color:rgba(250,204,21,0.55);background:rgba(113,63,18,0.32);
+}
+.proto-banner.danger-red{
+  border-color:rgba(239,68,68,0.6);background:rgba(127,29,29,0.35);
+}
+.proto-banner h3{margin:0;font-size:16.5px;color:#fff;font-weight:900}
+.proto-banner p{margin:0;font-size:12.5px;color:#e2e8f0}
+
+.step-card{
+  background:rgba(0,0,0,0.42);border:1px solid var(--line);
+  border-radius:15px;padding:12px;display:grid;gap:6px;
+}
+.step-hdr{display:flex;align-items:center;gap:10px}
+.step-ico{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  display:grid;place-items:center;font-size:20px;font-weight:900;
+  background:rgba(249,115,22,0.14);border:1.5px solid rgba(249,115,22,0.4);
+}
+.step-ico.grn{background:rgba(132,204,22,0.15);border-color:rgba(132,204,22,0.5)}
+.step-ico.red{background:rgba(239,68,68,0.18);border-color:rgba(239,68,68,0.55)}
+.step-ico.blu{background:rgba(56,189,248,0.15);border-color:rgba(56,189,248,0.45)}
+.go-pill{
+  margin-left:auto;background:#eab308;color:#090d10;border:2px solid #ef4444;
+  border-radius:10px;padding:4px 9px;font:900 11px var(--mono);white-space:nowrap;
+}
+.bullet-list{margin:4px 0 0;padding-left:18px;display:grid;gap:4px;font-size:13px;color:#e2e8f0}
+
+.triage-grid{display:grid;gap:8px}
+.triage-row{
+  background:rgba(0,0,0,0.42);border:1px solid var(--line);
+  border-radius:14px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.p-badge{
+  min-width:72px;text-align:center;border-radius:11px;padding:7px 8px;
+  font-family:var(--mono);font-weight:900;line-height:1.15;flex:none;
+}
+.p-badge.p3{background:rgba(22,163,74,0.22);border:1.5px solid #22c55e;color:#86efac}
+.p-badge.p1{background:rgba(220,38,38,0.25);border:1.5px solid #ef4444;color:#fca5a5}
+.p-badge.p2{background:rgba(234,179,8,0.22);border:1.5px solid #eab308;color:#fde047}
+.p-badge.blk{background:rgba(71,85,105,0.35);border:1.5px solid #94a3b8;color:#e2e8f0}
+
+.item-banner{
+  border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(30,58,138,0.42);border:1.5px solid rgba(96,165,250,0.5);
+}
+.item-banner.susp{background:rgba(127,29,29,0.42);border-color:rgba(248,113,113,0.6)}
+.do-not-touch{
+  background:rgba(239,68,68,0.16);border:1.5px solid rgba(239,68,68,0.5);
+  color:#fecaca;border-radius:12px;padding:10px 12px;font-weight:900;font-size:13.5px;
+  display:flex;align-items:center;gap:8px;
+}
 
 /* PHONE APPS & LINKS TAB */
 .app-card{
@@ -298,23 +356,22 @@ textarea{font:13px/1.5 var(--mono);resize:vertical}
 .tag{font:700 10px var(--mono);color:var(--org);background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:6px;padding:3px 6px}
 .note{background:rgba(0,0,0,.35);border:1px solid rgba(36,48,60,.7);border-radius:12px;padding:10px;margin:0}
 
-/* BOTTOM NAV (4 TABS) */
+/* BOTTOM NAV (5 TABS) */
 .bnav{
   position:fixed;left:0;right:0;bottom:0;z-index:1000;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
-  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
   background:rgba(9,13,16,.97);backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
 }
 .bnav button{
-  padding:9px 4px;border-radius:12px;background:var(--card);
+  padding:8px 2px;border-radius:12px;background:var(--card);
   border:1px solid var(--line);color:var(--mu);
-  font-weight:800;font-size:11.5px;cursor:pointer;
+  font-weight:800;font-size:10.5px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:2px;
 }
 .bnav button.on{border-color:var(--org);color:#fff;background:rgba(249,115,22,.22)}
 
-/* DIALOGS & LIGHT */
 dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(92vw,420px)}
 dialog::backdrop{background:rgba(0,0,0,.72)}
 dialog h3{margin:0 0 12px;color:#fff;font-size:16px}
@@ -343,7 +400,7 @@ dialog p{margin:0 0 16px}
           <div class="title"><span id="ui-app-title">72Ч ОЦЕЛЯВАНЕ</span> <span class="pill">2+1 🐕</span></div>
           <div class="sub">
             <span id="ui-app-sub">2 ВЪЗРАСТНИ + ЧИХУАХУА</span>
-            <span class="offline-dot" id="ui-offline-badge">● 100% OFFLINE</span>
+            <span class="offline-dot" id="ui-offline-badge">● 100% ОФЛАЙН</span>
           </div>
         </div>
       </div>
@@ -418,7 +475,6 @@ dialog p{margin:0 0 16px}
         Детайлна карта с автоматично офлайн кеширане и вградени географски контури на Европа. Работи и без интернет/GPS: изчислява азимут в градуси, посока и разстояние.
       </p>
 
-      <!-- Route Planner -->
       <div class="grid2">
         <div>
           <label class="lbl" id="ui-from-lbl">От точка (Старт)</label>
@@ -432,7 +488,7 @@ dialog p{margin:0 0 16px}
 
       <div class="nav-metrics">
         <div class="metric-tile">
-          <small id="ui-m-dist">Права / Път</small>
+          <small id="ui-m-dist">Права / Път (~)</small>
           <b id="nav-dist" class="org">—</b>
         </div>
         <div class="metric-tile">
@@ -445,10 +501,9 @@ dialog p{margin:0 0 16px}
         </div>
       </div>
 
-      <!-- Interactive Leaflet + GeoJSON Map -->
       <div class="map-box" id="mapBox">
         <div class="map-hud">
-          <div class="map-pill" id="mapHudInfo">CZ → BG • 44 NODES</div>
+          <div class="map-pill" id="mapHudInfo">CZ → BG · 44 NODES</div>
           <div class="map-pill" id="gpsStatus">GPS: OFF (MANUAL)</div>
         </div>
         <div id="leafletMap"></div>
@@ -459,11 +514,9 @@ dialog p{margin:0 0 16px}
         </div>
       </div>
 
-      <!-- Selected Destination Intel Card -->
       <div id="destIntel" class="card" style="background:rgba(0,0,0,0.45);padding:12px"></div>
     </div>
 
-    <!-- Searchable Offline Gazetteer of Europe -->
     <div class="card stack">
       <div class="row">
         <b id="ui-gaz-title">📍 Справочник: Градове, Проходи и Граници</b>
@@ -474,14 +527,35 @@ dialog p{margin:0 0 16px}
     </div>
   </section>
 
-  <!-- TAB 3: STORES & OFFLINE APPS -->
+  <!-- TAB 3: TACTICAL & CASUALTY PROTOCOL -->
+  <section id="v-proto" class="view">
+    <div class="card stack">
+      <div class="row">
+        <div>
+          <div class="lbl org" id="ui-proto-badge">🛡 ТАКТИЧЕСКИ ПРОТОКОЛ & ПЪРВА ПОМОЩ</div>
+          <b style="font-size:16px;color:#fff" id="ui-proto-title">Контрол, Триеж, Инциденти и Пострадали</b>
+        </div>
+        <span class="tag">BG / EN</span>
+      </div>
+
+      <div class="subtabs" role="tablist">
+        <button class="subtab on" id="sub-scene" onclick="setProtoSub('scene')">🚨 <span id="ui-sub-scene">Сцена & Скриване</span></button>
+        <button class="subtab" id="sub-items" onclick="setProtoSub('items')">🎒 <span id="ui-sub-items">Предмети</span></button>
+        <button class="subtab" id="sub-med" onclick="setProtoSub('med')">🩺 <span id="ui-sub-med">Триеж & Помощ</span></button>
+      </div>
+
+      <div id="proto-body" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: STORES & OFFLINE APPS -->
   <section id="v-gear" class="view">
     <div class="card stack">
       <div>
         <div class="lbl org" id="ui-shops-lbl">🛒 Къде да купим екипировката</div>
         <b style="font-size:16px;color:#fff" id="ui-shops-title">Проверени магазини (CZ / BG / EU)</b>
       </div>
-      <p class="muted sm" style="margin:0" id="ui-shops-desc">Директни линкове към надеждни магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.</p>
+      <p class="muted sm" style="margin:0" id="ui-shops-desc">Директни линкове към магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.</p>
       <div class="store-grid" id="storeGrid"></div>
     </div>
 
@@ -495,7 +569,7 @@ dialog p{margin:0 0 16px}
     </div>
   </section>
 
-  <!-- TAB 4: EMERGENCY TOOLS -->
+  <!-- TAB 5: EMERGENCY TOOLS -->
   <section id="v-em" class="view">
     <div class="card alert">
       <div>
@@ -537,7 +611,8 @@ dialog p{margin:0 0 16px}
 
 <nav class="bnav">
   <button id="tab-list" class="on" onclick="tab('list')"><span>📋</span><span id="ui-nav-list">Комплект</span></button>
-  <button id="tab-map" onclick="tab('map')"><span>🗺️</span><span id="ui-nav-map">Карти Европа</span></button>
+  <button id="tab-map" onclick="tab('map')"><span>🗺️</span><span id="ui-nav-map">Карти</span></button>
+  <button id="tab-proto" onclick="tab('proto')"><span>🩺</span><span id="ui-nav-proto">Протокол</span></button>
   <button id="tab-gear" onclick="tab('gear')"><span>🛒</span><span id="ui-nav-gear">Магазини</span></button>
   <button id="tab-em" onclick="tab('em')"><span>🚨</span><span id="ui-nav-em">Авариен</span></button>
 </nav>
@@ -693,8 +768,11 @@ const I18N = {
     radioNote: "🕐 <b>Батерии:</b> включвайте радиостанциите на всеки кръгъл час за 5 минути, ако сте разделени.",
     notesTitle: "📓 Авариен бележник (офлайн)",
     notesSaved: "ЗАПАЗЕНО",
-    notesPh: "• Микрочип № на чихуахуато: …\n• Сборен пункт при евакуация: …\n• Телефони на близки и денонощен ветеринар: …\n• Кръвни групи и алергии: …",
-    navList: "Комплект", navMap: "Карти Европа", navGear: "Магазини", navEm: "Авариен",
+    notesPh: "• Микрочип № на чихуахуато: …
+• Сборен пункт при евакуация: …
+• Телефони на близки и денонощен ветеринар: …
+• Кръвни групи и алергии: …",
+    navList: "Комплект", navMap: "Карти", navProto: "Протокол", navGear: "Магазини", navEm: "Авариен",
     dlgAddTitle: "Нов артикул",
     phName: "Име (напр. Батерии AA)",
     phNote: "Бележка (по желание)",
@@ -775,8 +853,11 @@ const I18N = {
     radioNote: "🕐 <b>Battery saving:</b> turn radios on at the top of every hour for 5 minutes if separated.",
     notesTitle: "📓 Emergency Notebook (Offline)",
     notesSaved: "SAVED",
-    notesPh: "• Chihuahua microchip #: …\n• Evacuation rally point: …\n• Family & 24/7 vet phone numbers: …\n• Blood types & allergies: …",
-    navList: "Kit", navMap: "Europe Map", navGear: "Stores", navEm: "Emergency",
+    notesPh: "• Chihuahua microchip #: …
+• Evacuation rally point: …
+• Family & 24/7 vet phone numbers: …
+• Blood types & allergies: …",
+    navList: "Kit", navMap: "Maps", navProto: "Protocol", navGear: "Stores", navEm: "Emergency",
     dlgAddTitle: "New Item",
     phName: "Item name (e.g. AA Batteries)",
     phNote: "Note (optional)",
@@ -803,6 +884,268 @@ const I18N = {
     ]
   }
 };
+
+const PROTOCOL_DATA = {
+  bg: {
+    protoBadge: "🛡 ТАКТИЧЕСКИ ПРОТОКОЛ & ПЪРВА ПОМОЩ",
+    protoTitle: "Контрол, Триеж, Инциденти и Пострадали",
+    subScene: "Сцена & Скриване",
+    subItems: "Предмети",
+    subMed: "Триеж & Помощ",
+    sceneBannerTitle: "CONTROL then ACT — КОНТРОЛИРАЙ, ПОСЛЕ ДЕЙСТВАЙ",
+    sceneBannerSub: "Овладей обстановката на мястото на инцидента преди оказване на помощ.",
+    sceneSteps: [
+      { ico: "⚠️", cls: "", tag: "СТЪПКА 1", title: "Consider — Лична безопасност на първо място", text: "Винаги мисли за собствената си безопасност през цялото време." },
+      { ico: "👁️", cls: "", tag: "GO →", title: "Be alert — Бъди нащрек за други опасности", bullets: ["Огнестрелно оръжие или нож", "Подозрителен предмет / раница"] },
+      { ico: "🛑", cls: "red", tag: "БЕЗОПАСНОСТ", title: "Control — Ограничавай достъпа само ако е безопасно", bullets: ["Възможни са последващи атаки с превозни средства"] },
+      { ico: "🆘", cls: "grn", tag: "ЕВАКУАЦИЯ", title: "Free — Освободи пострадалите от опасност", text: "Изведи ранените от зоната на пряка заплаха, ако е безопасно." },
+      { ico: "👥", cls: "blu", tag: "ЕКИП", title: "Use — Използвай ефективно всички свидетели наблизо", text: "Разпределяй конкретни задачи на хората около теб." },
+      { ico: "🪑", cls: "grn", tag: "ОЦЕНКА →", title: "Hold — Събирай леко ранените (ходещи) на едно място", bullets: ["Дръж ходещите пострадали заедно", "Помоли други хора да помогнат при грижите за тях"] }
+    ],
+    hideBannerTitle: "ПРИ ЗАПЛАХА / НАПАДЕНИЕ — СКРИЙ СЕ И ЗАГЛУШИ ТЕЛЕФОНА",
+    hideBannerSub: "Ако има заплаха или опасност извън помещението — застани на прикритие, пази тишина и защити главата си.",
+    silentTitle: "SWITCH YOUR PHONE TO SILENT MODE — ВКЛЮЧИ БЕЗЗВУЧЕН РЕЖИМ",
+    silentText: "Изключи звука и вибрацията на телефона напълно, за да не разкриеш позицията си.",
+    hideSteps: [
+      { ico: "📦", cls: "", tag: "БАРИКАДА", title: "Укрепи укритието зад масивни предмети", text: "Използвай бюра, шкафове, столове и кашони като прикритие и извън пряката видимост през врати и прозорци." },
+      { ico: "🔇", cls: "red", tag: "ТИШИНА", title: "Безшумен режим на телефона", text: "Спри звънене, известия и аларма. Не говори на висок глас." },
+      { ico: "🙈", cls: "grn", tag: "ПОЗА ЗА ПРИКРИТИЕ", title: "Клекни / седни ниско до земята и защити главата", text: "Остани ниско зад твърдо прикритие, покрий главата и шията с ръце и дръж хората спокойни и тихи." },
+      { ico: "📱", cls: "blu", tag: "NEXT →", title: "Подай сигнал само когато е безопасно", text: "Когато е безопасно, уведоми полиция / спешни служби (112) тихо и кратко." }
+    ],
+    unattTitle: "Unattended Item — Безстопанствен предмет",
+    unattSub: "В охранявани обществени зони (мол, стадион, летище, гара, метро) има обучен персонал, който помага при съмнение.",
+    unattPlaces: ["🏬 Мол", "🏟️ Стадион", "✈️ Летище", "🚆 ЖП гара", "🚇 Метро"],
+    unattWhatTitle: "What to do — Какво да направиш",
+    unattWhat: ["Не се паникьосвай (Do not be alarmed)", "Попитай: „Това нечия чанта ли е?“ (Is this anyone's bag?)", "Ако никой не я потърси — подай сигнал"],
+    unattWhoTitle: "Who do you tell? — На кого да съобщиш",
+    unattWho: ["Служител на обекта (Member of staff)", "Охранител (Security officer)", "Полицейски служител (Police officer)"],
+    unattIfNoneTitle: "If you cannot find someone to tell — Ако няма персонал наблизо",
+    unattIfNone: ["Обади се на 112 (или 999 във Великобритания)", "При жп инцидент в UK: SMS на 61016 или 0800 40 50 40"],
+    unattSayTitle: "What to say? — Какво да кажеш при обаждане",
+    unattSay: ["Точно местоположение на чантата или предмета", "Кратко описание: размер, цвят и вид предмет"],
+    suspTitle: "Suspicious Item — Подозрителен предмет",
+    suspSub: "Признаци за подозрителна чанта: изглежда странно или не на място; прилича на взривно устройство; открита е след необичаен инцидент.",
+    doNotTouch: "🚫 DO NOT TOUCH — НЕ ПИПАЙ И НЕ ПРЕМЕСТВАЙ ПРЕДМЕТА",
+    suspWhat: ["Запази спокойствие и се отдалечи", "Прикани и околните да се отдалечат с теб", "Не спирай да снимаш видео или снимки"],
+    suspWho: ["Полицейски служител на място", "Обади се на 112 (или 999 във UK)"],
+    suspDangerTitle: "DANGER — ОПАСНОСТ: Ако прилича на бомба",
+    suspDangerText: "Незабавна евакуация (Evacuate NOW): запази спокойствие, отдалечи се и изведи околните, отиди на безопасно разстояние и тогава подай сигнал.",
+    triageBannerTitle: "TRIAGE — Кого да лекуваш първи (CONTROL then ACT)",
+    triageBannerSub: "Бърз триеж при множество пострадали (или проверка за единичен / последен ранен).",
+    triageRows: [
+      { code: "P3", cls: "p3", q: "Walking — Може ли да ходи?", ans: "ДА (YES)", action: "Насочи към зоната за леко ранени (ходещи)." },
+      { code: "P1", cls: "p1", q: "Severe Bleeding — Силен кръвоизлив?", ans: "ДА (YES)", action: "Pressure • Tourniquet • Packing (Директен натиск, турникет, тампониране на рана)." },
+      { code: "P1 / P2", cls: "p2", q: "Talking — Може ли да говори?", ans: "ДА → Провери за проникава рана (отпред или отзад)", action: "Проникава рана = P1 (Приоритет 1) · Без проникава рана = P2 (Приоритет 2)." },
+      { code: "P1", cls: "p1", q: "Breathing — Диша ли? (Отвори дихателен път)", ans: "ДА (YES)", action: "Place in Recovery Position — Постави в странично възстановително положение (P1)." },
+      { code: "NOT BR.", cls: "blk", q: "Not Breathing — Не диша", ans: "НЯМА ДИШАНЕ", action: "CPR само ако ресурсите позволяват. Постави във възстановително положение и премини към следващия пострадал." }
+    ],
+    treatBannerTitle: "Casualty Treatment — Ред за преглед и лечение на пострадал",
+    treatBannerSub: "Проверявай и лекувай пострадалия в този ред. Винаги пази собствената си безопасност!",
+    treatSteps: [
+      { ico: "🩸", cls: "red", tag: "1. GO →", title: "Severe Bleeding — Тежък кръвоизлив", text: "Незабавно овладей масивното кървене (натиск / тампониране / турникет)." },
+      { ico: "🗣️", cls: "grn", tag: "2. GO →", title: "Not Responding — Не реагира", text: "Провери съзнанието (виж/попитай дали е добре и реагира)." },
+      { ico: "🫁", cls: "grn", tag: "3. GO →", title: "Not Breathing — Не диша", text: "Отвори дихателния път, провери дишането и приложи помощ според протокола." },
+      { ico: "🧪", cls: "", tag: "4. GO →", title: "Acid Burns — Химически / киселинни изгаряния", text: "Осигури безопасност от химикала и обилно промивай засегнатия участък." },
+      { ico: "🔥", cls: "red", tag: "5. GO →", title: "Thermal Burns — Термични изгаряния", text: "Охлади термичното изгаряне и предпази раната от замърсяване." },
+      { ico: "🦴", cls: "", tag: "6. GO →", title: "Broken Bones — Счупени кости", text: "Ограничи движението и имобилизирай фрактурата при нужда." },
+      { ico: "☁️", cls: "blu", tag: "ENVIRONMENT →", title: "Environment — Среда и хипотермия", text: "Ако никое от горните не е налице, провери условията на средата или премини към следващия пострадал." },
+      { ico: "📋", cls: "grn", tag: "ATMIST →", title: "Handover — Предаване на информация (ATMIST)", text: "Подготви кратко предаване по ATMIST за екипа на спешна помощ и премини към следващия пострадал." }
+    ]
+  },
+  en: {
+    protoBadge: "🛡 TACTICAL & CASUALTY PROTOCOL",
+    protoTitle: "Control, Triage, Items & Casualty Care",
+    subScene: "Scene & Hide",
+    subItems: "Items",
+    subMed: "Triage & Care",
+    sceneBannerTitle: "CONTROL then ACT — CONTROL THE SCENE",
+    sceneBannerSub: "Stabilize and control the scene before taking further action.",
+    sceneSteps: [
+      { ico: "⚠️", cls: "", tag: "STEP 1", title: "Consider", text: "Personal safety at all times." },
+      { ico: "👁️", cls: "", tag: "GO →", title: "Be alert", bullets: ["For other hazards: gun or knife", "Suspicious item"] },
+      { ico: "🛑", cls: "red", tag: "CONTROL", title: "Control", bullets: ["Only control access if safe", "There may be further vehicle attacks"] },
+      { ico: "🆘", cls: "grn", tag: "RESCUE", title: "Free", text: "Free the injured from danger." },
+      { ico: "👥", cls: "blu", tag: "TEAM", title: "Use", text: "Use all bystanders effectively." },
+      { ico: "🪑", cls: "grn", tag: "ASSESS →", title: "Hold", bullets: ["Walking wounded together", "Ask others to help with treatment"] }
+    ],
+    hideBannerTitle: "IN AN ATTACK / THREAT — HIDE & SILENCE PHONE",
+    hideBannerSub: "Stay out of sight behind solid cover, keep quiet, and protect yourself.",
+    silentTitle: "SWITCH YOUR PHONE TO SILENT MODE",
+    silentText: "Turn off ringer and vibration completely so your phone does not give away your position.",
+    hideSteps: [
+      { ico: "📦", cls: "", tag: "COVER", title: "Barricade & Stay Out of Sight", text: "Use desks, cabinets, chairs, and boxes to block view and stay out of line of fire." },
+      { ico: "🔇", cls: "red", tag: "SILENT", title: "Switch Phone to Silent Mode", text: "Mute ringtones, alerts, and alarms immediately." },
+      { ico: "🙈", cls: "grn", tag: "PROTECT", title: "Stay Low & Cover Your Head", text: "Crouch or sit low behind cover, cover your head and neck, and stay quiet." },
+      { ico: "📱", cls: "blu", tag: "NEXT →", title: "Call Emergency Services When Safe", text: "Contact police / emergency services (112 / 999) quietly once safe to do so." }
+    ],
+    unattTitle: "Unattended Item",
+    unattSub: "These supervised public areas will have trained staff to help if you are concerned.",
+    unattPlaces: ["🏬 Mall", "🏟️ Stadium", "✈️ Airport", "🚆 Train Station", "🚇 Metro"],
+    unattWhatTitle: "What to do",
+    unattWhat: ["Do not be alarmed", "Ask “Is this anyone’s bag?”", "If no one claims it, report it"],
+    unattWhoTitle: "Who do you tell?",
+    unattWho: ["Member of staff", "Security officer", "Police officer"],
+    unattIfNoneTitle: "If you cannot find someone to tell",
+    unattIfNone: ["Call 999 or 112", "If on the rail network: Text 61016 or Call 0800 40 50 40"],
+    unattSayTitle: "What to say?",
+    unattSay: ["Location of the bag or item", "Brief description: size, colour, type"],
+    suspTitle: "Suspicious Item",
+    suspSub: "What makes this a suspicious bag? It appears odd or out of place/context; looks like a bomb; found after an unusual event/incident.",
+    doNotTouch: "🚫 DO NOT TOUCH",
+    suspWhat: ["Keep calm and move away", "Encourage others to follow", "Do not stop to film or take pictures"],
+    suspWho: ["A police officer", "Call 999 or 112"],
+    suspDangerTitle: "DANGER — If it looks like a bomb",
+    suspDangerText: "Evacuate NOW: keep calm and move away, tell others to move away, go to a safe area then report it.",
+    triageBannerTitle: "TRIAGE to decide who to treat first (CONTROL then ACT)",
+    triageBannerSub: "Check single or last casualty or prioritize multiple casualties in order.",
+    triageRows: [
+      { code: "P3", cls: "p3", q: "Walking", ans: "YES", action: "Priority 3 (Walking wounded)." },
+      { code: "P1", cls: "p1", q: "Severe Bleeding", ans: "YES", action: "Pressure • Tourniquet • Packing → Priority 1." },
+      { code: "P1 / P2", cls: "p2", q: "Talking", ans: "YES → Penetrating Injury (Front or Back)", action: "YES = Priority 1 (P1) · NO = Priority 2 (P2)." },
+      { code: "P1", cls: "p1", q: "Breathing (Open Airway if able)", ans: "YES", action: "Place in Recovery Position → Priority 1." },
+      { code: "NOT BR.", cls: "blk", q: "Not Breathing", ans: "NO", action: "CPR only if resources allow. Place in recovery position. Go to next casualty." }
+    ],
+    treatBannerTitle: "Casualty Treatment",
+    treatBannerSub: "Check and treat the casualty in this order. Always keep yourself safe.",
+    treatSteps: [
+      { ico: "🩸", cls: "red", tag: "1. GO →", title: "Severe Bleeding", text: "Control catastrophic / severe bleeding immediately." },
+      { ico: "🗣️", cls: "grn", tag: "2. GO →", title: "Not Responding", text: "Check responsiveness ('OK?')." },
+      { ico: "🫁", cls: "grn", tag: "3. GO →", title: "Not Breathing", text: "Open airway, check breathing, and act." },
+      { ico: "🧪", cls: "", tag: "4. GO →", title: "Acid Burns", text: "Treat chemical / acid burns safely." },
+      { ico: "🔥", cls: "red", tag: "5. GO →", title: "Thermal Burns", text: "Treat thermal burns." },
+      { ico: "🦴", cls: "", tag: "6. GO →", title: "Broken Bones", text: "Stabilize / splint broken bones." },
+      { ico: "☁️", cls: "blu", tag: "ENVIRONMENT →", title: "Environment", text: "If none of the above, check environment or go to next casualty." },
+      { ico: "📋", cls: "grn", tag: "ATMIST →", title: "Handover (ATMIST)", text: "Complete ATMIST handover and go to next casualty." }
+    ]
+  }
+};
+
+let activeProtoSub = 'scene';
+
+function setProtoSub(sub) {
+  activeProtoSub = sub;
+  ['scene','items','med'].forEach(k => $('sub-' + k).classList.toggle('on', k === sub));
+  renderProtocol();
+}
+
+function renderStepsHtml(steps) {
+  return steps.map(s => `
+    <div class="step-card">
+      <div class="step-hdr">
+        <div class="step-ico ${s.cls}">${s.ico}</div>
+        <div><b style="color:#fff;font-size:14px">${esc(s.title)}</b></div>
+        ${s.tag ? `<span class="go-pill">${esc(s.tag)}</span>` : ''}
+      </div>
+      ${s.text ? `<div class="sm" style="color:#cbd5e1">${esc(s.text)}</div>` : ''}
+      ${s.bullets ? `<ul class="bullet-list">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderProtocol() {
+  const lang = S.lang || 'bg';
+  const p = PROTOCOL_DATA[lang] || PROTOCOL_DATA.bg;
+  $('ui-proto-badge').textContent = p.protoBadge;
+  $('ui-proto-title').textContent = p.protoTitle;
+  $('ui-sub-scene').textContent = p.subScene;
+  $('ui-sub-items').textContent = p.subItems;
+  $('ui-sub-med').textContent = p.subMed;
+
+  const box = $('proto-body');
+  if (!box) return;
+
+  if (activeProtoSub === 'scene') {
+    box.innerHTML = `
+      <div class="proto-banner">
+        <h3>${esc(p.sceneBannerTitle)}</h3>
+        <p>${esc(p.sceneBannerSub)}</p>
+      </div>
+      <div class="stack">${renderStepsHtml(p.sceneSteps)}</div>
+      <div class="proto-banner warn-amber" style="margin-top:6px">
+        <h3>🔇 ${esc(p.silentTitle)}</h3>
+        <p>${esc(p.silentText)}</p>
+      </div>
+      <div class="proto-banner danger-red">
+        <h3>${esc(p.hideBannerTitle)}</h3>
+        <p>${esc(p.hideBannerSub)}</p>
+      </div>
+      <div class="stack">${renderStepsHtml(p.hideSteps)}</div>
+    `;
+  } else if (activeProtoSub === 'items') {
+    box.innerHTML = `
+      <div class="item-banner">
+        <div>
+          <b style="font-size:16px;color:#fff">🧳 ${esc(p.unattTitle)}</b>
+          <div class="sm" style="color:#dbeafe;margin-top:3px">${esc(p.unattSub)}</div>
+        </div>
+        <span class="go-pill">?</span>
+      </div>
+      <div class="shop-strip">${p.unattPlaces.map(pl => `<span class="shop-link">${esc(pl)}</span>`).join('')}</div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattWhatTitle)}</b>
+        <ul class="bullet-list">${p.unattWhat.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattWhoTitle)}</b>
+        <ul class="bullet-list">${p.unattWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattIfNoneTitle)}</b>
+        <ul class="bullet-list">${p.unattIfNone.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattSayTitle)}</b>
+        <ul class="bullet-list">${p.unattSay.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+
+      <div class="item-banner susp" style="margin-top:8px">
+        <div>
+          <b style="font-size:16px;color:#fff">🎒 ${esc(p.suspTitle)}</b>
+          <div class="sm" style="color:#fecaca;margin-top:3px">${esc(p.suspSub)}</div>
+        </div>
+        <span class="go-pill">GO →</span>
+      </div>
+      <div class="do-not-touch">${esc(p.doNotTouch)}</div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattWhatTitle)}</b>
+        <ul class="bullet-list">${p.suspWhat.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="step-card">
+        <b style="color:#fff">${esc(p.unattWhoTitle)}</b>
+        <ul class="bullet-list">${p.suspWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="proto-banner danger-red">
+        <h3>💣 ${esc(p.suspDangerTitle)}</h3>
+        <p>${esc(p.suspDangerText)}</p>
+      </div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="proto-banner warn-amber">
+        <h3>🚦 ${esc(p.triageBannerTitle)}</h3>
+        <p>${esc(p.triageBannerSub)}</p>
+      </div>
+      <div class="triage-grid">
+        ${p.triageRows.map(r => `
+          <div class="triage-row">
+            <div style="display:grid;gap:3px;flex:1">
+              <b style="color:#fff;font-size:14px">${esc(r.q)}</b>
+              <span class="mono sm org">${esc(r.ans)}</span>
+              <span class="sm" style="color:#cbd5e1">${esc(r.action)}</span>
+            </div>
+            <div class="p-badge ${r.cls}">${esc(r.code)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="proto-banner" style="margin-top:8px">
+        <h3>🩺 ${esc(p.treatBannerTitle)}</h3>
+        <p>${esc(p.treatBannerSub)}</p>
+      </div>
+      <div class="stack">${renderStepsHtml(p.treatSteps)}</div>
+    `;
+  }
+}
 
 const BASE = [
   [0,'bag1',
@@ -974,7 +1317,7 @@ const PHONE_APPS_DATA = [
   }
 ];
 
-const K = 'tac72v4_eu_realmap';
+const K = 'tac72v5_eu_proto';
 const S = {lang:'bg', ch:[], cu:[], rot:'', notes:'', fromId:'bilovec', toId:'ruse'};
 try { Object.assign(S, JSON.parse(localStorage.getItem(K)) || {}); } catch(e) {}
 if (!['bg','en'].includes(S.lang)) S.lang = 'bg';
@@ -988,9 +1331,7 @@ const t = () => I18N[S.lang] || I18N.bg;
 function getItems() {
   const lang = S.lang || 'bg';
   const baseMapped = BASE.map((b, i) => ({
-    id: 'i' + i,
-    cat: b[0],
-    bag: b[1],
+    id: 'i' + i, cat: b[0], bag: b[1],
     name: b[2][lang] || b[2].bg,
     note: b[3][lang] || b[3].bg,
     links: b[4] || []
@@ -1010,6 +1351,7 @@ function setLang(l) {
   updateNav();
   renderGazetteer();
   renderGearAndApps();
+  renderProtocol();
 }
 
 function applyI18n() {
@@ -1068,6 +1410,7 @@ function applyI18n() {
   $('notes').placeholder = d.notesPh;
   $('ui-nav-list').textContent = d.navList;
   $('ui-nav-map').textContent = d.navMap;
+  $('ui-nav-proto').textContent = d.navProto;
   $('ui-nav-gear').textContent = d.navGear;
   $('ui-nav-em').textContent = d.navEm;
   $('ui-dlg-add-title').textContent = d.dlgAddTitle;
@@ -1167,9 +1510,6 @@ function render(){
   $('rot-s').textContent = days <= 0 ? dObj.rotToday : dObj.rotAgo.replace('{d}', days);
 }
 
-/* =========================================================
-   REAL LEAFLET MAP + AUTO-CACHED TILES + OFFLINE GEOJSON
-   ========================================================= */
 let gpsOverride = null;
 let map = null;
 let tileLayers = {};
@@ -1456,7 +1796,7 @@ function exportBackup() {
 }
 
 function tab(name){
-  ['list','map','gear','em'].forEach(k => {
+  ['list','map','proto','gear','em'].forEach(k => {
     $('v-' + k).classList.toggle('on', k === name);
     $('tab-' + k).classList.toggle('on', k === name);
   });
@@ -1549,6 +1889,7 @@ populateMapSelects();
 updateNav();
 renderGazetteer();
 renderGearAndApps();
+renderProtocol();
 </script>
 </body>
 </html>

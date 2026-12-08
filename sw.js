@@ -1,11 +1,10 @@
-const CACHE_NAME = 'survival-72h-eu-v4';
+const CACHE_NAME = 'survival-72h-eu-v5';
 const TILE_CACHE = 'survival-72h-map-tiles-v1';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './europe-geo.json',
   './icon.svg',
   './icon-192.svg',
   './icon-512.svg',
