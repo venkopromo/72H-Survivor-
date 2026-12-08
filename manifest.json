@@ -1,0 +1,17 @@
+{
+  "name": "72H Оцеляване — Офлайн Комплект",
+  "short_name": "72H Оцеляване",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "description": "Офлайн 72-часов комплект за оцеляване с таймер, сценарии за кола, зима, домашни любимци и SOS режим.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

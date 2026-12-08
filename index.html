@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>72H Оцеляване — Офлайн Комплект & План</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 600;
+    }
+    .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .timer-val {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    .progress-wrap {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #10b981);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+    button {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.sec { background: #334155; color: var(--text); }
+    button.warn { background: var(--warn); color: #1c1917; }
+    button.danger { background: var(--danger); color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .add-box {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .add-box { grid-template-columns: 1fr; }
+      .timer-grid { grid-template-columns: 1fr; }
+    }
+    input, select, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .item:last-child { border-bottom: none; }
+    .item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .item.done span.txt {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .sos-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sos-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .sos-card strong { color: var(--warn); display: block; margin-bottom: 4px; }
+    textarea { width: 100%; min-height: 100px; resize: vertical; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🛡️ 72H Оцеляване</h1>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="status-pill" id="offlineBadge">100% Офлайн готовност</span>
+        <button id="installBtn" class="sec" style="display:none;padding:5px 10px;font-size:0.8rem;">Инсталирай App</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Timer & Readiness -->
+    <div class="card">
+      <div class="timer-grid">
+        <div>
+          <div class="muted">Обратно броене (72-часов кризисен прозорец)</div>
+          <div class="timer-val" id="timerDisplay">72:00:00</div>
+        </div>
+        <div class="btn-row">
+          <button id="startPauseBtn">Старт</button>
+          <button class="sec" id="resetTimerBtn">Нулиране</button>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="readinessBar"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;">
+        <span class="muted" id="readinessText">Готовност: 0%</span>
+        <span class="muted" id="countText">0 / 0 готови</span>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:1.15rem;">Контролен списък по сценарии</h2>
+      <div class="tabs" id="catTabs">
+        <button class="tab active" data-cat="Всички">Всички</button>
+        <button class="tab" data-cat="Базов 72ч">Базов 72ч</button>
+        <button class="tab" data-cat="Кола и път">🚗 Кола и път</button>
+        <button class="tab" data-cat="Зима и студ">❄️ Зима и студ</button>
+        <button class="tab" data-cat="Домашни любимци">🐾 Домашни любимци</button>
+        <button class="tab" data-cat="Документи и SOS">📄 Документи и SOS</button>
+      </div>
+
+      <div class="add-box">
+        <input type="text" id="newItemInput" placeholder="Добави свой артикул..." />
+        <select id="newItemCategory">
+          <option value="Базов 72ч">Базов 72ч</option>
+          <option value="Кола и път">Кола и път</option>
+          <option value="Зима и студ">Зима и студ</option>
+          <option value="Домашни любимци">Домашни любимци</option>
+          <option value="Документи и SOS">Документи и SOS</option>
+        </select>
+        <button id="addItemBtn">+ Добави</button>
+      </div>
+
+      <div id="checklistContainer"></div>
+    </div>
+
+    <!-- Emergency Notes & Backup -->
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">Спешен план, контакти и точка за среща</h2>
+      <textarea id="notesField" placeholder="Впиши: 1) Точка за среща извън града, 2) Телефони на близки (на хартия и тук), 3) Лекарства, кръвна група, номера на полици..."></textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="sec" id="exportBtn">⬇️ Запази резервно копие (.json)</button>
+        <button class="sec" id="importTriggerBtn">⬆️ Зареди копие</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+        <button class="warn" id="sosMorseBtn">🔦 SOS Светлинен сигнал (Екран)</button>
+        <button class="danger" id="resetAllBtn">Нулирай всичко</button>
+      </div>
+    </div>
+
+    <!-- Quick Survival Reference -->
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:1.15rem;">Бърз офлайн справочник (Правилото на 3-те)</h2>
+      <div class="sos-box">
+        <div class="sos-card">
+          <strong>3 минути без въздух</strong>
+          При дим или газ дишай ниско до земята през мокра кърпа.
+        </div>
+        <div class="sos-card">
+          <strong>3 часа без подслон</strong>
+          При студ пази сухи слоеве дрехи, изолация от земята и защита от вятър.
+        </div>
+        <div class="sos-card">
+          <strong>3 дни без вода</strong>
+          Минимум 3 литра на човек дневно. Не пий несигурна вода без преваряване или филтър.
+        </div>
+        <div class="sos-card">
+          <strong>Единен спешен номер: 112</strong>
+          Работи в целия ЕС (вкл. България и Чехия), дори без SIM карта или без баланс.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen SOS Flash Overlay -->
+  <div id="sosOverlay" style="display:none;position:fixed;inset:0;background:#000;z-index:999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;">
+    <div style="background:rgba(0,0,0,0.75);color:#fff;padding:16px 24px;border-radius:12px;">
+      <div style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">SOS МОРЗОВ СИГНАЛ (··· --- ···)</div>
+      <button id="stopSosBtn" class="danger">Спри SOS</button>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "survival_72h_pwa_v2";
+    const DEFAULT_ITEMS = [
+      // Базов 72ч
+      { id: 1, text: "Питейна вода — минимум 9 литра на човек (за 3 дни)", cat: "Базов 72ч", done: false },
+      { id: 2, text: "Висококалорична храна без готвене (консерви, ядки, барчета, сухари)", cat: "Базов 72ч", done: false },
+      { id: 3, text: "Механична отварачка за консерви и мултитул / нож", cat: "Базов 72ч", done: false },
+      { id: 4, text: "Челник / фенерче + 2 комплекта резервни батерии", cat: "Базов 72ч", done: false },
+      { id: 5, text: "Зареден Power Bank (20 000 mAh) + кабели за телефоните", cat: "Базов 72ч", done: false },
+      { id: 6, text: "Аптечка: бинтове, антисептик, обезболяващи, лични лекарства за 7 дни", cat: "Базов 72ч", done: false },
+      { id: 7, text: "Малко радио на батерии / динамо + свирка за сигнализация", cat: "Базов 72ч", done: false },
+      { id: 8, text: "Запалка, водоустойчив кибрит и свещи", cat: "Базов 72ч", done: false },
+
+      // Кола и път
+      { id: 9, text: "Резервоарът на автомобила да е винаги поне над 50% пълен", cat: "Кола и път", done: false },
+      { id: 10, text: "Кабели за подаване на ток, въже за теглене и компресор за гуми", cat: "Кола и път", done: false },
+      { id: 11, text: "Светлоотразителни жилетки за всички пътници + триъгълник", cat: "Кола и път", done: false },
+      { id: 12, text: "Туба 5л с вода в багажника + хартиена пътна карта на района", cat: "Кола и път", done: false },
+      { id: 13, text: "Зарядно за кола (12V USB) и чукче за счупване на стъкло / рязане на колан", cat: "Кола и път", done: false },
+
+      // Зима и студ
+      { id: 14, text: "Термофолиеви аварийни одеяла (по 1 за всеки човек)", cat: "Зима и студ", done: false },
+      { id: 15, text: "Резервни вълнени чорапи, термобельо, шапка и водоустойчиви ръкавици", cat: "Зима и студ", done: false },
+      { id: 16, text: "Химически грейки за ръце и крака", cat: "Зима и студ", done: false },
+      { id: 17, text: "Сгъваема лопатка за сняг, стъргалка за лед и вериги за гуми", cat: "Зима и студ", done: false },
+
+      // Домашни любимци
+      { id: 18, text: "Суха храна и лакомства за кучетата/любимците за минимум 3-5 дни", cat: "Домашни любимци", done: false },
+      { id: 19, text: "Допълнителна вода (поне 1-2 литра дневно) + сгъваеми купички", cat: "Домашни любимци", done: false },
+      { id: 20, text: "Транспортна чанта / раница, резервни поводи и нагръдници", cat: "Домашни любимци", done: false },
+      { id: 21, text: "Европейски ветеринарен паспорт, номер на чип и хигиенни торбички", cat: "Домашни любимци", done: false },
+      { id: 22, text: "Топло одеяло и дрешки за малки породи при студено време", cat: "Домашни любимци", done: false },
+
+      // Документи и SOS
+      { id: 23, text: "Водоустойчив плик с копия на лични карти, паспорти, шофьорска книжка и талон на колата", cat: "Документи и SOS", done: false },
+      { id: 24, text: "Пари в брой в дребни банкноти и монети (EUR и локална валута CZK/BGN)", cat: "Документи и SOS", done: false },
+      { id: 25, text: "Хартиен бележник с важни телефонни номера (ако батерията падне)", cat: "Документи и SOS", done: false }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(KEY) || "null") || {
+      items: DEFAULT_ITEMS,
+      notes: "",
+      remainingSec: 72 * 3600,
+      running: false,
+      lastTick: null
+    };
+
+    let activeCategory = "Всички";
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${h}:${m}:${r}`;
+    }
+
+    function render() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      const filtered = activeCategory === "Всички"
+        ? state.items
+        : state.items.filter(i => i.cat === activeCategory);
+
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item" + (item.done ? " done" : "");
+        row.innerHTML = `
+          <label>
+            <input type="checkbox" ${item.done ? "checked" : ""} />
+            <span class="txt">${item.text}</span>
+          </label>
+          <span class="tag">${item.cat}</span>
+          <button class="sec" style="padding:4px 9px;font-size:0.8rem;" title="Изтрий">✕</button>
+        `;
+        row.querySelector("input").addEventListener("change", e => {
+          item.done = e.target.checked;
+          save();
+          render();
+        });
+        row.querySelector("button").addEventListener("click", () => {
+          state.items = state.items.filter(x => x.id !== item.id);
+          save();
+          render();
+        });
+        container.appendChild(row);
+      });
+
+      const total = state.items.length;
+      const doneCount = state.items.filter(i => i.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById("readinessBar").style.width = pct + "%";
+      document.getElementById("readinessText").textContent = `Обща готовност: ${pct}%`;
+      document.getElementById("countText").textContent = `${doneCount} / ${total} готови`;
+    }
+
+    // Category tabs
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        render();
+      });
+    });
+
+    // Add item
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newItemInput");
+      const cat = document.getElementById("newItemCategory").value;
+      const text = inp.value.trim();
+      if (!text) return;
+      state.items.unshift({ id: Date.now(), text, cat, done: false });
+      inp.value = "";
+      save();
+      render();
+    });
+
+    // Notes
+    const notesEl = document.getElementById("notesField");
+    notesEl.value = state.notes || "";
+    notesEl.addEventListener("input", () => {
+      state.notes = notesEl.value;
+      save();
+    });
+
+    // Timer
+    const timerDisplay = document.getElementById("timerDisplay");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+
+    function updateTimer() {
+      if (state.running && state.lastTick) {
+        const diff = Math.floor((Date.now() - state.lastTick) / 1000);
+        if (diff > 0) {
+          state.remainingSec = Math.max(0, state.remainingSec - diff);
+          state.lastTick = Date.now();
+          if (state.remainingSec === 0) state.running = false;
+          save();
+        }
+      }
+      timerDisplay.textContent = formatDuration(state.remainingSec);
+      startPauseBtn.textContent = state.running ? "Пауза" : "Старт";
+    }
+
+    startPauseBtn.addEventListener("click", () => {
+      state.running = !state.running;
+      state.lastTick = state.running ? Date.now() : null;
+      save();
+      updateTimer();
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      state.running = false;
+      state.lastTick = null;
+      state.remainingSec = 72 * 3600;
+      save();
+      updateTimer();
+    });
+
+    // Export / Import
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "72h-survival-backup.json";
+      a.click();
+    });
+
+    document.getElementById("importTriggerBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.items)) {
+            state = parsed;
+            notesEl.value = state.notes || "";
+            save();
+            render();
+            updateTimer();
+          }
+        } catch (err) {
+          alert("Невалиден JSON файл.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset all
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("Сигурен ли си, че искаш да върнеш фабричния списък?")) return;
+      localStorage.removeItem(KEY);
+      state = {
+        items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
+        notes: "",
+        remainingSec: 72 * 3600,
+        running: false,
+        lastTick: null
+      };
+      notesEl.value = "";
+      save();
+      render();
+      updateTimer();
+    });
+
+    // SOS Morse Flasher
+    let sosInterval = null;
+    const sosOverlay = document.getElementById("sosOverlay");
+    const morsePattern = [200,200, 200,200, 200,600, 600,200, 600,200, 600,600, 200,200, 200,200, 200,1200];
+    document.getElementById("sosMorseBtn").addEventListener("click", () => {
+      sosOverlay.style.display = "flex";
+      let step = 0;
+      let lit = true;
+      function nextPulse() {
+        if (sosOverlay.style.display === "none") return;
+        sosOverlay.style.background = lit ? "#ffffff" : "#000000";
+        const delay = morsePattern[step % morsePattern.length];
+        lit = !lit;
+        step++;
+        sosInterval = setTimeout(nextPulse, delay);
+      }
+      nextPulse();
+    });
+
+    document.getElementById("stopSosBtn").addEventListener("click", () => {
+      sosOverlay.style.display = "none";
+      clearTimeout(sosInterval);
+    });
+
+    // Register Service Worker when served over HTTP/HTTPS
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installBtn");
+      btn.style.display = "inline-block";
+      btn.onclick = () => {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+        btn.style.display = "none";
+      };
+    });
+
+    render();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <path d="M256 64L96 132v116c0 104 68.3 201.3 160 228 91.7-26.7 160-124 160-228V132L256 64z" fill="#22c55e"/>
+  <text x="256" y="295" font-family="system-ui, sans-serif" font-size="135" font-weight="900" fill="#052e16" text-anchor="middle">72H</text>
+</svg>
