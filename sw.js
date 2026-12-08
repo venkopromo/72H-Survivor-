@@ -1,4 +1,4 @@
-const CACHE_NAME = 'survival-72h-eu-v3';
+const CACHE_NAME = 'survival-72h-eu-v4';
 const TILE_CACHE = 'survival-72h-map-tiles-v1';
 
 const ASSETS = [
