@@ -1,4 +1,4 @@
-const CACHE_NAME = 'survival-72h-eu-v6';
+const CACHE_NAME = 'survival-72h-eu-v7-logo';
 const TILE_CACHE = 'survival-72h-map-tiles-v1';
 
 const ASSETS = [
@@ -7,7 +7,9 @@ const ASSETS = [
   './manifest.json',
   './icon.svg',
   './icon-192.svg',
+  './icon-192.png',
   './icon-512.svg',
+  './icon-512.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];

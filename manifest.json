@@ -2,11 +2,24 @@
   "name": "72H Survival Kit • 2+1 🐕 (Offline Europe & Protocol)",
   "short_name": "72H Survival",
   "description": "100% Offline 72-hour emergency kit, offline Europe navigation, and Tactical Action & Casualty Protocol in Bulgarian and English.",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090d10",
   "theme_color": "#090d10",
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icon-192.svg",
       "sizes": "192x192",
