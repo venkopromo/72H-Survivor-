@@ -1,17 +1,13 @@
 {
-  "name": "72H Оцеляване — Офлайн Комплект",
-  "short_name": "72H Оцеляване",
+  "name": "72H Survival Kit • 2+1 🐕 (Offline Europe Maps)",
+  "short_name": "72H Survival",
+  "description": "100% Offline 72-hour emergency kit & offline Europe navigation/maps (works without Internet & GPS) in Bulgarian and English.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
-  "description": "Офлайн 72-часов комплект за оцеляване с таймер, сценарии за кола, зима, домашни любимци и SOS режим.",
+  "background_color": "#090d10",
+  "theme_color": "#090d10",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "./icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

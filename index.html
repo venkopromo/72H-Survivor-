@@ -1,574 +1,1449 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>72H Оцеляване — Офлайн Комплект & План</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #1e293b;
-      --surface-2: #0f172a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-dark: #15803d;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: #334155;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 40px;
-    }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .header-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    h1 { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
-    .status-pill {
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      font-weight: 600;
-    }
-    .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-    }
-    .timer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 12px;
-    }
-    .timer-val {
-      font-size: 2.2rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-      letter-spacing: 1px;
-    }
-    .progress-wrap {
-      margin-top: 12px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #22c55e, #10b981);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-    .tab {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab.active {
-      background: var(--accent);
-      color: #052e16;
-      border-color: var(--accent);
-    }
-    button {
-      background: var(--accent);
-      color: #052e16;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    button.sec { background: #334155; color: var(--text); }
-    button.warn { background: var(--warn); color: #1c1917; }
-    button.danger { background: var(--danger); color: #fff; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .add-box {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 600px) {
-      .add-box { grid-template-columns: 1fr; }
-      .timer-grid { grid-template-columns: 1fr; }
-    }
-    input, select, textarea {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    .item:last-child { border-bottom: none; }
-    .item label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      flex: 1;
-    }
-    .item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .item.done span.txt {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .tag {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .sos-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .sos-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .sos-card strong { color: var(--warn); display: block; margin-bottom: 4px; }
-    textarea { width: 100%; min-height: 100px; resize: vertical; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.svg">
+<title>72H Survival • 2+1 🐕 & Offline Europe Maps</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090d10;
+  --bg-grad:radial-gradient(circle at 15% 0%, rgba(249,115,22,0.13), transparent 45%),
+            radial-gradient(circle at 85% 15%, rgba(132,204,22,0.09), transparent 45%),
+            #090d10;
+  --card:rgba(18,24,31,0.94);
+  --card2:#1a2430;
+  --line:#263342;
+  --org:#f97316;
+  --org-glow:rgba(249,115,22,0.28);
+  --ol:#84cc16;
+  --red:#ef4444;
+  --sky:#38bdf8;
+  --tx:#f1f5f9;
+  --mu:#94a3b8;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+  margin:0;min-height:100vh;
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--tx);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  padding-bottom:108px;
+}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+
+/* HEADER */
+.hdr{
+  position:sticky;top:0;z-index:40;
+  background:rgba(9,13,16,0.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:11px 14px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45);
+}
+.in{max-width:760px;margin:0 auto;display:grid;gap:9px}
+.wrap{max-width:760px;margin:0 auto;padding:14px;display:grid;gap:14px}
+.view{display:none;gap:14px}
+.view.on{display:grid}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.end{justify-content:flex-end}
+.stack{display:grid;gap:10px}
+
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:44px;height:44px;flex:none;border-radius:13px;
+  overflow:hidden;border:1px solid rgba(249,115,22,0.55);
+  box-shadow:0 0 18px rgba(249,115,22,0.22);
+}
+.logo img{width:100%;height:100%;display:block}
+.title{font-weight:900;font-size:17px;color:#fff;display:flex;align-items:center;gap:7px;flex-wrap:wrap;letter-spacing:-0.01em}
+.sub{font:11px var(--mono);color:var(--mu);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{font:800 10px var(--mono);padding:2px 7px;border-radius:6px;background:rgba(132,204,22,0.2);color:var(--ol);border:1px solid rgba(132,204,22,0.45)}
+.offline-dot{display:inline-flex;align-items:center;gap:4px;font:700 10px var(--mono);color:var(--ol);background:rgba(132,204,22,0.12);padding:2px 7px;border-radius:99px;border:1px solid rgba(132,204,22,0.3)}
+
+.hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lang-toggle{
+  display:inline-flex;background:var(--card2);border:1px solid var(--line);
+  border-radius:11px;padding:2px;gap:2px;
+}
+.lang-toggle button{
+  border:0;background:transparent;color:var(--mu);font-size:11.5px;font-weight:800;
+  padding:5px 9px;border-radius:8px;cursor:pointer;
+}
+.lang-toggle button.on{background:var(--org);color:#fff}
+
+/* CARDS & PROGRESS */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.28);
+}
+.lbl{font:700 11px var(--mono);letter-spacing:.06em;color:var(--mu);text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.muted{color:var(--mu)}
+.sm{font-size:12.5px}
+.org{color:var(--org)}
+.red{color:var(--red)}
+.green{color:var(--ol)}
+.sky{color:var(--sky)}
+.center{text-align:center}
+
+.badge{font:700 10px var(--mono);padding:2px 7px;border-radius:6px;margin-left:6px}
+.badge[data-level=low]{color:#fca5a5;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.4)}
+.badge[data-level=mid]{color:#fde047;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.4)}
+.badge[data-level=high]{color:var(--ol);background:rgba(132,204,22,.18);border:1px solid rgba(132,204,22,.45)}
+
+.prog{display:grid;gap:7px;padding:10px 13px;background:rgba(15,21,28,0.95)}
+.bar{height:9px;background:rgba(0,0,0,.65);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--org),#f59e0b,var(--ol));transition:width .35s ease}
+
+/* BUTTONS */
+.btn{
+  background:var(--card2);border:1px solid var(--line);color:#fff;
+  border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+  transition:all .15s ease;text-decoration:none;
+}
+.btn:hover{border-color:var(--org)}
+.btn.org{background:linear-gradient(135deg,#f97316,#ea580c);border-color:#f97316;box-shadow:0 4px 14px var(--org-glow)}
+.btn.sky{background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.45);color:#bae6fd}
+.btn.on{border-color:var(--ol);color:var(--ol);background:rgba(132,204,22,0.1)}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.link{background:none;border:0;color:var(--org);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+
+/* ROTATION & BAGS */
+.rot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{font-weight:900;font-size:16px;color:#fff;margin-top:2px}
+.big.red{color:var(--red)}
+.bags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg{
+  background:var(--card);border:1.5px solid var(--line);color:var(--mu);
+  border-radius:14px;padding:10px 6px;display:grid;gap:3px;justify-items:center;
+  font-size:12px;font-weight:800;cursor:pointer;transition:all .15s ease;
+}
+.seg small{font:10.5px var(--mono)}
+.seg.on{background:rgba(249,115,22,.18);border-color:var(--org);color:#fff;box-shadow:0 4px 14px rgba(249,115,22,0.15)}
+
+/* CHIPS & SEARCH */
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;background:var(--card);border:1px solid var(--line);color:var(--mu);
+  border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.chip.on{background:rgba(132,204,22,.16);border-color:var(--ol);color:#fff}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0}
+input,select,textarea{
+  width:100%;background:rgba(0,0,0,.5);border:1.5px solid var(--line);
+  color:var(--tx);border-radius:12px;padding:10px 12px;font-size:14px;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--org)}
+textarea{font:13px/1.5 var(--mono);resize:vertical}
+
+/* CHECKLIST ITEMS & SHOP LINKS */
+.list{display:grid;gap:9px}
+.item{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:15px;padding:12px;cursor:pointer;
+  transition:border-color .15s ease, background .15s ease;
+}
+.item:hover{border-color:#3b4d63}
+.item.done{opacity:.68;background:rgba(15,21,28,0.65);border-color:rgba(132,204,22,.35)}
+.item.done .t{text-decoration:line-through;color:var(--mu)}
+.box{
+  width:24px;height:24px;flex:none;margin-top:2px;
+  border:2px solid var(--mu);border-radius:8px;
+  display:grid;place-items:center;font-size:14px;font-weight:900;color:#090d10;
+}
+.item.done .box{background:var(--ol);border-color:var(--ol)}
+.meta{display:grid;gap:4px;min-width:0;flex:1}
+.t{font-weight:700;color:#fff;font-size:14.5px;line-height:1.3}
+.n{font:11.5px var(--mono);color:var(--mu);line-height:1.35}
+.shop-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.shop-link{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;text-decoration:none;
+  padding:4px 9px;border-radius:8px;
+  background:rgba(56,189,248,0.12);color:var(--sky);
+  border:1px solid rgba(56,189,248,0.32);
+  transition:all .15s ease;
+}
+.shop-link:hover{background:rgba(56,189,248,0.22);border-color:var(--sky);color:#fff}
+.shop-link.outdoor{background:rgba(249,115,22,0.12);color:#fdba74;border-color:rgba(249,115,22,0.35)}
+.shop-link.pet{background:rgba(132,204,22,0.12);color:#bef264;border-color:rgba(132,204,22,0.35)}
+.shop-link.pharma{background:rgba(244,63,94,0.12);color:#fda4af;border-color:rgba(244,63,94,0.35)}
+.del{background:none;border:0;color:var(--mu);font-size:16px;padding:4px 6px;cursor:pointer}
+.del:hover{color:var(--red)}
+
+/* OFFLINE EUROPE MAP CANVAS */
+.map-box{
+  position:relative;width:100%;height:340px;
+  background:#07111a;border:1.5px solid var(--line);
+  border-radius:16px;overflow:hidden;touch-action:none;
+}
+.map-box svg{width:100%;height:100%;display:block;cursor:grab}
+.map-box svg:active{cursor:grabbing}
+.map-hud{
+  position:absolute;top:10px;left:10px;right:10px;
+  display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px;
+}
+.map-pill{
+  pointer-events:auto;background:rgba(9,13,16,0.88);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:10px;padding:5px 9px;
+  font:700 10.5px var(--mono);color:#e2e8f0;
+}
+.map-ctrls{
+  position:absolute;bottom:10px;right:10px;display:flex;gap:6px;
+}
+.map-ctrls button{
+  width:34px;height:34px;border-radius:10px;background:rgba(18,24,31,0.92);
+  border:1px solid var(--line);color:#fff;font-weight:900;font-size:16px;cursor:pointer;
+}
+.map-ctrls button:hover{border-color:var(--org)}
+.nav-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.metric-tile{
+  background:rgba(0,0,0,0.42);border:1px solid var(--line);
+  border-radius:12px;padding:9px;text-align:center;
+}
+.metric-tile small{display:block;font:700 10px var(--mono);color:var(--mu);text-transform:uppercase}
+.metric-tile b{display:block;font:900 15px var(--mono);color:#fff;margin-top:3px}
+.place-card{
+  background:rgba(0,0,0,0.38);border:1px solid var(--line);
+  border-radius:13px;padding:11px;display:grid;gap:5px;
+}
+.place-card.active{border-color:var(--org);background:rgba(249,115,22,0.08)}
+.cc-tag{font:800 10px var(--mono);padding:2px 6px;border-radius:5px;background:rgba(56,189,248,0.16);color:var(--sky);border:1px solid rgba(56,189,248,0.35)}
+
+/* PHONE APPS & LINKS TAB */
+.app-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(0,0,0,0.35);border:1px solid var(--line);
+  border-radius:14px;padding:12px;
+}
+.app-ico{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  display:grid;place-items:center;font-size:20px;
+  background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.35);
+}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.store-btn{
+  display:flex;flex-direction:column;gap:2px;
+  background:var(--card2);border:1px solid var(--line);border-radius:13px;
+  padding:10px 12px;text-decoration:none;color:#fff;
+}
+.store-btn:hover{border-color:var(--org)}
+.store-btn b{font-size:13px}
+.store-btn small{font-size:11px;color:var(--mu)}
+
+/* EMERGENCY TOOLS */
+.alert{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(69,10,10,.45);border-color:rgba(239,68,68,.45)}
+.alert h2{margin:2px 0 0;font-size:18px;color:#fff}
+.call{background:var(--red);color:#fff;text-decoration:none;font:900 16px var(--mono);padding:12px 16px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 16px rgba(239,68,68,0.4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{text-align:center;display:grid;justify-items:center;gap:6px;color:var(--tx);cursor:pointer}
+.tool b{color:#fff;font-size:14px}
+.tool small{color:var(--mu);font-size:11px}
+.ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:22px;border:1px solid}
+.ico.amber{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.4)}
+.ico.red{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4)}
+.ch{background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;font-size:12px}
+.ch small{font-size:10px;color:var(--mu)}
+.ch b{color:#fff}
+.tag{font:700 10px var(--mono);color:var(--org);background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);border-radius:6px;padding:3px 6px}
+.note{background:rgba(0,0,0,.35);border:1px solid rgba(36,48,60,.7);border-radius:12px;padding:10px;margin:0}
+
+/* BOTTOM NAV (4 TABS) */
+.bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
+  background:rgba(9,13,16,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+.bnav button{
+  padding:9px 4px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line);color:var(--mu);
+  font-weight:800;font-size:11.5px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.bnav button.on{border-color:var(--org);color:#fff;background:rgba(249,115,22,.22)}
+
+/* DIALOGS & LIGHT */
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h3{margin:0 0 12px;color:#fff;font-size:16px}
+dialog p{margin:0 0 16px}
+.light{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;padding:36px 24px;background:#fff;color:#000}
+.light.on{display:flex}
+.pill2{background:#111;color:#fff;font:700 11px var(--mono);letter-spacing:.08em;padding:8px 14px;border-radius:99px}
+.warn{font-size:12px;text-align:center;max-width:320px;opacity:.78;margin:0}
+.big-btn{width:100%;max-width:320px;padding:16px;border-radius:14px;border:0;font-weight:800;font-size:15px;color:#fff;cursor:pointer}
+.big-btn.red{background:#dc2626}
+.big-btn.dark{background:#18181b}
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:110;display:grid;gap:8px;width:92%;max-width:420px;pointer-events:none}
+.toast{background:var(--card2);border:1px solid var(--org);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <h1>🛡️ 72H Оцеляване</h1>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <span class="status-pill" id="offlineBadge">100% Офлайн готовност</span>
-        <button id="installBtn" class="sec" style="display:none;padding:5px 10px;font-size:0.8rem;">Инсталирай App</button>
-      </div>
-    </div>
-  </header>
 
-  <div class="container">
-    <!-- Timer & Readiness -->
-    <div class="card">
-      <div class="timer-grid">
+<div id="toasts"></div>
+
+<header class="hdr">
+  <div class="in">
+    <div class="row">
+      <div class="brand">
+        <div class="logo"><img src="./icon.svg" alt="72H Icon"></div>
         <div>
-          <div class="muted">Обратно броене (72-часов кризисен прозорец)</div>
-          <div class="timer-val" id="timerDisplay">72:00:00</div>
-        </div>
-        <div class="btn-row">
-          <button id="startPauseBtn">Старт</button>
-          <button class="sec" id="resetTimerBtn">Нулиране</button>
+          <div class="title"><span id="ui-app-title">72Ч ОЦЕЛЯВАНЕ</span> <span class="pill">2+1 🐕</span></div>
+          <div class="sub">
+            <span id="ui-app-sub">2 ВЪЗРАСТНИ + ЧИХУАХУА</span>
+            <span class="offline-dot" id="ui-offline-badge">● 100% OFFLINE</span>
+          </div>
         </div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="readinessBar"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-top:6px;">
-        <span class="muted" id="readinessText">Готовност: 0%</span>
-        <span class="muted" id="countText">0 / 0 готови</span>
+      <div class="hdr-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-bg" class="on" onclick="setLang('bg')">🇧🇬 BG</button>
+          <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+        </div>
+        <button class="btn sm" id="btnInstall" style="display:none" onclick="installPwa()">📲</button>
+        <button class="btn org sm" onclick="openDlg('dlg-add')" id="ui-btn-add">+ Артикул</button>
       </div>
     </div>
-
-    <!-- Checklist -->
-    <div class="card">
-      <h2 style="margin:0 0 10px;font-size:1.15rem;">Контролен списък по сценарии</h2>
-      <div class="tabs" id="catTabs">
-        <button class="tab active" data-cat="Всички">Всички</button>
-        <button class="tab" data-cat="Базов 72ч">Базов 72ч</button>
-        <button class="tab" data-cat="Кола и път">🚗 Кола и път</button>
-        <button class="tab" data-cat="Зима и студ">❄️ Зима и студ</button>
-        <button class="tab" data-cat="Домашни любимци">🐾 Домашни любимци</button>
-        <button class="tab" data-cat="Документи и SOS">📄 Документи и SOS</button>
+    <div class="card prog">
+      <div class="row">
+        <span class="lbl"><span id="ui-readiness">Готовност на комплекта</span> <span id="badge" class="badge" data-level="low">КРИТИЧНО</span></span>
+        <span class="mono"><b id="done">0</b>/<span id="total">0</span> · <b id="pct" class="org">0%</b></span>
       </div>
-
-      <div class="add-box">
-        <input type="text" id="newItemInput" placeholder="Добави свой артикул..." />
-        <select id="newItemCategory">
-          <option value="Базов 72ч">Базов 72ч</option>
-          <option value="Кола и път">Кола и път</option>
-          <option value="Зима и студ">Зима и студ</option>
-          <option value="Домашни любимци">Домашни любимци</option>
-          <option value="Документи и SOS">Документи и SOS</option>
-        </select>
-        <button id="addItemBtn">+ Добави</button>
-      </div>
-
-      <div id="checklistContainer"></div>
-    </div>
-
-    <!-- Emergency Notes & Backup -->
-    <div class="card">
-      <h2 style="margin:0 0 8px;font-size:1.15rem;">Спешен план, контакти и точка за среща</h2>
-      <textarea id="notesField" placeholder="Впиши: 1) Точка за среща извън града, 2) Телефони на близки (на хартия и тук), 3) Лекарства, кръвна група, номера на полици..."></textarea>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="sec" id="exportBtn">⬇️ Запази резервно копие (.json)</button>
-        <button class="sec" id="importTriggerBtn">⬆️ Зареди копие</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" />
-        <button class="warn" id="sosMorseBtn">🔦 SOS Светлинен сигнал (Екран)</button>
-        <button class="danger" id="resetAllBtn">Нулирай всичко</button>
-      </div>
-    </div>
-
-    <!-- Quick Survival Reference -->
-    <div class="card">
-      <h2 style="margin:0 0 6px;font-size:1.15rem;">Бърз офлайн справочник (Правилото на 3-те)</h2>
-      <div class="sos-box">
-        <div class="sos-card">
-          <strong>3 минути без въздух</strong>
-          При дим или газ дишай ниско до земята през мокра кърпа.
-        </div>
-        <div class="sos-card">
-          <strong>3 часа без подслон</strong>
-          При студ пази сухи слоеве дрехи, изолация от земята и защита от вятър.
-        </div>
-        <div class="sos-card">
-          <strong>3 дни без вода</strong>
-          Минимум 3 литра на човек дневно. Не пий несигурна вода без преваряване или филтър.
-        </div>
-        <div class="sos-card">
-          <strong>Единен спешен номер: 112</strong>
-          Работи в целия ЕС (вкл. България и Чехия), дори без SIM карта или без баланс.
-        </div>
-      </div>
+      <div class="bar"><i id="bar"></i></div>
     </div>
   </div>
+</header>
 
-  <!-- Fullscreen SOS Flash Overlay -->
-  <div id="sosOverlay" style="display:none;position:fixed;inset:0;background:#000;z-index:999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;">
-    <div style="background:rgba(0,0,0,0.75);color:#fff;padding:16px 24px;border-radius:12px;">
-      <div style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">SOS МОРЗОВ СИГНАЛ (··· --- ···)</div>
-      <button id="stopSosBtn" class="danger">Спри SOS</button>
+<main class="wrap">
+
+  <!-- TAB 1: CHECKLIST -->
+  <section id="v-list" class="view on">
+    <div class="card rot">
+      <div>
+        <div class="lbl" id="ui-rot-lbl">Ротация вода и храна (6 мес.)</div>
+        <div id="rot-t" class="big"></div>
+        <div id="rot-s" class="sub"></div>
+      </div>
+      <button class="btn sm" onclick="resetRot()" id="ui-btn-rot">↻ Обнови</button>
+    </div>
+
+    <div>
+      <div class="row" style="margin-bottom:8px">
+        <span class="lbl" id="ui-bags-lbl">Разпределение по раници</span>
+        <button class="link" onclick="openDlg('dlg-tip')" id="ui-btn-tip">ⓘ Тактически съвет</button>
+      </div>
+      <div class="bags">
+        <button class="seg on" data-bag="all" onclick="setBag('all')"><span id="ui-bag-all">ВСИЧКИ</span><small id="c-all"></small></button>
+        <button class="seg" data-bag="bag1" onclick="setBag('bag1')"><span id="ui-bag-1">⚖️ РАНИЦА 1</span><small><span id="ui-bag1-sub">тежка</span> · <span id="c-bag1"></span></small></button>
+        <button class="seg" data-bag="bag2" onclick="setBag('bag2')"><span id="ui-bag-2">🐾 РАНИЦА 2</span><small><span id="ui-bag2-sub">лека + 🐕</span> · <span id="c-bag2"></span></small></button>
+      </div>
+    </div>
+
+    <div id="cats" class="chips"></div>
+
+    <div class="search">
+      <input id="q" type="search" placeholder="Търси в комплекта…" oninput="render()">
+      <button id="miss" class="btn sm" onclick="toggleMiss()">☐ Липсващи</button>
+    </div>
+
+    <div id="list" class="list"></div>
+  </section>
+
+  <!-- TAB 2: 100% OFFLINE EUROPE MAP & DEAD-RECKONING NAVIGATION (NO INTERNET + NO GPS) -->
+  <section id="v-map" class="view">
+    <div class="card stack">
+      <div class="row">
+        <div>
+          <div class="lbl sky" id="ui-map-badge">🧭 БЕЗ ИНТЕРНЕТ И БЕЗ GPS</div>
+          <b style="font-size:16px;color:#fff" id="ui-map-title">Офлайн карта на Европа & Навигатор</b>
+        </div>
+        <button class="btn sky sm" onclick="tryGpsFix()" id="ui-btn-gps">📡 Опитай GPS</button>
+      </div>
+      <p class="muted sm" style="margin:0" id="ui-map-desc">
+        Вградена векторна карта на Европа, реките, транзитни коридори и 44 ключови града/граници. Изчислява азимут (градуси за компас), посока и разстояние без интернет и без GPS сигнал.
+      </p>
+
+      <!-- Route Planner (Manual Dead-Reckoning + Vector Route Line) -->
+      <div class="grid2">
+        <div>
+          <label class="lbl" id="ui-from-lbl">От точка (Старт)</label>
+          <select id="selFrom" onchange="updateNav()" style="margin-top:4px"></select>
+        </div>
+        <div>
+          <label class="lbl" id="ui-to-lbl">До точка (Цел)</label>
+          <select id="selTo" onchange="updateNav()" style="margin-top:4px"></select>
+        </div>
+      </div>
+
+      <div class="nav-metrics">
+        <div class="metric-tile">
+          <small id="ui-m-dist">Права / Път</small>
+          <b id="nav-dist" class="org">—</b>
+        </div>
+        <div class="metric-tile">
+          <small id="ui-m-bear">Компас Азимут</small>
+          <b id="nav-bear" class="green">—</b>
+        </div>
+        <div class="metric-tile">
+          <small id="ui-m-time">Път с кола / Пеша</small>
+          <b id="nav-time" class="sky">—</b>
+        </div>
+      </div>
+
+      <!-- Interactive Offline Vector Europe Map -->
+      <div class="map-box" id="mapBox">
+        <div class="map-hud">
+          <div class="map-pill" id="mapHudInfo">BG ⇄ CZ • 44 NODES</div>
+          <div class="map-pill" id="gpsStatus">GPS: OFF (MANUAL)</div>
+        </div>
+        <svg id="euSvg" viewBox="0 0 800 620" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="620" fill="#07111a"/>
+          <rect width="800" height="620" fill="url(#gridPat)"/>
+          <g id="mapViewport">
+            <!-- Stylized Geographic Landmasses of Europe (Offline Vector Polygons) -->
+            <!-- Iberian Peninsula -->
+            <path d="M65,455 L115,435 L165,442 L195,468 L175,525 L110,545 L62,520 Z" fill="#13202e" stroke="#293d52" stroke-width="1.5"/>
+            <!-- France & Benelux -->
+            <path d="M165,442 L185,365 L235,342 L278,348 L292,388 L262,438 L195,468 Z" fill="#152333" stroke="#293d52" stroke-width="1.5"/>
+            <!-- UK & Ireland -->
+            <path d="M168,265 L205,255 L224,315 L176,332 L162,302 Z" fill="#152333" stroke="#293d52" stroke-width="1.5"/>
+            <path d="M132,278 L156,272 L158,305 L130,308 Z" fill="#152333" stroke="#293d52" stroke-width="1.5"/>
+            <!-- Germany, Switzerland, Austria, Czechia, Poland -->
+            <path d="M278,348 L295,282 L365,275 L445,278 L468,325 L430,368 L372,385 L292,388 Z" fill="#172738" stroke="#334c66" stroke-width="1.5"/>
+            <!-- Italy -->
+            <path d="M292,388 L345,392 L385,445 L418,485 L395,512 L362,475 L312,422 Z" fill="#142231" stroke="#293d52" stroke-width="1.5"/>
+            <!-- Scandinavia -->
+            <path d="M315,185 L365,115 L425,110 L455,165 L425,235 L368,242 L322,225 Z" fill="#13202e" stroke="#293d52" stroke-width="1.5"/>
+            <!-- Baltics, Belarus, Ukraine -->
+            <path d="M445,278 L465,215 L525,210 L625,265 L615,355 L525,365 L468,325 Z" fill="#142231" stroke="#293d52" stroke-width="1.5"/>
+            <!-- Balkans (SK, HU, RO, RS, HR, SI, BG, GR, TR) -->
+            <path d="M372,385 L430,368 L468,325 L525,365 L565,415 L555,468 L495,515 L455,542 L428,492 L385,445 Z" fill="#182a3d" stroke="#3b5673" stroke-width="1.8"/>
+
+            <!-- Major Rivers (Blue Navigation Lines) -->
+            <!-- Danube River -->
+            <path d="M318,376 Q375,382 418,395 T462,438 T542,445" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 2" opacity="0.85"/>
+            <!-- Rhine / Elbe / Vistula -->
+            <path d="M290,378 L280,325" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.65"/>
+            <path d="M358,342 L338,288" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.65"/>
+            <path d="M432,332 L425,282" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.65"/>
+
+            <!-- Key European Transit Corridors -->
+            <polyline points="498,468 482,455 446,422 432,395 408,378 395,365 405,342 365,332"
+                      fill="none" stroke="rgba(132,204,22,0.42)" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+            <!-- Active Selected Route Line -->
+            <line id="activeRouteLine" x1="0" y1="0" x2="0" y2="0" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Dynamic City & Border Pins -->
+            <g id="mapPins"></g>
+          </g>
+        </svg>
+        <div class="map-ctrls">
+          <button onclick="zoomMap(1.3)" title="Zoom In">+</button>
+          <button onclick="zoomMap(0.77)" title="Zoom Out">−</button>
+          <button onclick="resetMap()" title="Reset">⟲</button>
+        </div>
+      </div>
+
+      <!-- Selected Destination Intel Card -->
+      <div id="destIntel" class="card" style="background:rgba(0,0,0,0.45);padding:12px"></div>
+    </div>
+
+    <!-- Searchable Offline Gazetteer of Europe -->
+    <div class="card stack">
+      <div class="row">
+        <b id="ui-gaz-title">📍 Справочник: Градове, Проходи и Граници</b>
+        <span class="tag" id="gazCount">44</span>
+      </div>
+      <input id="mapSearch" type="search" placeholder="Търси град, държава или граница (напр. Bílovec, Русе, Кулата)…" oninput="renderGazetteer()">
+      <div id="gazList" class="stack" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STORES & OFFLINE APPS -->
+  <section id="v-gear" class="view">
+    <div class="card stack">
+      <div>
+        <div class="lbl org" id="ui-shops-lbl">🛒 Къде да купим екипировката</div>
+        <b style="font-size:16px;color:#fff" id="ui-shops-title">Проверени магазини (CZ / BG / EU)</b>
+      </div>
+      <p class="muted sm" style="margin:0" id="ui-shops-desc">Директни линкове към надеждни магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.</p>
+      <div class="store-grid" id="storeGrid"></div>
+    </div>
+
+    <div class="card stack">
+      <div>
+        <div class="lbl green" id="ui-apps-lbl">📱 Подготовка на смартфона</div>
+        <b style="font-size:16px;color:#fff" id="ui-apps-title">7 задължителни офлайн инструмента</b>
+      </div>
+      <p class="muted sm" style="margin:0" id="ui-apps-desc">Инсталирайте ги предварително и изтеглете офлайн данните, докато има интернет:</p>
+      <div class="stack" id="phoneAppsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EMERGENCY TOOLS -->
+  <section id="v-em" class="view">
+    <div class="card alert">
+      <div>
+        <div class="lbl red" id="ui-em-badge">⚠ Авариен модул</div>
+        <h2 id="ui-em-title">Инструменти за оцеляване</h2>
+        <p class="muted sm" style="margin:4px 0 0" id="ui-em-sub">Работят изцяло офлайн, без мобилна мрежа и без GPS.</p>
+      </div>
+      <a class="call" href="tel:112">📞 112</a>
+    </div>
+
+    <div class="grid2">
+      <button class="card tool" onclick="openLight()"><span class="ico amber">🔦</span><b id="ui-tool-light">Екранен фенер</b><small id="ui-tool-light-sub">Бяла светлина + SOS</small></button>
+      <button class="card tool" onclick="toggleSiren()"><span class="ico red">📣</span><b id="siren-t">Звукова свирка</b><small id="siren-s">3200 Hz сигнал</small></button>
+    </div>
+
+    <div class="card stack">
+      <div class="row"><b id="ui-radio-title">📻 План за радиовръзка (PMR446)</b><span class="tag" id="ui-radio-tag">БЕЗ ЛИЦЕНЗ</span></div>
+      <p class="muted sm" style="margin:0" id="ui-radio-desc">При срив на GSM мрежите използвайте предварително уговорени канали:</p>
+      <div class="grid2 mono">
+        <div class="ch"><small id="ui-ch1-lbl">ОСНОВЕН КАНАЛ</small><b>CH 01 (446.00625 MHz)</b></div>
+        <div class="ch"><small id="ui-ch2-lbl">РЕЗЕРВЕН / АВАРИЕН</small><b class="org">CH 08 (446.09375 MHz)</b></div>
+      </div>
+      <p class="note sm" id="ui-radio-note">🕐 <b>Батерии:</b> включвайте радиостанциите на всеки кръгъл час за 5 минути, ако сте разделени.</p>
+    </div>
+
+    <div class="card stack">
+      <div class="row">
+        <b id="ui-notes-title">📓 Авариен бележник (офлайн)</b>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="saved" class="mono sm green">ЗАПАЗЕНО</span>
+          <button class="btn sm" onclick="exportBackup()" id="ui-btn-backup">💾 Backup</button>
+        </div>
+      </div>
+      <textarea id="notes" rows="6" oninput="saveNotes()"></textarea>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bnav">
+  <button id="tab-list" class="on" onclick="tab('list')"><span>📋</span><span id="ui-nav-list">Комплект</span></button>
+  <button id="tab-map" onclick="tab('map')"><span>🗺️</span><span id="ui-nav-map">Карти Европа</span></button>
+  <button id="tab-gear" onclick="tab('gear')"><span>🛒</span><span id="ui-nav-gear">Магазини</span></button>
+  <button id="tab-em" onclick="tab('em')"><span>🚨</span><span id="ui-nav-em">Авариен</span></button>
+</nav>
+
+<dialog id="dlg-add">
+  <h3 id="ui-dlg-add-title">Нов артикул</h3>
+  <div class="stack">
+    <input id="a-name" maxlength="80">
+    <input id="a-note" maxlength="80">
+    <select id="a-cat"></select>
+    <select id="a-bag">
+      <option value="bag1" id="ui-opt-b1">Раница 1 · тежка</option>
+      <option value="bag2" id="ui-opt-b2">Раница 2 · лека + 🐕</option>
+    </select>
+    <div class="row end">
+      <button class="btn" onclick="closeDlg('dlg-add')" id="ui-btn-cancel">Отказ</button>
+      <button class="btn org" onclick="addItem()" id="ui-btn-save">Добави</button>
     </div>
   </div>
+</dialog>
 
-  <script>
-    const KEY = "survival_72h_pwa_v2";
-    const DEFAULT_ITEMS = [
-      // Базов 72ч
-      { id: 1, text: "Питейна вода — минимум 9 литра на човек (за 3 дни)", cat: "Базов 72ч", done: false },
-      { id: 2, text: "Висококалорична храна без готвене (консерви, ядки, барчета, сухари)", cat: "Базов 72ч", done: false },
-      { id: 3, text: "Механична отварачка за консерви и мултитул / нож", cat: "Базов 72ч", done: false },
-      { id: 4, text: "Челник / фенерче + 2 комплекта резервни батерии", cat: "Базов 72ч", done: false },
-      { id: 5, text: "Зареден Power Bank (20 000 mAh) + кабели за телефоните", cat: "Базов 72ч", done: false },
-      { id: 6, text: "Аптечка: бинтове, антисептик, обезболяващи, лични лекарства за 7 дни", cat: "Базов 72ч", done: false },
-      { id: 7, text: "Малко радио на батерии / динамо + свирка за сигнализация", cat: "Базов 72ч", done: false },
-      { id: 8, text: "Запалка, водоустойчив кибрит и свещи", cat: "Базов 72ч", done: false },
+<dialog id="dlg-tip">
+  <h3 id="ui-dlg-tip-title">🎯 Тактически съвет</h3>
+  <p id="tip" class="muted"></p>
+  <div class="row end"><button class="btn org" onclick="closeDlg('dlg-tip')" id="ui-btn-ok">Разбрано</button></div>
+</dialog>
 
-      // Кола и път
-      { id: 9, text: "Резервоарът на автомобила да е винаги поне над 50% пълен", cat: "Кола и път", done: false },
-      { id: 10, text: "Кабели за подаване на ток, въже за теглене и компресор за гуми", cat: "Кола и път", done: false },
-      { id: 11, text: "Светлоотразителни жилетки за всички пътници + триъгълник", cat: "Кола и път", done: false },
-      { id: 12, text: "Туба 5л с вода в багажника + хартиена пътна карта на района", cat: "Кола и път", done: false },
-      { id: 13, text: "Зарядно за кола (12V USB) и чукче за счупване на стъкло / рязане на колан", cat: "Кола и път", done: false },
+<div id="light" class="light" role="dialog" aria-label="Emergency Light">
+  <div class="pill2" id="ui-light-pill">АВАРИЙНО ОСВЕТЛЕНИЕ АКТИВНО</div>
+  <p class="warn" id="ui-light-warn">Внимание: мигащата светлина може да предизвика припадък при хора с фоточувствителна епилепсия.</p>
+  <div class="stack" style="width:100%;align-items:center">
+    <button id="strobe-btn" class="big-btn red" onclick="toggleStrobe()">⚡ ВКЛЮЧИ SOS СТРОБОСКОП</button>
+    <button class="big-btn dark" onclick="closeLight()" id="ui-light-close">✕ ИЗКЛЮЧИ СВЕТЛИНАТА</button>
+  </div>
+</div>
 
-      // Зима и студ
-      { id: 14, text: "Термофолиеви аварийни одеяла (по 1 за всеки човек)", cat: "Зима и студ", done: false },
-      { id: 15, text: "Резервни вълнени чорапи, термобельо, шапка и водоустойчиви ръкавици", cat: "Зима и студ", done: false },
-      { id: 16, text: "Химически грейки за ръце и крака", cat: "Зима и студ", done: false },
-      { id: 17, text: "Сгъваема лопатка за сняг, стъргалка за лед и вериги за гуми", cat: "Зима и студ", done: false },
+<script>
+const EUROPE_PLACES = [{"id": "sofia", "cc": "BG", "lat": 42.6977, "lon": 23.3219, "bg": "София (Столица / Искърско дефиле)", "en": "Sofia (Capital / Iskar Gorge)", "type": "capital", "em": "112", "elev": 550, "note_bg": "Основен транспортен възел; изход към Перник/Кулата (Юг), Калотина (СЗ), Витиня (СИ) и Тракия (И).", "note_en": "Main transport hub; exits toward Kulata (S), Kalotina (NW), Vitinya (NE), Trakia Hwy (E)."}, {"id": "plovdiv", "cc": "BG", "lat": 42.1354, "lon": 24.7453, "bg": "Пловдив (Тракийска низина / Родопи)", "en": "Plovdiv (Thracian Plain / Rhodopes)", "type": "city", "em": "112", "elev": 164, "note_bg": "Ключов възел на р. Марица. Южно към Родопите (Асеновград/Смолян), западно София, източно Бургас/Свиленград.", "note_en": "Key Maritsa River hub. South into Rhodopes (Smolyan), West to Sofia, East to Burgas/Svilengrad."}, {"id": "ruse", "cc": "BG", "lat": 43.8356, "lon": 25.9657, "bg": "Русе (Дунав мост / ГКПП Гюргево)", "en": "Ruse (Danube Bridge / Giurgiu Border)", "type": "border", "em": "112", "elev": 45, "note_bg": "Стратегически мост над р. Дунав към Румъния (Букурещ 75 км). Речен и жп възел.", "note_en": "Strategic Danube bridge to Romania (Bucharest 75 km). River & rail hub."}, {"id": "varna", "cc": "BG", "lat": 43.2141, "lon": 27.9147, "bg": "Варна (Северно Черноморие)", "en": "Varna (Northern Black Sea Coast)", "type": "city", "em": "112", "elev": 35, "note_bg": "Морско пристанище; изход към Дуранкулак (Румъния) и Бургас (Юг).", "note_en": "Major seaport; routes north to Durankulak (Romania) and south to Burgas."}, {"id": "burgas", "cc": "BG", "lat": 42.5048, "lon": 27.4626, "bg": "Бургас (Южно Черноморие)", "en": "Burgas (Southern Black Sea Coast)", "type": "city", "em": "112", "elev": 15, "note_bg": "Южно пристанище; маршрути към Малко Търново (Турция) и АМ Тракия.", "note_en": "Southern seaport; routes to Malko Tarnovo (Turkey) and Trakia Hwy."}, {"id": "stara_zagora", "cc": "BG", "lat": 42.4258, "lon": 25.6345, "bg": "Стара Загора (Проход Хаинбоаз / Шипка)", "en": "Stara Zagora (Hainboaz & Shipka Passes)", "type": "hub", "em": "112", "elev": 196, "note_bg": "Подбалкански възел за преминаване на Стара планина към Велико Търново и Русе.", "note_en": "Sub-Balkan hub for crossing Balkan Mountains north to Veliko Tarnovo & Ruse."}, {"id": "veliko_tarnovo", "cc": "BG", "lat": 43.0757, "lon": 25.6172, "bg": "Велико Търново (Централна С. България)", "en": "Veliko Tarnovo (Central N. Bulgaria)", "type": "hub", "em": "112", "elev": 220, "note_bg": "Кръстопът София–Варна и Русе–Стара Загора.", "note_en": "Crossroads of Sofia–Varna and Ruse–Stara Zagora routes."}, {"id": "blagoevgrad", "cc": "BG", "lat": 42.0209, "lon": 23.0943, "bg": "Благоевград (Кресненско дефиле / Струма)", "en": "Blagoevgrad (Kresna Gorge / Struma)", "type": "hub", "em": "112", "elev": 410, "note_bg": "Коридор р. Струма към Гърция (Кулата) и С. Македония (Логодаж).", "note_en": "Struma River corridor to Greece (Kulata) and N. Macedonia (Logodazh)."}, {"id": "vidin", "cc": "BG", "lat": 43.9962, "lon": 22.8679, "bg": "Видин (Дунав мост 2 / Калафат)", "en": "Vidin (Danube Bridge 2 / Calafat)", "type": "border", "em": "112", "elev": 35, "note_bg": "Мост над Дунав към Западна Румъния и Централна Европа.", "note_en": "Danube bridge to Western Romania and Central Europe."}, {"id": "kulata", "cc": "BG", "lat": 41.3875, "lon": 23.3622, "bg": "ГКПП Кулата – Промахон (Гърция)", "en": "Kulata – Promachonas Border (Greece)", "type": "border", "em": "112", "elev": 105, "note_bg": "Основен южен граничен пункт към Солун (105 км).", "note_en": "Main southern border crossing toward Thessaloniki (105 km)."}, {"id": "kalotina", "cc": "BG", "lat": 42.9936, "lon": 22.8617, "bg": "ГКПП Калотина – Градина (Сърбия)", "en": "Kalotina – Gradina Border (Serbia)", "type": "border", "em": "112", "elev": 505, "note_bg": "Главен западен коридор към Ниш и Белград.", "note_en": "Main western corridor toward Niš and Belgrade."}, {"id": "bilovec", "cc": "CZ", "lat": 49.7562, "lon": 18.0158, "bg": "Биловец (Моравско-силезки край)", "en": "Bílovec (Moravian-Silesian Region)", "type": "hub", "em": "112", "elev": 245, "note_bg": "Близо до D1 (изход Studénka / Butovice), Мошнов (6 км) и Острава (22 км).", "note_en": "Near D1 motorway (Studénka exit), Mošnov (6 km), and Ostrava (22 km)."}, {"id": "mosnov", "cc": "CZ", "lat": 49.6962, "lon": 18.1119, "bg": "Мошнов (Индустриална зона / Летище)", "en": "Mošnov (Industrial Zone / Airport)", "type": "hub", "em": "112", "elev": 257, "note_bg": "Ключов логистичен и жп възел южно от Острава.", "note_en": "Key logistics & rail hub south of Ostrava."}, {"id": "ostrava", "cc": "CZ", "lat": 49.8209, "lon": 18.2625, "bg": "Острава (Граница Полша / Бохумин)", "en": "Ostrava (Polish Border / Bohumín)", "type": "city", "em": "112", "elev": 210, "note_bg": "Северен коридор D1 към Катовице/Полша (15 км) и южен към Бърно/Виена.", "note_en": "Northern D1 corridor to Katowice/Poland (15 km) and south to Brno/Vienna."}, {"id": "brno", "cc": "CZ", "lat": 49.1951, "lon": 16.6068, "bg": "Бърно (Моравски кръстопът D1/D2)", "en": "Brno (Moravian Crossroads D1/D2)", "type": "city", "em": "112", "elev": 237, "note_bg": "Главен възел: СЗ Прага, СИ Острава, ЮИ Братислава, Ю Виена.", "note_en": "Major hub: NW Prague, NE Ostrava, SE Bratislava, S Vienna."}, {"id": "prague", "cc": "CZ", "lat": 50.0755, "lon": 14.4378, "bg": "Прага (Столица Чехия)", "en": "Prague (Capital of Czechia)", "type": "capital", "em": "112", "elev": 200, "note_bg": "Централен европейски възел по р. Вълтава; магистрали D1, D5, D8, D11.", "note_en": "Central European hub on Vltava River; highways D1, D5, D8, D11."}, {"id": "bratislava", "cc": "SK", "lat": 48.1486, "lon": 17.1077, "bg": "Братислава (Столица Словакия / Дунав)", "en": "Bratislava (Capital of Slovakia / Danube)", "type": "capital", "em": "112", "elev": 140, "note_bg": "Тройна граница SK–AT–HU на р. Дунав; коридор D2 към Чехия и M1 към Унгария.", "note_en": "SK–AT–HU tri-border on Danube; D2 corridor to Czechia and M1 to Hungary."}, {"id": "zilina", "cc": "SK", "lat": 49.2231, "lon": 18.7394, "bg": "Жилина (Северна Словакия / Проход Яблунков)", "en": "Žilina (N. Slovakia / Jablunkov Pass)", "type": "hub", "em": "112", "elev": 342, "note_bg": "Планински коридор през Бескидите към Тържинец/Острава (CZ).", "note_en": "Mountain corridor through Beskids toward Třinec/Ostrava (CZ)."}, {"id": "budapest", "cc": "HU", "lat": 47.4979, "lon": 19.0402, "bg": "Будапеща (Столица Унгария / Дунав)", "en": "Budapest (Capital of Hungary / Danube)", "type": "capital", "em": "112", "elev": 102, "note_bg": "Околовръстен пръстен M0 свързва M1 (Виена/Братислава) и M5 (Сегед/Белград).", "note_en": "M0 ring road links M1 (Vienna/Bratislava) and M5 (Szeged/Belgrade)."}, {"id": "szeged", "cc": "HU", "lat": 46.253, "lon": 20.1414, "bg": "Сегед / ГКПП Роске – Хоргош (HU–RS)", "en": "Szeged / Röszke – Horgoš Border (HU–RS)", "type": "border", "em": "112", "elev": 76, "note_bg": "Основен граничен преход Унгария–Сърбия по транзитен коридор X.", "note_en": "Primary Hungary–Serbia border crossing on Transit Corridor X."}, {"id": "belgrade", "cc": "RS", "lat": 44.7866, "lon": 20.4489, "bg": "Белград (Столица Сърбия / Сава и Дунав)", "en": "Belgrade (Capital of Serbia / Sava & Danube)", "type": "capital", "em": "112", "elev": 117, "note_bg": "Сливане на Сава и Дунав; коридор A1 към Нови Сад/Унгария и Ниш/България.", "note_en": "Confluence of Sava & Danube; A1 corridor to Novi Sad/Hungary and Niš/Bulgaria."}, {"id": "nis", "cc": "RS", "lat": 43.3209, "lon": 21.8958, "bg": "Ниш (Южна Сърбия / Разклон BG–MK)", "en": "Niš (Southern Serbia / BG–MK Split)", "type": "hub", "em": "112", "elev": 194, "note_bg": "Разклон: Изток към Пирот/Калотина (София), Юг към Скопие/Солун.", "note_en": "Major split: East to Pirot/Kalotina (Sofia), South to Skopje/Thessaloniki."}, {"id": "bucharest", "cc": "RO", "lat": 44.4268, "lon": 26.1025, "bg": "Букурещ (Столица Румъния)", "en": "Bucharest (Capital of Romania)", "type": "capital", "em": "112", "elev": 85, "note_bg": "На 65 км северно от Русе; коридор A1 към Питещ/Сибиу/Надлаг (Унгария).", "note_en": "65 km north of Ruse; A1 corridor toward Pitești/Sibiu/Nădlac (Hungary)."}, {"id": "nadlac", "cc": "RO", "lat": 46.1667, "lon": 20.75, "bg": "Надлаг – Чанадпалота (Граница RO–HU)", "en": "Nădlac – Csanádpalota (RO–HU Border)", "type": "border", "em": "112", "elev": 88, "note_bg": "Основен магистрален граничен пункт Румъния–Унгария (A1 / M43).", "note_en": "Main motorway border crossing Romania–Hungary (A1 / M43)."}, {"id": "vienna", "cc": "AT", "lat": 48.2082, "lon": 16.3738, "bg": "Виена (Столица Австрия / Дунав)", "en": "Vienna (Capital of Austria / Danube)", "type": "capital", "em": "112", "elev": 171, "note_bg": "На 60 км западно от Братислава; коридори към Бърно, Прага, Мюнхен и Грац.", "note_en": "60 km west of Bratislava; corridors to Brno, Prague, Munich, and Graz."}, {"id": "warsaw", "cc": "PL", "lat": 52.2297, "lon": 21.0122, "bg": "Варшава (Столица Полша / Висла)", "en": "Warsaw (Capital of Poland / Vistula)", "type": "capital", "em": "112", "elev": 110, "note_bg": "Коридор S8/A1 към Катовице и Острава (CZ).", "note_en": "S8/A1 corridor south toward Katowice and Ostrava (CZ)."}, {"id": "katowice", "cc": "PL", "lat": 50.2649, "lon": 19.0238, "bg": "Катовице (Силезия / Полша)", "en": "Katowice (Silesia / Poland)", "type": "hub", "em": "112", "elev": 266, "note_bg": "На 90 км СИ от Острава по магистрала A1.", "note_en": "90 km NE of Ostrava via A1 motorway."}, {"id": "berlin", "cc": "DE", "lat": 52.52, "lon": 13.405, "bg": "Берлин (Столица Германия)", "en": "Berlin (Capital of Germany)", "type": "capital", "em": "112", "elev": 34, "note_bg": "Магистрала A13/A17 към Дрезден и Прага.", "note_en": "A13/A17 motorway south toward Dresden and Prague."}, {"id": "munich", "cc": "DE", "lat": 48.1351, "lon": 11.582, "bg": "Мюнхен (Бавария / Германия)", "en": "Munich (Bavaria / Germany)", "type": "city", "em": "112", "elev": 519, "note_bg": "Възел към Залцбург/Виена (A8) и Пилзен/Прага (A93/D5).", "note_en": "Hub toward Salzburg/Vienna (A8) and Plzeň/Prague (A93/D5)."}, {"id": "paris", "cc": "FR", "lat": 48.8566, "lon": 2.3522, "bg": "Париж (Столица Франция)", "en": "Paris (Capital of France)", "type": "capital", "em": "112", "elev": 35, "note_bg": "Западноевропейски възел по р. Сена.", "note_en": "Western European hub on Seine River."}, {"id": "london", "cc": "UK", "lat": 51.5074, "lon": -0.1278, "bg": "Лондон (Обединено кралство)", "en": "London (United Kingdom)", "type": "capital", "em": "999", "elev": 11, "note_bg": "Спешен номер 999 или 112; изход към Евротунела/Довър (M20).", "note_en": "Emergency 999 or 112; exit via M20 toward Dover/Channel Tunnel."}, {"id": "rome", "cc": "IT", "lat": 41.9028, "lon": 12.4964, "bg": "Рим (Столица Италия)", "en": "Rome (Capital of Italy)", "type": "capital", "em": "112", "elev": 21, "note_bg": "Централна Италия; магистрала A1 север–юг.", "note_en": "Central Italy; A1 north–south motorway spine."}, {"id": "madrid", "cc": "ES", "lat": 40.4168, "lon": -3.7038, "bg": "Мадрид (Столица Испания)", "en": "Madrid (Capital of Spain)", "type": "capital", "em": "112", "elev": 657, "note_bg": "Централно плато на Иберийския полуостров.", "note_en": "Central Iberian plateau hub."}, {"id": "athens", "cc": "GR", "lat": 37.9838, "lon": 23.7275, "bg": "Атина (Столица Гърция)", "en": "Athens (Capital of Greece)", "type": "capital", "em": "112", "elev": 70, "note_bg": "Южен край на Балканския коридор E75 от Солун/Кулата.", "note_en": "Southern terminus of Balkan E75 corridor from Thessaloniki/Kulata."}, {"id": "thessaloniki", "cc": "GR", "lat": 40.6401, "lon": 22.9444, "bg": "Солун (Северна Гърция / Егейско море)", "en": "Thessaloniki (Northern Greece / Aegean)", "type": "city", "em": "112", "elev": 15, "note_bg": "На 105 км южно от ГКПП Кулата; пристанище и изход към Игуменица/Атина.", "note_en": "105 km south of Kulata border; major port & junction for Athens/Igoumenitsa."}, {"id": "zagreb", "cc": "HR", "lat": 45.815, "lon": 15.9819, "bg": "Загреб (Столица Хърватия)", "en": "Zagreb (Capital of Croatia)", "type": "capital", "em": "112", "elev": 122, "note_bg": "Кръстопът към Любляна, Виена, Будапеща и Белград.", "note_en": "Crossroads to Ljubljana, Vienna, Budapest, and Belgrade."}, {"id": "ljubljana", "cc": "SI", "lat": 46.0569, "lon": 14.5058, "bg": "Любляна (Столица Словения)", "en": "Ljubljana (Capital of Slovenia)", "type": "capital", "em": "112", "elev": 295, "note_bg": "Алпийски проход между Италия, Австрия и Хърватия.", "note_en": "Alpine gateway between Italy, Austria, and Croatia."}, {"id": "zurich", "cc": "CH", "lat": 47.3769, "lon": 8.5417, "bg": "Цюрих (Швейцария)", "en": "Zurich (Switzerland)", "type": "city", "em": "112", "elev": 408, "note_bg": "Алпийски възел; спешни номера 112 / 117 / 144.", "note_en": "Alpine hub; emergency numbers 112 / 117 / 144."}, {"id": "amsterdam", "cc": "NL", "lat": 52.3676, "lon": 4.9041, "bg": "Амстердам (Нидерландия)", "en": "Amsterdam (Netherlands)", "type": "capital", "em": "112", "elev": -2, "note_bg": "Ниско разположен крайбрежен регион (под морското равнище).", "note_en": "Low-lying coastal region (below sea level)."}, {"id": "brussels", "cc": "BE", "lat": 50.8503, "lon": 4.3517, "bg": "Брюксел (Белгия)", "en": "Brussels (Belgium)", "type": "capital", "em": "112", "elev": 13, "note_bg": "Западноевропейски жп и магистрален възел.", "note_en": "Western European rail and motorway hub."}, {"id": "stockholm", "cc": "SE", "lat": 59.3293, "lon": 18.0686, "bg": "Стокхолм (Швеция)", "en": "Stockholm (Sweden)", "type": "capital", "em": "112", "elev": 28, "note_bg": "Скандинавски балтийски възел.", "note_en": "Scandinavian Baltic hub."}, {"id": "oslo", "cc": "NO", "lat": 59.9139, "lon": 10.7522, "bg": "Осло (Норвегия)", "en": "Oslo (Norway)", "type": "capital", "em": "112", "elev": 23, "note_bg": "Спешни номера 112 (полиция), 113 (спешна помощ).", "note_en": "Emergency 112 (police), 113 (medical)."}, {"id": "kyiv", "cc": "UA", "lat": 50.4501, "lon": 30.5234, "bg": "Киев (Столица Украйна)", "en": "Kyiv (Capital of Ukraine)", "type": "capital", "em": "112", "elev": 179, "note_bg": "Източноевропейски възел на р. Днепър; коридори към Лвов/Полша/Словакия.", "note_en": "Eastern European hub on Dnieper River; corridors to Lviv/Poland/Slovakia."}, {"id": "istanbul", "cc": "TR", "lat": 41.0082, "lon": 28.9784, "bg": "Истанбул (Босфора / Турция)", "en": "Istanbul (Bosphorus / Turkey)", "type": "city", "em": "112", "elev": 40, "note_bg": "Връзка Европа–Азия; на 260 км ИЮИ от Капитан Андреево / Малко Търново.", "note_en": "Europe–Asia link; 260 km ESE of Kapitan Andreevo / Malko Tarnovo."}];
 
-      // Домашни любимци
-      { id: 18, text: "Суха храна и лакомства за кучетата/любимците за минимум 3-5 дни", cat: "Домашни любимци", done: false },
-      { id: 19, text: "Допълнителна вода (поне 1-2 литра дневно) + сгъваеми купички", cat: "Домашни любимци", done: false },
-      { id: 20, text: "Транспортна чанта / раница, резервни поводи и нагръдници", cat: "Домашни любимци", done: false },
-      { id: 21, text: "Европейски ветеринарен паспорт, номер на чип и хигиенни торбички", cat: "Домашни любимци", done: false },
-      { id: 22, text: "Топло одеяло и дрешки за малки породи при студено време", cat: "Домашни любимци", done: false },
+const I18N = {
+  bg: {
+    appTitle: "72Ч ОЦЕЛЯВАНЕ",
+    appSub: "2 ВЪЗРАСТНИ + ЧИХУАХУА",
+    offlineBadge: "● 100% ОФЛАЙН",
+    btnAdd: "+ Артикул",
+    readiness: "Готовност на комплекта",
+    lvlLow: "КРИТИЧНО", lvlMid: "ЧАСТИЧНО", lvlHigh: "ГОТОВ",
+    rotLbl: "Ротация вода и храна (6 мес.)",
+    btnRot: "↻ Обнови",
+    rotLeft: "Остават {d} дни",
+    rotOver: "Просрочено с {d} дни",
+    rotToday: "Последна проверка: днес",
+    rotAgo: "Последна проверка: преди {d} дни",
+    bagsLbl: "Разпределение по раници",
+    btnTip: "ⓘ Тактически съвет",
+    bagAll: "ВСИЧКИ", bag1: "⚖️ РАНИЦА 1", bag1Sub: "тежка", bag2: "🐾 РАНИЦА 2", bag2Sub: "лека + 🐕",
+    bagTag1: "раница 1 · тежка", bagTag2: "раница 2 · лека + 🐕",
+    catAll: "Всички",
+    cats: ["Вода и храна","Медицина","Светлина и връзка","Документи и пари","Подслон и облекло","Кучето 🐕"],
+    searchPh: "Търси в комплекта…",
+    missingBtn: "Липсващи",
+    noMatch: "Няма съвпадения.",
+    mapBadge: "🧭 БЕЗ ИНТЕРНЕТ И БЕЗ GPS",
+    mapTitle: "Офлайн карта на Европа & Навигатор",
+    btnGps: "📡 Опитай GPS",
+    mapDesc: "Вградена векторна карта на Европа, реките, транзитните коридори и 44 ключови града/граници. Изчислява азимут (градуси за компас), посока и разстояние без интернет и без GPS сигнал.",
+    fromLbl: "От точка (Старт)",
+    toLbl: "До точка (Цел)",
+    mDist: "Права / Път (~)",
+    mBear: "Компас Азимут",
+    mTime: "Кола / Пеша",
+    gazTitle: "📍 Справочник: Градове, Проходи и Граници",
+    mapSearchPh: "Търси град, държава или граница (напр. Bílovec, Русе, Кулата)…",
+    setStart: "🚩 Старт",
+    setDest: "🎯 Цел",
+    elevLbl: "Надм. вис.",
+    shopsLbl: "🛒 Къде да купим екипировката",
+    shopsTitle: "Проверени магазини (CZ / BG / EU)",
+    shopsDesc: "Директни линкове към магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.",
+    appsLbl: "📱 Подготовка на смартфона",
+    appsTitle: "7 задължителни офлайн инструмента",
+    appsDesc: "Инсталирайте ги предварително и изтеглете офлайн данните, докато има интернет:",
+    emBadge: "⚠ Авариен модул",
+    emTitle: "Инструменти за оцеляване",
+    emSub: "Работят изцяло офлайн, без мобилна мрежа и без GPS.",
+    toolLight: "Екранен фенер", toolLightSub: "Бяла светлина + SOS",
+    sirenOff: "Звукова свирка", sirenOffSub: "3200 Hz сигнал",
+    sirenOn: "Спри свирката", sirenOnSub: "Свири…",
+    radioTitle: "📻 План за радиовръзка (PMR446)",
+    radioTag: "БЕЗ ЛИЦЕНЗ",
+    radioDesc: "При срив на GSM мрежите използвайте предварително уговорени канали:",
+    ch1Lbl: "ОСНОВЕН КАНАЛ", ch2Lbl: "РЕЗЕРВЕН / АВАРИЕН",
+    radioNote: "🕐 <b>Батерии:</b> включвайте радиостанциите на всеки кръгъл час за 5 минути, ако сте разделени.",
+    notesTitle: "📓 Авариен бележник (офлайн)",
+    notesSaved: "ЗАПАЗЕНО",
+    notesPh: "• Микрочип № на чихуахуато: …\n• Сборен пункт при евакуация: …\n• Телефони на близки и денонощен ветеринар: …\n• Кръвни групи и алергии: …",
+    navList: "Комплект", navMap: "Карти Европа", navGear: "Магазини", navEm: "Авариен",
+    dlgAddTitle: "Нов артикул",
+    phName: "Име (напр. Батерии AA)",
+    phNote: "Бележка (по желание)",
+    btnCancel: "Отказ", btnSave: "Добави",
+    dlgTipTitle: "🎯 Тактически съвет", btnOk: "Разбрано",
+    lightPill: "АВАРИЙНО ОСВЕТЛЕНИЕ АКТИВНО",
+    lightWarn: "Внимание: мигащата светлина може да предизвика припадък при хора с фоточувствителна епилепсия.",
+    strobeStart: "⚡ ВКЛЮЧИ SOS СТРОБОСКОП", strobeStop: "⏹ СПРИ СТРОБОСКОПА",
+    lightClose: "✕ ИЗКЛЮЧИ СВЕТЛИНАТА",
+    toastAdded: "Артикулът е добавен",
+    toastDel: "Артикулът е премахнат",
+    toastRot: "Ротацията е отчетена за днес",
+    toastEnterName: "Въведете име на артикула",
+    toastBackup: "Резервното копие (.json) е изтеглено!",
+    toastGpsOk: "GPS позиция засечена!",
+    toastGpsFail: "Няма GPS сигнал — използвайте ръчния офлайн режим",
+    dirs: ["С","СИ","И","ЮИ","Ю","ЮЗ","З","СЗ"],
+    tips: [
+      "Разпределете водата в двете раници. Ако загубите една, половината остава.",
+      "По-тежките неща (вода, консерви) в Раница 1, а по-леките + чихуахуато в транспортна чанта с втория човек.",
+      "Всеки човек носи собствено копие на документите във водоустойчив плик и своите лекарства.",
+      "Уговорете сборен пункт предварително и запомнете азимута в градуси от офлайн картата.",
+      "Проверявайте храната и батериите на всеки 6 месеца."
+    ]
+  },
+  en: {
+    appTitle: "72H SURVIVAL",
+    appSub: "2 ADULTS + CHIHUAHUA",
+    offlineBadge: "● 100% OFFLINE",
+    btnAdd: "+ Item",
+    readiness: "Kit Readiness",
+    lvlLow: "CRITICAL", lvlMid: "PARTIAL", lvlHigh: "READY",
+    rotLbl: "Water & Food Rotation (6 mo.)",
+    btnRot: "↻ Reset",
+    rotLeft: "{d} days left",
+    rotOver: "Overdue by {d} days",
+    rotToday: "Last check: today",
+    rotAgo: "Last check: {d} days ago",
+    bagsLbl: "Backpack Distribution",
+    btnTip: "ⓘ Tactical Tip",
+    bagAll: "ALL", bag1: "⚖️ BAG 1", bag1Sub: "heavy", bag2: "🐾 BAG 2", bag2Sub: "light + 🐕",
+    bagTag1: "bag 1 · heavy", bagTag2: "bag 2 · light + 🐕",
+    catAll: "All",
+    cats: ["Water & Food","First Aid","Light & Comms","Docs & Cash","Shelter & Gear","Dog 🐕"],
+    searchPh: "Search kit…",
+    missingBtn: "Missing",
+    noMatch: "No matching items.",
+    mapBadge: "🧭 NO INTERNET & NO GPS REQUIRED",
+    mapTitle: "Offline Europe Map & Dead-Reckoning",
+    btnGps: "📡 Try GPS",
+    mapDesc: "Built-in vector map of Europe, major rivers, transit corridors, and 44 key cities/borders. Calculates compass bearing, direction, and distance with zero internet and zero GPS signal.",
+    fromLbl: "Start Point (Origin)",
+    toLbl: "Destination (Target)",
+    mDist: "Direct / Road (~)",
+    mBear: "Compass Bearing",
+    mTime: "Drive / Walk",
+    gazTitle: "📍 Gazetteer: Cities, Passes & Borders",
+    mapSearchPh: "Search city, country, or border (e.g. Bílovec, Ruse, Kulata)…",
+    setStart: "🚩 Set Start",
+    setDest: "🎯 Set Target",
+    elevLbl: "Elev.",
+    shopsLbl: "🛒 Where to Buy Gear",
+    shopsTitle: "Trusted Stores (CZ / BG / EU)",
+    shopsDesc: "Direct links to trusted retailers for outdoor survival gear, first-aid kits, power banks, and Chihuahua travel gear.",
+    appsLbl: "📱 Smartphone Readiness",
+    appsTitle: "7 Essential Offline Tools",
+    appsDesc: "Install these ahead of time and download offline data while internet is available:",
+    emBadge: "⚠ Emergency Module",
+    emTitle: "Survival Tools",
+    emSub: "Work 100% offline with zero cellular signal and zero GPS.",
+    toolLight: "Screen Flashlight", toolLightSub: "White light + SOS",
+    sirenOff: "Audio Whistle", sirenOffSub: "3200 Hz signal",
+    sirenOn: "Stop Whistle", sirenOnSub: "Sounding…",
+    radioTitle: "📻 Radio Comms Plan (PMR446)",
+    radioTag: "LICENSE-FREE",
+    radioDesc: "If mobile networks collapse, use pre-agreed PMR446 channels:",
+    ch1Lbl: "PRIMARY CHANNEL", ch2Lbl: "BACKUP / EMERGENCY",
+    radioNote: "🕐 <b>Battery saving:</b> turn radios on at the top of every hour for 5 minutes if separated.",
+    notesTitle: "📓 Emergency Notebook (Offline)",
+    notesSaved: "SAVED",
+    notesPh: "• Chihuahua microchip #: …\n• Evacuation rally point: …\n• Family & 24/7 vet phone numbers: …\n• Blood types & allergies: …",
+    navList: "Kit", navMap: "Europe Map", navGear: "Stores", navEm: "Emergency",
+    dlgAddTitle: "New Item",
+    phName: "Item name (e.g. AA Batteries)",
+    phNote: "Note (optional)",
+    btnCancel: "Cancel", btnSave: "Add",
+    dlgTipTitle: "🎯 Tactical Tip", btnOk: "Got it",
+    lightPill: "EMERGENCY LIGHT ACTIVE",
+    lightWarn: "Warning: flashing strobe light may trigger seizures in people with photosensitive epilepsy.",
+    strobeStart: "⚡ START SOS STROBE", strobeStop: "⏹ STOP STROBE",
+    lightClose: "✕ TURN OFF LIGHT",
+    toastAdded: "Item added",
+    toastDel: "Item removed",
+    toastRot: "Rotation marked as checked today",
+    toastEnterName: "Please enter an item name",
+    toastBackup: "Backup (.json) downloaded!",
+    toastGpsOk: "GPS fix acquired!",
+    toastGpsFail: "No GPS signal — using offline manual dead-reckoning",
+    dirs: ["N","NE","E","SE","S","SW","W","NW"],
+    tips: [
+      "Split water across both backpacks. If you lose one bag, half your water remains.",
+      "Pack heavy items (water, cans) in Bag 1; lighter gear + Chihuahua carrier goes with the second person.",
+      "Each person carries their own waterproof copy of IDs and personal medications.",
+      "Agree on an offline rally point in advance and note its compass bearing on the offline map.",
+      "Rotate food, water, and batteries every 6 months."
+    ]
+  }
+};
 
-      // Документи и SOS
-      { id: 23, text: "Водоустойчив плик с копия на лични карти, паспорти, шофьорска книжка и талон на колата", cat: "Документи и SOS", done: false },
-      { id: 24, text: "Пари в брой в дребни банкноти и монети (EUR и локална валута CZK/BGN)", cat: "Документи и SOS", done: false },
-      { id: 25, text: "Хартиен бележник с важни телефонни номера (ако батерията падне)", cat: "Документи и SOS", done: false }
-    ];
+const BASE = [
+  [0,'bag1',
+    {bg:'Питейна вода — 12–18 л',en:'Drinking water — 12–18 L'},
+    {bg:'3 дни × 2 души (бутилки 0,5 л / 1,5 л)',en:'3 days × 2 adults (0.5 L / 1.5 L bottles)'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vak+na+vodu','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=balena+voda',''],['eMAG BG','https://www.emag.bg/search/kanistra+za+voda','']]
+  ],
+  [0,'bag1',
+    {bg:'Вода за кучето — 1–3 л',en:'Dog drinking water — 1–3 L'},
+    {bg:'200–300 мл/ден + резерв',en:'200–300 ml/day + reserve'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=cestovni+lahev+pro+psa','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=cestovni+lahev','pet']]
+  ],
+  [0,'bag1',
+    {bg:'Консерви и готова храна (6–8 бр.)',en:'Canned & ready-to-eat meals (6–8)'},
+    {bg:'Месо, риба, боб с лесно отваряне',en:'Meat, fish, beans with pull-tab'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=lyofilizovana+strava','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=hotova+jidla+na+cesty','']]
+  ],
+  [0,'bag2',
+    {bg:'Сурови ядки, крекери и протеинови барчета',en:'Raw nuts, crackers & protein bars'},
+    {bg:'500 г ядки + 6–8 барчета за енергия',en:'500 g nuts + 6–8 energy bars'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=energeticke+tycinky','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=orechy+a+susene+ovoce','']]
+  ],
+  [0,'bag2',
+    {bg:'Храна за чихуахуа (300–400 г + паучове)',en:'Chihuahua food (300–400 g + pouches)'},
+    {bg:'В плътен плик с цип + лакомства за успокоение',en:'In zip-lock bag + calming treats'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=granule+civava','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=chihuahua','pet'],['ZooMall BG','https://zoomall.bg/search?q=chihuahua','pet']]
+  ],
+  [1,'bag2',
+    {bg:'Аптечка за първа помощ',en:'First aid kit'},
+    {bg:'Стерилни марли, бинт, лепенки, дезинфектант, ножичка',en:'Sterile gauze, bandages, plasters, antiseptic, scissors'},
+    [['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=autolekarnicka','pharma'],['BENU CZ','https://www.benu.cz/vyhledavani?q=lekarnicka','pharma'],['Decathlon CZ','https://www.decathlon.cz/search?Ntt=lekarnicka','outdoor']]
+  ],
+  [1,'bag2',
+    {bg:'Лични лекарства (за 7–10 дни)',en:'Personal medications (7–10 days)'},
+    {bg:'Хронични лекарства + копие от рецептите',en:'Chronic meds + prescription copies'},
+    [['Dr.Max CZ','https://www.drmax.cz/','pharma'],['BENU CZ','https://www.benu.cz/','pharma']]
+  ],
+  [1,'bag2',
+    {bg:'Общи лекарства (болка, стомах, алергия)',en:'General meds (pain, stomach, allergy)'},
+    {bg:'Обезболяващи, против диария, антихистамин',en:'Painkillers, anti-diarrheal, antihistamine'},
+    [['Dr.Max CZ','https://www.drmax.cz/','pharma'],['Remedium BG','https://remedium.bg/','pharma']]
+  ],
+  [1,'bag2',
+    {bg:'Санитарни материали и маски FFP2/FFP3',en:'Sanitary supplies & FFP2/FFP3 masks'},
+    {bg:'4 маски, мокри кърпички, гел за ръце, сапун, торбички',en:'4 masks, wet wipes, hand sanitizer, soap, waste bags'},
+    [['dm drogerie CZ','https://www.dm.cz/search?query=vlhcene+ubrousky','pharma'],['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=ffp2','pharma']]
+  ],
+  [2,'bag2',
+    {bg:'2 фенера или челника + резервни батерии',en:'2 flashlights or headlamps + spare batteries'},
+    {bg:'По един за всеки (LED с дълъг живот)',en:'One per person (long-runtime LED)'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=celovka','outdoor'],['Alza.cz','https://www.alza.cz/celovky/18854572.htm','']]
+  ],
+  [2,'bag2',
+    {bg:'2 заредени Power Bank (20 000 mAh) + кабели',en:'2 charged Power Banks (20,000 mAh) + cables'},
+    {bg:'За телефоните на двамата (USB-C / Lightning)',en:'For both phones (USB-C / Lightning)'},
+    [['Alza.cz','https://www.alza.cz/powerbanky/18854166.htm',''],['Datart CZ','https://www.datart.cz/powerbanky.html',''],['eMAG BG','https://www.emag.bg/vynshni-baterii/c','']]
+  ],
+  [2,'bag2',
+    {bg:'Уоки-токи PMR446 (2 бр.)',en:'PMR446 Walkie-Talkies (pair)'},
+    {bg:'Без лиценз • Канали CH 01 и CH 08',en:'License-free • Channels CH 01 & CH 08'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vysilacky','outdoor'],['Alza.cz','https://www.alza.cz/vysilacky/18850213.htm','']]
+  ],
+  [2,'bag1',
+    {bg:'Аварийно радио с динамо и солар (FM/AM)',en:'Dynamo & solar emergency radio (FM/AM)'},
+    {bg:'За официални съобщения без интернет и ток',en:'For official broadcasts without power/internet'},
+    [['Alza.cz','https://www.alza.cz/search.htm?exps=dynamo+radio',''],['Amazon DE','https://www.amazon.de/s?k=kurbelradio+notfall','']]
+  ],
+  [3,'bag2',
+    {bg:'Лични документи + копия във водоустойчив плик',en:'IDs, passports & copies in waterproof pouch'},
+    {bg:'ЛК, паспорти, шофьорски книжки, нотариални актове',en:'ID cards, passports, driver licenses, deeds'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vodotesne+pouzdro','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=vodotesne+pouzdro+na+doklady','']]
+  ],
+  [3,'bag2',
+    {bg:'Пари в брой (дребни банкноти и монети)',en:'Cash in small bills & coins'},
+    {bg:'Разделени на две места (EUR / CZK / BGN)',en:'Split in two places (CZK / EUR / BGN)'},
+    []
+  ],
+  [3,'bag2',
+    {bg:'Хартиена карта, контакти и 2 комплекта ключове',en:'Paper map, contacts & 2 sets of spare keys'},
+    {bg:'Сборен пункт, телефони на близки и ветеринар',en:'Rally point, family & vet phone numbers'},
+    []
+  ],
+  [4,'bag1',
+    {bg:'Термоодеяла / спасителни фолиа (3 бр.)',en:'Emergency thermal blankets (3 pcs)'},
+    {bg:'2 за двамата + 1 за чантата на чихуахуато',en:'2 for adults + 1 to wrap Chihuahua carrier'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=izotermicka+folie','outdoor'],['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=izotermicka+folie','pharma']]
+  ],
+  [4,'bag1',
+    {bg:'Топли дрехи, термобельо и 2 дъждобрана',en:'Warm clothes, thermal layers & 2 raincoats'},
+    {bg:'По 3 чифта бельо, топли чорапи и удобни обувки',en:'3 pairs underwear, warm socks & sturdy shoes'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=plastenka','outdoor'],['SportsDirect','https://cz.sportsdirect.com/','outdoor']]
+  ],
+  [4,'bag1',
+    {bg:'Мултитул, 2 запалки, здраво тиксо и 2 свирки',en:'Multitool, 2 lighters, duct tape & 2 whistles'},
+    {bg:'Базови инструменти за ремонт и сигнализация',en:'Essential tools for repairs & signaling'},
+    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=pistalka','outdoor'],['Alza.cz','https://www.alza.cz/multifunkcni-noze/18852846.htm','']]
+  ],
+  [5,'bag2',
+    {bg:'Транспортна чанта / слинг за чихуахуа',en:'Chihuahua carrier bag / sling'},
+    {bg:'Задължително при стълби, тълпи и счупени стъкла',en:'Essential for stairs, crowds & broken glass'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=prepravni+taska+pro+psa','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=prepravni+taska','pet'],['ZooMall BG','https://zoomall.bg/search?q=transportna+chanta','pet']]
+  ],
+  [5,'bag2',
+    {bg:'Нагръдник, повод и медальон с телефон',en:'Harness, leash & engraved ID tag'},
+    {bg:'Нагръдникът е по-безопасен от нашийник при паника',en:'Harness is safer than a collar during panic'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=postroj+pro+civavu','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=postroj+xs','pet']]
+  ],
+  [5,'bag2',
+    {bg:'Ветеринарен паспорт, микрочип и снимка на кучето',en:'Vet passport, microchip # & current photo'},
+    {bg:'Копия във водоустойчив плик + ампула за паразити',en:'Copies in waterproof pouch + parasite meds'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=antiparazitika+pro+psy','pet']]
+  ],
+  [5,'bag2',
+    {bg:'Топла дрешка за чихуахуа + сгъваема купичка',en:'Warm Chihuahua sweater + collapsible bowl'},
+    {bg:'Чихуахуа изстиват много бързо при стрес и студ',en:'Chihuahuas lose body heat rapidly in stress/cold'},
+    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=skladaci+miska','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=oblek+pro+civavu','pet']]
+  ]
+];
 
-    let state = JSON.parse(localStorage.getItem(KEY) || "null") || {
-      items: DEFAULT_ITEMS,
-      notes: "",
-      remainingSec: 72 * 3600,
-      running: false,
-      lastTick: null
-    };
+const STORES_DATA = [
+  { name: "Decathlon CZ / BG", sub: {bg:"Раници, челници, термоодеяла, дъждобрани",en:"Backpacks, headlamps, thermal blankets"}, url: "https://www.decathlon.cz/" },
+  { name: "Alza.cz / eMAG", sub: {bg:"Power Bank, уоки-токи PMR446, динамо радио",en:"Power banks, PMR446 radios, dynamo radio"}, url: "https://www.alza.cz/" },
+  { name: "Super zoo / Zooplus", sub: {bg:"Чанта за чихуахуа, нагръдник, храна, купички",en:"Chihuahua carrier, harness, food, bowls"}, url: "https://www.superzoo.cz/" },
+  { name: "Dr.Max / BENU", sub: {bg:"Аптечка, марли, дезинфектанти, лекарства",en:"First aid kits, bandages, antiseptics, meds"}, url: "https://www.drmax.cz/" }
+];
 
-    let activeCategory = "Всички";
+const PHONE_APPS_DATA = [
+  {
+    icon: "🗺️",
+    title: {bg:"1. Офлайн карти и навигация (пълна топография)",en:"1. Offline Full Topographic Maps"},
+    desc: {bg:"Organic Maps или Mapy.cz — изтеглете картите на Чехия, България, Сърбия, Унгария и Словакия предварително.",en:"Organic Maps or Mapy.cz — download CZ, BG, RS, HU, and SK maps in advance for street-level routing."},
+    links: [["Organic Maps","https://organicmaps.app/"],["Mapy.cz","https://mapy.cz/"]]
+  },
+  {
+    icon: "🚑",
+    title: {bg:"2. Първа помощ офлайн",en:"2. Offline First Aid"},
+    desc: {bg:"Záchranka (CZ) + приложение на Червения кръст за спешни протоколи при рани, изгаряния и задушаване.",en:"Záchranka (CZ) + Red Cross First Aid app for step-by-step emergency instructions."},
+    links: [["Záchranka App","https://www.zachrankaapp.cz/"],["Red Cross","https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html"]]
+  },
+  {
+    icon: "📍",
+    title: {bg:"3. Точно споделяне на локация",en:"3. Exact Location Sharing"},
+    desc: {bg:"what3words — разделя света на квадрати 3×3 метра с 3 думи. Работи 100% офлайн за спасители.",en:"what3words — divides the world into 3×3 m squares with 3 words. Works 100% offline."},
+    links: [["what3words","https://what3words.com/"]]
+  },
+  {
+    icon: "💬",
+    title: {bg:"4. Mesh чат без интернет (Bluetooth)",en:"4. Mesh Chat Without Internet"},
+    desc: {bg:"Briar или Bridgefy — изпращане на съобщения между телефони наблизо през Bluetooth/Wi-Fi Direct при срив на мрежата.",en:"Briar or Bridgefy — peer-to-peer messaging over Bluetooth/Wi-Fi when cell towers are down."},
+    links: [["Briar Project","https://briarproject.org/"]]
+  },
+  {
+    icon: "💳",
+    title: {bg:"5. Достъп до пари и валути",en:"5. Money & Currency Access"},
+    desc: {bg:"Revolut / Wise + резервни банкноти в брой (защото ПОС терминалите спират без ток).",en:"Revolut / Wise + physical cash in small bills (card terminals fail during power outages)."},
+    links: [["Revolut","https://www.revolut.com/"]]
+  },
+  {
+    icon: "📻",
+    title: {bg:"6. Официални предупреждения",en:"6. Official Alerts"},
+    desc: {bg:"Включете Cell Broadcast (Wireless Emergency Alerts) в настройките на телефона за сирени и съобщения от властите.",en:"Enable Cell Broadcast / Wireless Emergency Alerts in phone settings for government alerts."},
+    links: []
+  },
+  {
+    icon: "🐕",
+    title: {bg:"7. Офлайн досие на чихуахуато",en:"7. Offline Chihuahua Profile"},
+    desc: {bg:"Снимки на ветеринарния паспорт, номер на микрочип и тази инсталирана PWA програма на началния екран.",en:"Photos of vet passport, microchip number, and this PWA installed on your home screen."},
+    links: []
+  }
+];
 
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    }
+const K = 'tac72v3_eu';
+const S = {lang:'bg', ch:[], cu:[], rot:'', notes:'', fromId:'bilovec', toId:'ruse'};
+try { Object.assign(S, JSON.parse(localStorage.getItem(K)) || {}); } catch(e) {}
+if (!['bg','en'].includes(S.lang)) S.lang = 'bg';
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); return true; } catch(e) { return false; } };
 
-    function formatDuration(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const h = String(Math.floor(s / 3600)).padStart(2, "0");
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${h}:${m}:${r}`;
-    }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const t = () => I18N[S.lang] || I18N.bg;
 
-    function render() {
-      const container = document.getElementById("checklistContainer");
-      container.innerHTML = "";
+function getItems() {
+  const lang = S.lang || 'bg';
+  const baseMapped = BASE.map((b, i) => ({
+    id: 'i' + i,
+    cat: b[0],
+    bag: b[1],
+    name: b[2][lang] || b[2].bg,
+    note: b[3][lang] || b[3].bg,
+    links: b[4] || []
+  }));
+  const customMapped = (S.cu || []).map(c => ({ ...c, links: [] }));
+  return [...baseMapped, ...customMapped];
+}
 
-      const filtered = activeCategory === "Всички"
-        ? state.items
-        : state.items.filter(i => i.cat === activeCategory);
+let V = {bag:'all', cat:-1, miss:false};
 
-      filtered.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "item" + (item.done ? " done" : "");
-        row.innerHTML = `
-          <label>
-            <input type="checkbox" ${item.done ? "checked" : ""} />
-            <span class="txt">${item.text}</span>
-          </label>
-          <span class="tag">${item.cat}</span>
-          <button class="sec" style="padding:4px 9px;font-size:0.8rem;" title="Изтрий">✕</button>
-        `;
-        row.querySelector("input").addEventListener("change", e => {
-          item.done = e.target.checked;
-          save();
-          render();
-        });
-        row.querySelector("button").addEventListener("click", () => {
-          state.items = state.items.filter(x => x.id !== item.id);
-          save();
-          render();
-        });
-        container.appendChild(row);
-      });
+function setLang(l) {
+  S.lang = l;
+  save();
+  applyI18n();
+  render();
+  populateMapSelects();
+  updateNav();
+  renderGazetteer();
+  renderGearAndApps();
+}
 
-      const total = state.items.length;
-      const doneCount = state.items.filter(i => i.done).length;
-      const pct = total ? Math.round((doneCount / total) * 100) : 0;
-      document.getElementById("readinessBar").style.width = pct + "%";
-      document.getElementById("readinessText").textContent = `Обща готовност: ${pct}%`;
-      document.getElementById("countText").textContent = `${doneCount} / ${total} готови`;
-    }
+function applyI18n() {
+  const d = t();
+  $('btn-bg').classList.toggle('on', S.lang === 'bg');
+  $('btn-en').classList.toggle('on', S.lang === 'en');
+  $('ui-app-title').textContent = d.appTitle;
+  $('ui-app-sub').textContent = d.appSub;
+  $('ui-offline-badge').textContent = d.offlineBadge;
+  $('ui-btn-add').textContent = d.btnAdd;
+  $('ui-readiness').textContent = d.readiness;
+  $('ui-rot-lbl').textContent = d.rotLbl;
+  $('ui-btn-rot').textContent = d.btnRot;
+  $('ui-bags-lbl').textContent = d.bagsLbl;
+  $('ui-btn-tip').textContent = d.btnTip;
+  $('ui-bag-all').textContent = d.bagAll;
+  $('ui-bag-1').textContent = d.bag1;
+  $('ui-bag1-sub').textContent = d.bag1Sub;
+  $('ui-bag-2').textContent = d.bag2;
+  $('ui-bag2-sub').textContent = d.bag2Sub;
+  $('q').placeholder = d.searchPh;
+  $('ui-map-badge').textContent = d.mapBadge;
+  $('ui-map-title').textContent = d.mapTitle;
+  $('ui-btn-gps').textContent = d.btnGps;
+  $('ui-map-desc').textContent = d.mapDesc;
+  $('ui-from-lbl').textContent = d.fromLbl;
+  $('ui-to-lbl').textContent = d.toLbl;
+  $('ui-m-dist').textContent = d.mDist;
+  $('ui-m-bear').textContent = d.mBear;
+  $('ui-m-time').textContent = d.mTime;
+  $('ui-gaz-title').textContent = d.gazTitle;
+  $('mapSearch').placeholder = d.mapSearchPh;
+  $('ui-shops-lbl').textContent = d.shopsLbl;
+  $('ui-shops-title').textContent = d.shopsTitle;
+  $('ui-shops-desc').textContent = d.shopsDesc;
+  $('ui-apps-lbl').textContent = d.appsLbl;
+  $('ui-apps-title').textContent = d.appsTitle;
+  $('ui-apps-desc').textContent = d.appsDesc;
+  $('ui-em-badge').textContent = d.emBadge;
+  $('ui-em-title').textContent = d.emTitle;
+  $('ui-em-sub').textContent = d.emSub;
+  $('ui-tool-light').textContent = d.toolLight;
+  $('ui-tool-light-sub').textContent = d.toolLightSub;
+  if (!O) {
+    $('siren-t').textContent = d.sirenOff;
+    $('siren-s').textContent = d.sirenOffSub;
+  }
+  $('ui-radio-title').textContent = d.radioTitle;
+  $('ui-radio-tag').textContent = d.radioTag;
+  $('ui-radio-desc').textContent = d.radioDesc;
+  $('ui-ch1-lbl').textContent = d.ch1Lbl;
+  $('ui-ch2-lbl').textContent = d.ch2Lbl;
+  $('ui-radio-note').innerHTML = d.radioNote;
+  $('ui-notes-title').textContent = d.notesTitle;
+  $('saved').textContent = d.notesSaved;
+  $('notes').placeholder = d.notesPh;
+  $('ui-nav-list').textContent = d.navList;
+  $('ui-nav-map').textContent = d.navMap;
+  $('ui-nav-gear').textContent = d.navGear;
+  $('ui-nav-em').textContent = d.navEm;
+  $('ui-dlg-add-title').textContent = d.dlgAddTitle;
+  $('a-name').placeholder = d.phName;
+  $('a-note').placeholder = d.phNote;
+  $('ui-opt-b1').textContent = d.bagTag1;
+  $('ui-opt-b2').textContent = d.bagTag2;
+  $('ui-btn-cancel').textContent = d.btnCancel;
+  $('ui-btn-save').textContent = d.btnSave;
+  $('ui-dlg-tip-title').textContent = d.dlgTipTitle;
+  $('ui-btn-ok').textContent = d.btnOk;
+  $('ui-light-pill').textContent = d.lightPill;
+  $('ui-light-warn').textContent = d.lightWarn;
+  $('strobe-btn').textContent = strobeT ? d.strobeStop : d.strobeStart;
+  $('ui-light-close').textContent = d.lightClose;
+  $('a-cat').innerHTML = d.cats.map((c, k) => `<option value="${k}">${esc(c)}</option>`).join('');
+}
 
-    // Category tabs
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
-        render();
-      });
-    });
+function setBag(b){ V.bag = b; render(); }
+function setCat(c){ V.cat = c; render(); }
+function toggleMiss(){ V.miss = !V.miss; render(); }
 
-    // Add item
-    document.getElementById("addItemBtn").addEventListener("click", () => {
-      const inp = document.getElementById("newItemInput");
-      const cat = document.getElementById("newItemCategory").value;
-      const text = inp.value.trim();
-      if (!text) return;
-      state.items.unshift({ id: Date.now(), text, cat, done: false });
-      inp.value = "";
-      save();
-      render();
-    });
+function toggleItem(id){
+  const i = S.ch.indexOf(id);
+  i < 0 ? S.ch.push(id) : S.ch.splice(i, 1);
+  save(); render();
+}
+function delItem(id){
+  S.cu = S.cu.filter(x => x.id !== id);
+  S.ch = S.ch.filter(x => x !== id);
+  save(); render(); toast(t().toastDel);
+}
+function addItem(){
+  const n = $('a-name').value.trim();
+  if (!n) { toast(t().toastEnterName); return; }
+  S.cu.push({id:'c'+Date.now(), cat:+$('a-cat').value, bag:$('a-bag').value, name:n, note:$('a-note').value.trim()});
+  $('a-name').value = ''; $('a-note').value = '';
+  save(); closeDlg('dlg-add'); render(); toast(t().toastAdded);
+}
 
-    // Notes
-    const notesEl = document.getElementById("notesField");
-    notesEl.value = state.notes || "";
-    notesEl.addEventListener("input", () => {
-      state.notes = notesEl.value;
-      save();
-    });
+function render(){
+  const dObj = t();
+  const all = getItems(), ch = new Set(S.ch);
+  const n = all.length, d = all.filter(i => ch.has(i.id)).length, p = n ? Math.round(d/n*100) : 0;
+  $('done').textContent = d; $('total').textContent = n; $('pct').textContent = p + '%'; $('bar').style.width = p + '%';
+  const b = $('badge');
+  b.dataset.level = p >= 90 ? 'high' : p >= 50 ? 'mid' : 'low';
+  b.textContent = p >= 90 ? dObj.lvlHigh : p >= 50 ? dObj.lvlMid : dObj.lvlLow;
 
-    // Timer
-    const timerDisplay = document.getElementById("timerDisplay");
-    const startPauseBtn = document.getElementById("startPauseBtn");
+  for (const k of ['all','bag1','bag2']) {
+    const a = all.filter(i => k === 'all' || i.bag === k);
+    $('c-' + k).textContent = a.filter(i => ch.has(i.id)).length + '/' + a.length;
+  }
+  document.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', s.dataset.bag === V.bag));
 
-    function updateTimer() {
-      if (state.running && state.lastTick) {
-        const diff = Math.floor((Date.now() - state.lastTick) / 1000);
-        if (diff > 0) {
-          state.remainingSec = Math.max(0, state.remainingSec - diff);
-          state.lastTick = Date.now();
-          if (state.remainingSec === 0) state.running = false;
-          save();
-        }
-      }
-      timerDisplay.textContent = formatDuration(state.remainingSec);
-      startPauseBtn.textContent = state.running ? "Пауза" : "Старт";
-    }
+  $('cats').innerHTML = [dObj.catAll, ...dObj.cats].map((c,k) => {
+    const on = k === 0 ? V.cat < 0 : V.cat === k-1;
+    return `<button class="chip${on?' on':''}" onclick="setCat(${k-1})">${esc(c)}</button>`;
+  }).join('');
 
-    startPauseBtn.addEventListener("click", () => {
-      state.running = !state.running;
-      state.lastTick = state.running ? Date.now() : null;
-      save();
-      updateTimer();
-    });
+  $('miss').classList.toggle('on', V.miss);
+  $('miss').textContent = (V.miss ? '☑ ' : '☐ ') + dObj.missingBtn;
 
-    document.getElementById("resetTimerBtn").addEventListener("click", () => {
-      state.running = false;
-      state.lastTick = null;
-      state.remainingSec = 72 * 3600;
-      save();
-      updateTimer();
-    });
+  const q = $('q').value.trim().toLowerCase();
+  const L = all.filter(i =>
+    (V.bag === 'all' || i.bag === V.bag) &&
+    (V.cat < 0 || i.cat === V.cat) &&
+    (!V.miss || !ch.has(i.id)) &&
+    (!q || (i.name + ' ' + i.note).toLowerCase().includes(q)));
 
-    // Export / Import
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "72h-survival-backup.json";
-      a.click();
-    });
+  const bagNames = { bag1: dObj.bagTag1, bag2: dObj.bagTag2 };
 
-    document.getElementById("importTriggerBtn").addEventListener("click", () => {
-      document.getElementById("importFile").click();
-    });
+  $('list').innerHTML = L.length ? L.map(i => {
+    const c = ch.has(i.id), custom = i.id[0] === 'c';
+    const linksHtml = (i.links && i.links.length)
+      ? `<div class="shop-strip" onclick="event.stopPropagation()">
+          ${i.links.map(lk => `<a class="shop-link ${lk[2]||''}" href="${lk[1]}" target="_blank" rel="noopener">🛒 ${esc(lk[0])} ↗</a>`).join('')}
+         </div>`
+      : '';
+    return `<div class="item${c?' done':''}" role="button" tabindex="0" onclick="toggleItem('${i.id}')">
+      <span class="box">${c ? '✓' : ''}</span>
+      <span class="meta">
+        <span class="t">${esc(i.name)}</span>
+        <span class="n">${esc(i.note ? i.note + ' · ' : '')}${esc(dObj.cats[i.cat])} · ${esc(bagNames[i.bag])}</span>
+        ${linksHtml}
+      </span>
+      ${custom ? `<button class="del" aria-label="Remove" onclick="event.stopPropagation();delItem('${i.id}')">✕</button>` : ''}
+    </div>`;
+  }).join('') : `<p class="muted center">${esc(dObj.noMatch)}</p>`;
 
-    document.getElementById("importFile").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.items)) {
-            state = parsed;
-            notesEl.value = state.notes || "";
-            save();
-            render();
-            updateTimer();
-          }
-        } catch (err) {
-          alert("Невалиден JSON файл.");
-        }
-      };
-      reader.readAsText(file);
-    });
+  const [y, m, dd] = S.rot.split('-').map(Number);
+  const now = new Date();
+  const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m-1, dd)) / 864e5);
+  const left = 180 - days;
+  $('rot-t').textContent = left > 0 ? dObj.rotLeft.replace('{d}', left) : dObj.rotOver.replace('{d}', -left);
+  $('rot-t').className = 'big' + (left <= 14 ? ' red' : '');
+  $('rot-s').textContent = days <= 0 ? dObj.rotToday : dObj.rotAgo.replace('{d}', days);
+}
 
-    // Reset all
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("Сигурен ли си, че искаш да върнеш фабричния списък?")) return;
-      localStorage.removeItem(KEY);
-      state = {
-        items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
-        notes: "",
-        remainingSec: 72 * 3600,
-        running: false,
-        lastTick: null
-      };
-      notesEl.value = "";
-      save();
-      render();
-      updateTimer();
-    });
+/* =========================================================
+   OFFLINE EUROPE MAP & DEAD-RECKONING NAVIGATION ENGINE
+   Works 100% without Internet AND without GPS!
+   ========================================================= */
+let gpsOverride = null; // {lat, lon} if GPS button succeeds
 
-    // SOS Morse Flasher
-    let sosInterval = null;
-    const sosOverlay = document.getElementById("sosOverlay");
-    const morsePattern = [200,200, 200,200, 200,600, 600,200, 600,200, 600,600, 200,200, 200,200, 200,1200];
-    document.getElementById("sosMorseBtn").addEventListener("click", () => {
-      sosOverlay.style.display = "flex";
-      let step = 0;
-      let lit = true;
-      function nextPulse() {
-        if (sosOverlay.style.display === "none") return;
-        sosOverlay.style.background = lit ? "#ffffff" : "#000000";
-        const delay = morsePattern[step % morsePattern.length];
-        lit = !lit;
-        step++;
-        sosInterval = setTimeout(nextPulse, delay);
-      }
-      nextPulse();
-    });
+function latLonToSvg(lat, lon) {
+  // Equirectangular projection tuned for Europe (-10W..35E, 35N..62N) -> 800x620
+  const x = ((lon + 10) / 45) * 740 + 30;
+  const y = ((62 - lat) / 27) * 560 + 25;
+  return { x, y };
+}
 
-    document.getElementById("stopSosBtn").addEventListener("click", () => {
-      sosOverlay.style.display = "none";
-      clearTimeout(sosInterval);
-    });
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
-    // Register Service Worker when served over HTTP/HTTPS
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+function calcBearing(lat1, lon1, lat2, lon2) {
+  const f1 = lat1 * Math.PI / 180, f2 = lat2 * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+  const y = Math.sin(dl) * Math.cos(f2);
+  const x = Math.cos(f1)*Math.sin(f2) - Math.sin(f1)*Math.cos(f2)*Math.cos(dl);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
 
-    // PWA Install Prompt
-    let deferredPrompt;
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installBtn");
-      btn.style.display = "inline-block";
-      btn.onclick = () => {
-        deferredPrompt.prompt();
-        deferredPrompt = null;
-        btn.style.display = "none";
-      };
-    });
+function populateMapSelects() {
+  const lang = S.lang || 'bg';
+  const sorted = [...EUROPE_PLACES].sort((a,b) => a[lang].localeCompare(b[lang]));
+  const opts = (selectedId, includeGps) => {
+    let html = includeGps && gpsOverride
+      ? `<option value="__gps__">📡 GPS (${gpsOverride.lat.toFixed(3)}, ${gpsOverride.lon.toFixed(3)})</option>`
+      : '';
+    html += sorted.map(p => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>[${p.cc}] ${esc(p[lang])}</option>`).join('');
+    return html;
+  };
+  $('selFrom').innerHTML = opts(S.fromId, true);
+  $('selTo').innerHTML = opts(S.toId, false);
+}
 
-    render();
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  </script>
+function getPointById(id) {
+  if (id === '__gps__' && gpsOverride) {
+    return { id:'__gps__', cc:'GPS', lat:gpsOverride.lat, lon:gpsOverride.lon, bg:'Текуща GPS позиция', en:'Current GPS Fix', elev:0, note_bg:'Засечена сателитна позиция.', note_en:'Satellite fix acquired.' };
+  }
+  return EUROPE_PLACES.find(p => p.id === id) || EUROPE_PLACES[0];
+}
+
+function setRoutePoint(which, id) {
+  if (which === 'from') S.fromId = id;
+  else S.toId = id;
+  save();
+  populateMapSelects();
+  updateNav();
+  renderGazetteer();
+}
+
+function updateNav() {
+  const lang = S.lang || 'bg';
+  const dObj = t();
+  const fId = $('selFrom').value || S.fromId;
+  const tId = $('selTo').value || S.toId;
+  if (fId !== '__gps__') S.fromId = fId;
+  S.toId = tId;
+  save();
+
+  const p1 = getPointById(fId);
+  const p2 = getPointById(tId);
+
+  const distDirect = haversineKm(p1.lat, p1.lon, p2.lat, p2.lon);
+  const distRoad = Math.round(distDirect * 1.24);
+  const deg = Math.round(calcBearing(p1.lat, p1.lon, p2.lat, p2.lon));
+  const dirLabel = dObj.dirs[Math.round(deg / 45) % 8];
+
+  const driveHrs = (distRoad / 78).toFixed(1);
+  const walkDays = Math.max(1, Math.ceil(distRoad / 28));
+
+  $('nav-dist').textContent = `${Math.round(distDirect)} / ${distRoad} km`;
+  $('nav-bear').textContent = `${deg}° (${dirLabel})`;
+  $('nav-time').textContent = `${driveHrs}h / ${walkDays}d`;
+  $('mapHudInfo').textContent = `${p1.cc} → ${p2.cc} · ${distRoad} km`;
+
+  // Draw SVG pins & active route line
+  const c1 = latLonToSvg(p1.lat, p1.lon);
+  const c2 = latLonToSvg(p2.lat, p2.lon);
+  const line = $('activeRouteLine');
+  line.setAttribute('x1', c1.x); line.setAttribute('y1', c1.y);
+  line.setAttribute('x2', c2.x); line.setAttribute('y2', c2.y);
+
+  const pinsHtml = EUROPE_PLACES.map(p => {
+    const pt = latLonToSvg(p.lat, p.lon);
+    const isStart = p.id === fId;
+    const isDest = p.id === tId;
+    const r = (isStart || isDest) ? 6.5 : (p.type === 'capital' ? 4.2 : 3);
+    const fill = isStart ? '#84cc16' : (isDest ? '#f97316' : (p.type === 'border' ? '#38bdf8' : '#94a3b8'));
+    const showLabel = isStart || isDest || p.type === 'capital' || ['bilovec','ostrava','brno','ruse','plovdiv','nis','szeged'].includes(p.id);
+    const shortName = p[lang].split('(')[0].trim();
+    return `<g style="cursor:pointer" onclick="setRoutePoint('to','${p.id}')">
+      <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#090d10" stroke-width="1.5"/>
+      ${showLabel ? `<text x="${(pt.x + 6).toFixed(1)}" y="${(pt.y + 3).toFixed(1)}" font-size="${(isStart||isDest)?'11':'8.5'}" font-weight="${(isStart||isDest)?'800':'600'}" fill="${(isStart||isDest)?'#ffffff':'#cbd5e1'}" font-family="sans-serif">${esc(shortName)}</text>` : ''}
+    </g>`;
+  }).join('');
+
+  $('mapPins').innerHTML = pinsHtml;
+
+  // Render Destination Intel Card
+  const noteText = lang === 'bg' ? p2.note_bg : p2.note_en;
+  $('destIntel').innerHTML = `
+    <div class="row">
+      <div>
+        <span class="cc-tag">${p2.cc}</span>
+        <b style="color:#fff;margin-left:6px">${esc(p2[lang])}</b>
+      </div>
+      <span class="mono sm org">☎ ${p2.em} · ${dObj.elevLbl} ${p2.elev}m</span>
+    </div>
+    <div class="mono sm muted" style="margin-top:4px">GPS: ${p2.lat.toFixed(4)}° N, ${p2.lon.toFixed(4)}° E</div>
+    <p class="sm" style="margin:6px 0 0;color:#e2e8f0">${esc(noteText)}</p>
+  `;
+}
+
+function renderGazetteer() {
+  const lang = S.lang || 'bg';
+  const dObj = t();
+  const q = $('mapSearch').value.trim().toLowerCase();
+  const filtered = EUROPE_PLACES.filter(p =>
+    !q || (p.bg + ' ' + p.en + ' ' + p.cc + ' ' + p.note_bg + ' ' + p.note_en).toLowerCase().includes(q)
+  );
+  $('gazCount').textContent = filtered.length;
+  $('gazList').innerHTML = filtered.map(p => {
+    const active = p.id === S.toId;
+    const note = lang === 'bg' ? p.note_bg : p.note_en;
+    return `<div class="place-card${active ? ' active' : ''}">
+      <div class="row">
+        <div><span class="cc-tag">${p.cc}</span> <b style="color:#fff;margin-left:5px">${esc(p[lang])}</b></div>
+        <span class="mono sm muted">☎ ${p.em}</span>
+      </div>
+      <div class="sm muted">${esc(note)}</div>
+      <div class="row" style="margin-top:4px">
+        <span class="mono sm sky">${p.lat.toFixed(2)}°N, ${p.lon.toFixed(2)}°E</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm" onclick="setRoutePoint('from','${p.id}')">${dObj.setStart}</button>
+          <button class="btn org sm" onclick="setRoutePoint('to','${p.id}')">${dObj.setDest}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function tryGpsFix() {
+  if (!navigator.geolocation) { toast(t().toastGpsFail); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      gpsOverride = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      $('gpsStatus').textContent = `GPS: ${gpsOverride.lat.toFixed(2)}, ${gpsOverride.lon.toFixed(2)}`;
+      $('gpsStatus').style.color = '#84cc16';
+      populateMapSelects();
+      $('selFrom').value = '__gps__';
+      updateNav();
+      toast(t().toastGpsOk);
+    },
+    () => {
+      $('gpsStatus').textContent = 'GPS: UNAVAILABLE (OFFLINE OK)';
+      toast(t().toastGpsFail);
+    },
+    { enableHighAccuracy: true, timeout: 6000 }
+  );
+}
+
+// Pan & Zoom for Offline SVG Europe Map
+let mapScale = 1, mapTx = 0, mapTy = 0, dragging = false, startX = 0, startY = 0;
+function applyMapTransform() {
+  $('mapViewport').setAttribute('transform', `translate(${mapTx},${mapTy}) scale(${mapScale})`);
+}
+function zoomMap(factor) {
+  mapScale = Math.min(4.5, Math.max(0.85, mapScale * factor));
+  applyMapTransform();
+}
+function resetMap() {
+  mapScale = 1; mapTx = 0; mapTy = 0;
+  applyMapTransform();
+}
+const svgEl = $('euSvg');
+svgEl.addEventListener('pointerdown', e => {
+  dragging = true; startX = e.clientX - mapTx; startY = e.clientY - mapTy;
+});
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  mapTx = e.clientX - startX; mapTy = e.clientY - startY;
+  applyMapTransform();
+});
+window.addEventListener('pointerup', () => { dragging = false; });
+
+/* =========================================================
+   STORES & APPS
+   ========================================================= */
+function renderGearAndApps() {
+  const lang = S.lang || 'bg';
+  $('storeGrid').innerHTML = STORES_DATA.map(st => `
+    <a class="store-btn" href="${st.url}" target="_blank" rel="noopener">
+      <b>🛒 ${esc(st.name)} ↗</b>
+      <small>${esc(st.sub[lang] || st.sub.bg)}</small>
+    </a>
+  `).join('');
+
+  $('phoneAppsList').innerHTML = PHONE_APPS_DATA.map(ap => `
+    <div class="app-card">
+      <div style="display:flex;gap:11px;align-items:flex-start;flex:1;min-width:0">
+        <div class="app-ico">${ap.icon}</div>
+        <div style="min-width:0;flex:1">
+          <b style="color:#fff;font-size:14px">${esc(ap.title[lang] || ap.title.bg)}</b>
+          <div class="muted sm" style="margin-top:2px">${esc(ap.desc[lang] || ap.desc.bg)}</div>
+          ${ap.links.length ? `<div class="shop-strip" style="margin-top:6px">
+            ${ap.links.map(lk => `<a class="shop-link" href="${lk[1]}" target="_blank" rel="noopener">🔗 ${esc(lk[0])} ↗</a>`).join('')}
+          </div>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function resetRot(){ S.rot = today(); save(); render(); toast(t().toastRot); }
+function saveNotes(){ S.notes = $('notes').value; $('saved').textContent = save() ? t().notesSaved : 'RAM'; }
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `72H-Survival-2plus1-EU-${today()}.json`;
+  a.click();
+  toast(t().toastBackup);
+}
+
+function tab(name){
+  ['list','map','gear','em'].forEach(k => {
+    $('v-' + k).classList.toggle('on', k === name);
+    $('tab-' + k).classList.toggle('on', k === name);
+  });
+  window.scrollTo(0, 0);
+}
+
+function openDlg(id){
+  if (id === 'dlg-tip') {
+    const tips = t().tips;
+    $('tip').textContent = tips[Math.floor(Math.random() * tips.length)];
+  }
+  $(id).showModal();
+}
+function closeDlg(id){ $(id).close(); }
+
+let strobeT = null;
+function openLight(){ $('light').classList.add('on'); }
+function closeLight(){ stopStrobe(); $('light').classList.remove('on'); }
+function toggleStrobe(){ strobeT ? stopStrobe() : startStrobe(); }
+function startStrobe(){
+  let on = false;
+  $('strobe-btn').textContent = t().strobeStop;
+  strobeT = setInterval(() => {
+    on = !on;
+    $('light').style.background = on ? '#000' : '#fff';
+    $('light').style.color = on ? '#fff' : '#000';
+  }, 150);
+}
+function stopStrobe(){
+  clearInterval(strobeT); strobeT = null;
+  $('light').style.background = ''; $('light').style.color = '';
+  $('strobe-btn').textContent = t().strobeStart;
+}
+
+let A = null, O = null, G = null, sT = null;
+function toggleSiren(){
+  if (O) { stopSiren(); return; }
+  try {
+    A = A || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = A.createOscillator(), gain = A.createGain();
+    osc.type = 'square'; osc.frequency.value = 3200; gain.gain.value = 0.16;
+    osc.connect(gain); gain.connect(A.destination); osc.start();
+    let on = true;
+    sT = setInterval(() => { on = !on; gain.gain.value = on ? 0.16 : 0; }, 300);
+    O = osc; G = gain;
+    $('siren-t').textContent = t().sirenOn; $('siren-s').textContent = t().sirenOnSub;
+  } catch(e) {}
+}
+function stopSiren(){
+  clearInterval(sT); sT = null;
+  try { O.stop(); } catch(e) {}
+  O = null; G = null;
+  $('siren-t').textContent = t().sirenOff; $('siren-s').textContent = t().sirenOffSub;
+}
+
+function toast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $('btnInstall').style.display = 'inline-flex';
+});
+async function installPwa() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('btnInstall').style.display = 'none';
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+$('notes').value = S.notes || '';
+if (!S.rot) { S.rot = today(); save(); }
+applyI18n();
+render();
+populateMapSelects();
+updateNav();
+renderGazetteer();
+renderGearAndApps();
+</script>
 </body>
 </html>
