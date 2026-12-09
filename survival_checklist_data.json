@@ -1,6 +1,28 @@
 {
-  "version": "1.2",
+  "version": "1.4",
+  "scope": "Europe (EU / EEA / Pan-European)",
+  "emergency_number": "112",
   "duration_hours": 72,
+  "supported_languages": [
+    "bg",
+    "en",
+    "cs",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pl",
+    "ro",
+    "el",
+    "uk",
+    "nl",
+    "pt",
+    "sv",
+    "hu",
+    "hr",
+    "sr",
+    "tr"
+  ],
   "packing_rules": {
     "max_weight_kg_adult": "10-12",
     "max_body_weight_percent": "15-20%",
@@ -8,40 +30,70 @@
       {
         "zone": "bottom",
         "label": {
-          "bg": "Най-отдолу (леки и обемни)",
-          "en": "Bottom (light & bulky)",
-          "cs": "Dospod (lehké a objemné)"
-        },
-        "examples": {
-          "bg": "Спален чувал, термофолио, резервни дрехи",
-          "en": "Sleeping bag, mylar blanket, spare clothes",
-          "cs": "Spacák, termofólie, náhradní oblečení"
+          "bg": "Най-отдолу (леки и обемни): спален чувал, термофолио, резервни дрехи",
+          "en": "Bottom (light & bulky): sleeping bag, mylar blanket, spare clothes",
+          "cs": "Dospod (lehké a objemné): spacák, termofólie, náhradní oblečení",
+          "de": "Unten (leicht & sperrig): Schlafsack, Rettungsdecke, Wechselkleidung",
+          "fr": "En bas (léger & volumineux) : sac de couchage, couverture de survie, vêtements",
+          "es": "Abajo (ligero y voluminoso): saco de dormir, manta térmica, ropa extra",
+          "it": "In basso (leggero & voluminoso): sacco a pelo, coperta termica, ricambi",
+          "pl": "Na dole (lekkie i objętościowe): śpiwór, koc termiczny, zapasowe ubrania",
+          "ro": "Jos (ușoare și voluminoase): sac de dormit, folie termică, haine de schimb",
+          "el": "Κάτω (ελαφριά & ογκώδη): υπνόσακος, ισοθερμική κουβέρτα, ρούχα",
+          "uk": "Знизу (легке та об'ємне): спальник, термоковдра, запасний одяг",
+          "nl": "Onderin (licht & omvangrijk): slaapzak, reddingsdeken, reservekleding",
+          "pt": "Em baixo (leve e volumoso): saco-cama, manta térmica, roupa extra",
+          "sv": "Längst ner (lätt & skrymmande): sovsäck, räddningsfilt, extrakläder",
+          "hu": "Alul (könnyű és terjedelmes): hálózsák, izolációs fólia, váltóruha",
+          "hr": "Na dnu (lagano i glomazno): vreća za spavanje, termo deka, rezervna odjeća",
+          "sr": "На дну (лагано и гломазно): врећа за спавање, термо ћебе, резервна одећа",
+          "tr": "En altta (hafif ve hacimli): uyku tulumu, termal battaniye, yedek giysi"
         }
       },
       {
         "zone": "middle_spine",
         "label": {
-          "bg": "В средата до гърба (най-тежките)",
-          "en": "Middle near spine (heaviest)",
-          "cs": "Doprostřed k zádům (nejtěžší)"
-        },
-        "examples": {
-          "bg": "Вода, консерви, котлон, powerbank",
-          "en": "Water, canned food, stove, power bank",
-          "cs": "Voda, konzervy, vařič, powerbanka"
+          "bg": "В средата до гърба (най-тежките): вода, консерви, котлон, powerbank",
+          "en": "Middle near spine (heaviest): water, canned food, stove, power bank",
+          "cs": "Doprostřed k zádům (nejtěžší): voda, konzervy, vařič, powerbanka",
+          "de": "Mitte nah am Rücken (am schwersten): Wasser, Konserven, Kocher, Powerbank",
+          "fr": "Au milieu près du dos (le plus lourd) : eau, conserves, réchaud, batterie",
+          "es": "En el medio junto a la espalda (lo más pesado): agua, latas, hornillo, power bank",
+          "it": "Al centro vicino alla schiena (più pesante): acqua, scatolette, fornello, power bank",
+          "pl": "Pośrodku przy plecach (najcięższe): woda, konserwy, kuchenka, powerbank",
+          "ro": "La mijloc lângă spate (cele mai grele): apă, conserve, aragaz, power bank",
+          "el": "Στη μέση κοντά στην πλάτη (τα πιο βαριά): νερό, κονσέρβες, καμινέτο, power bank",
+          "uk": "Посередині біля спини (найважче): вода, консерви, пальник, павербанк",
+          "nl": "Midden tegen de rug (zwaarste): water, conserven, brander, powerbank",
+          "pt": "No meio junto às costas (mais pesado): água, enlatados, fogareiro, power bank",
+          "sv": "I mitten nära ryggen (tyngst): vatten, konserver, stormkök, powerbank",
+          "hu": "Középen a háthoz közel (legnehezebb): víz, konzervek, főző, powerbank",
+          "hr": "U sredini uz leđa (najteže): voda, konzerve, kuhalo, power bank",
+          "sr": "У средини уз леђа (најтеже): вода, конзерве, кувало, power bank",
+          "tr": "Ortada sırta yakın (en ağırlar): su, konserveler, ocak, powerbank"
         }
       },
       {
         "zone": "top_pockets",
         "label": {
-          "bg": "Най-отгоре и странични джобове (бърз достъп)",
-          "en": "Top & side pockets (quick access)",
-          "cs": "Nahoru a boční kapsy (rychlý přístup)"
-        },
-        "examples": {
-          "bg": "Дъждобран, аптечка, челник, документи, свирка",
-          "en": "Rain cover, first aid, headlamp, docs, whistle",
-          "cs": "Pláštěnka, lékárnička, čelovka, doklady, píšťalka"
+          "bg": "Най-отгоре и странични джобове (бърз достъп): дъждобран, аптечка, челник, документи, свирка",
+          "en": "Top & side pockets (quick access): rain cover, first aid, headlamp, docs, whistle",
+          "cs": "Nahoru a boční kapsy (rychlý přístup): pláštěnka, lékárnička, čelovka, doklady, píšťalka",
+          "de": "Oben & Seitentaschen (schneller Zugriff): Regenhülle, Erste Hilfe, Stirnlampe, Dokumente, Pfeife",
+          "fr": "En haut et poches latérales (accès rapide) : housse pluie, secours, lampe, documents, sifflet",
+          "es": "Arriba y bolsillos laterales (acceso rápido): funda lluvia, botiquín, linterna, documentos, silbato",
+          "it": "In alto e tasche laterali (accesso rapido): coprizaino, pronto soccorso, lampada, documenti, fischietto",
+          "pl": "Na górze i kieszenie boczne (szybki dostęp): pokrowiec, apteczka, czołówka, dokumenty, gwizdek",
+          "ro": "Sus și buzunare laterale (acces rapid): husă ploaie, trusă medicală, lanternă, acte, fluier",
+          "el": "Πάνω & πλαϊνές τσέπες (γρήγορη πρόσβαση): αδιάβροχο, φαρμακείο, φακός, έγγραφα, σφυρίχτρα",
+          "uk": "Зверху та бічні кишені (швидкий доступ): дощовик, аптечка, ліхтар, документи, свисток",
+          "nl": "Bovenin & zijvakken (snelle toegang): regenhoes, EHBO, hoofdlamp, documenten, fluitje",
+          "pt": "Em cima e bolsos laterais (acesso rápido): capa chuva, primeiros socorros, lanterna, documentos, apito",
+          "sv": "Överst & sidofickor (snabb åtkomst): regnskydd, första hjälpen, pannlampa, dokument, visselpipa",
+          "hu": "Felül és oldalzsebekben (gyors elérés): esővédő, elsősegély, fejlámpa, iratok, síp",
+          "hr": "Na vrhu i bočni džepovi (brzi pristup): navlaka za kišu, prva pomoć, lampa, dokumenti, zviždaljka",
+          "sr": "На врху и бочни џепови (брз приступ): кабаница, прва помоћ, лампа, документа, пиштаљка",
+          "tr": "Üstte ve yan ceplerde (hızlı erişim): yağmurluk, ilk yardım, kafa lambası, belgeler, düdük"
         }
       }
     ]
@@ -50,312 +102,330 @@
     {
       "id": "grab_and_go_5min",
       "title": {
-        "bg": "Топ 10 при 5 минути за тръгване",
-        "en": "Top 10 — 5-Minute Grab & Go",
-        "cs": "Top 10 — Odchod do 5 minut"
+        "bg": "Топ 10 при 5 минути за тръгване (Европа / 112)",
+        "en": "Top 10 — 5-Minute Evacuation (Europe / 112)",
+        "cs": "Top 10 — Odchod do 5 minut (Evropa / 112)",
+        "de": "Top 10 — 5-Minuten-Evakuierung (Europa / 112)",
+        "fr": "Top 10 — Évacuation en 5 min (Europe / 112)",
+        "es": "Top 10 — Evacuación en 5 min (Europa / 112)",
+        "it": "Top 10 — Evacuazione in 5 min (Europa / 112)",
+        "pl": "Top 10 — Ewakuacja w 5 min (Europa / 112)",
+        "ro": "Top 10 — Evacuare în 5 min (Europa / 112)",
+        "el": "Top 10 — Εκκένωση σε 5 λεπτά (Ευρώπη / 112)",
+        "uk": "Топ 10 — Евакуація за 5 хв (Європа / 112)",
+        "nl": "Top 10 — Evacuatie in 5 min (Europa / 112)",
+        "pt": "Top 10 — Evacuação em 5 min (Europa / 112)",
+        "sv": "Topp 10 — Evakuering på 5 min (Europa / 112)",
+        "hu": "Top 10 — 5 perces evakuálás (Európa / 112)",
+        "hr": "Top 10 — Evakuacija za 5 min (Europa / 112)",
+        "sr": "Топ 10 — Евакуација за 5 мин (Европа / 112)",
+        "tr": "İlk 10 — 5 Dakikada Tahliye (Avrupa / 112)"
       },
       "items": [
         {
-          "id": "gg_docs_cash",
+          "id": "eu_docs_cash",
           "label": {
-            "bg": "Водоустойчив плик с документи, ключове и пари в брой",
-            "en": "Waterproof pouch with IDs, keys & cash",
-            "cs": "Vodotěsné pouzdro s doklady, klíči a hotovostí"
-          },
-          "checked": false
+            "bg": "Лична карта / Паспорт, ЕЗОК (европейска здравна карта), EUR + местна валута в брой",
+            "en": "ID / Passport, EHIC (European Health Card), EUR + local cash",
+            "cs": "OP / Pas, EHIC (evropský průkaz pojištění), EUR + místní hotovost",
+            "de": "Personalausweis / Reisepass, EHIC-Karte, EUR + lokale Währung in bar",
+            "fr": "Carte d'identité / Passeport, CEAM (carte santé UE), EUR + espèces locales",
+            "es": "DNI / Pasaporte, Tarjeta Sanitaria Europea (TSE), EUR + efectivo local",
+            "it": "Carta d'identità / Passaporto, TEAM (tessera sanitaria UE), EUR + contanti",
+            "pl": "Dowód / Paszport, karta EKUZ, EUR + lokalna gotówka",
+            "ro": "Carte identitate / Pașaport, Card European de Sănătate, EUR + numerar local",
+            "el": "Ταυτότητα / Διαβατήριο, Ευρωπαϊκή Κάρτα Ασφάλισης (ΕΚΑΑ), EUR + μετρητά",
+            "uk": "ID-картка / Закордонний паспорт, медстраховка ЄС, EUR + місцева готівка",
+            "nl": "ID / Paspoort, EHIC-zorgpas, EUR + lokaal contant geld",
+            "pt": "Cartão Cidadão / Passaporte, Cartão Europeu de Saúde, EUR + dinheiro",
+            "sv": "ID / Pass, EU-sjukförsäkringskort, EUR + lokal kontantvaluta",
+            "hu": "Személyi / Útlevél, Európai Egészségbiztosítási Kártya, EUR + készpénz",
+            "hr": "Osobna / Putovnica, Europska kartica zdravstvenog osiguranja, EUR + gotovina",
+            "sr": "Лична карта / Пасош, путно здравствено осигурање, EUR + локални кеш",
+            "tr": "Kimlik / Pasaport, Avrupa Sağlık Kartı, EUR + yerel nakit"
+          }
         },
         {
-          "id": "gg_phone_power",
+          "id": "phone_power_eu",
           "label": {
-            "bg": "Телефон, Powerbank и кабели",
-            "en": "Phone, power bank & cables",
-            "cs": "Telefon, powerbanka a kabely"
-          },
-          "checked": false
+            "bg": "Телефон (спешен номер 112 за цяла Европа), Powerbank и кабели",
+            "en": "Phone (112 EU-wide emergency), power bank & cables",
+            "cs": "Telefon (tísňová linka 112 v celé Evropě), powerbanka a kabely",
+            "de": "Telefon (Notruf 112 europaweit), Powerbank & Ladekabel",
+            "fr": "Téléphone (numéro d'urgence 112 en Europe), batterie externe et câbles",
+            "es": "Teléfono (emergencias 112 en toda Europa), power bank y cables",
+            "it": "Telefono (numero unico 112 in Europa), power bank e cavi",
+            "pl": "Telefon (numer alarmowy 112 w całej Europie), powerbank i kable",
+            "ro": "Telefon (număr de urgență 112 în toată Europa), power bank și cabluri",
+            "el": "Τηλέφωνο (112 πανευρωπαϊκό έκτακτης ανάγκης), power bank & καλώδια",
+            "uk": "Телефон (екстрений номер 112 по всій Європі), павербанк і кабелі",
+            "nl": "Telefoon (112 noodnummer in heel Europa), powerbank & kabels",
+            "pt": "Telemóvel (emergência 112 na Europa), power bank e cabos",
+            "sv": "Telefon (112 larmnummer i hela Europa), powerbank & kablar",
+            "hu": "Telefon (112 segélyhívó egész Európában), powerbank és kábelek",
+            "hr": "Telefon (112 hitni broj u cijeloj Europi), power bank i kabeli",
+            "sr": "Телефон (112 хитни број широм Европе), power bank и каблови",
+            "tr": "Telefon (Avrupa geneli 112 acil hat), powerbank ve kablolar"
+          }
         },
         {
-          "id": "gg_packs",
+          "id": "packs_human_pet",
           "label": {
             "bg": "Основна 72h раница + раница за домашни любимци",
-            "en": "Main 72h backpack + pet bag",
-            "cs": "Hlavní 72h batoh + batoh pro mazlíčky"
-          },
-          "checked": false
+            "en": "Main 72h backpack + pet emergency bag",
+            "cs": "Hlavní 72h batoh + batoh pro domácí mazlíčky",
+            "de": "Haupt-72h-Rucksack + Notfalltasche für Haustiere",
+            "fr": "Sac à dos principal 72h + sac d'urgence pour animaux",
+            "es": "Mochila principal 72h + mochila para mascotas",
+            "it": "Zaino principale 72h + borsa d'emergenza per animali",
+            "pl": "Główny plecak 72h + plecak dla zwierząt",
+            "ro": "Rucsac principal 72h + rucsac pentru animale de companie",
+            "el": "Κύριο σακίδιο 72 ωρών + τσάντα κατοικιδίων",
+            "uk": "Основний 72-год рюкзак + рюкзак для домашніх тварин",
+            "nl": "Hoofdrugzak 72u + noodtas voor huisdieren",
+            "pt": "Mochila principal 72h + mochila para animais",
+            "sv": "Huvudryggsäck 72h + nödväska för husdjur",
+            "hu": "Fő 72 órás hátizsák + kisállat vészhelyzeti táska",
+            "hr": "Glavni 72h ruksak + ruksak za kućne ljubimce",
+            "sr": "Главни 72h ранац + ранац за кућне љубимце",
+            "tr": "Ana 72 saatlik sırt çantası + evcil hayvan çantası"
+          }
         },
         {
-          "id": "gg_water",
+          "id": "water_ready",
           "label": {
-            "bg": "Питейна вода (готови бутилки)",
-            "en": "Drinking water (ready bottles)",
-            "cs": "Pitná voda (připravené lahve)"
-          },
-          "checked": false
+            "bg": "Питейна вода (3–4 L/ден на човек) + филтър/таблетки",
+            "en": "Drinking water (3–4 L/person/day) + filter/tablets",
+            "cs": "Pitná voda (3–4 l/osoba/den) + filtr/tablety",
+            "de": "Trinkwasser (3–4 L/Person/Tag) + Filter/Tabletten",
+            "fr": "Eau potable (3–4 L/personne/jour) + filtre/pastilles",
+            "es": "Agua potable (3–4 L/persona/día) + filtro/pastillas",
+            "it": "Acqua potabile (3–4 L/persona/giorno) + filtro/pastiglie",
+            "pl": "Woda pitna (3–4 L/osobę/dzień) + filtr/tabletki",
+            "ro": "Apă potabilă (3–4 L/persoană/zi) + filtru/pastile",
+            "el": "Πόσιμο νερό (3–4 L/άτομο/ημέρα) + φίλτρο/ταμπλέτες",
+            "uk": "Питна вода (3–4 л/особу/день) + фільтр/таблетки",
+            "nl": "Drinkwater (3–4 L/persoon/dag) + filter/tabletten",
+            "pt": "Água potável (3–4 L/pessoa/dia) + filtro/pastilhas",
+            "sv": "Dricksvatten (3–4 L/person/dag) + filter/tabletter",
+            "hu": "Ivóvíz (3–4 L/fő/nap) + vízszűrő/tabletta",
+            "hr": "Pitka voda (3–4 L/osobi/dan) + filter/tablete",
+            "sr": "Пијаћа вода (3–4 L/особи/дан) + филтер/таблете",
+            "tr": "İçme suyu (kişi başı günde 3–4 L) + filtre/tablet"
+          }
         },
         {
-          "id": "gg_meds",
+          "id": "meds_first_aid",
           "label": {
-            "bg": "Лични лекарства и аптечка",
-            "en": "Personal meds & first aid kit",
-            "cs": "Osobní léky a lékárnička"
-          },
-          "checked": false
-        },
-        {
-          "id": "gg_light",
-          "label": {
-            "bg": "Челник / фенерче",
-            "en": "Headlamp / flashlight",
-            "cs": "Čelovka / svítilna"
-          },
-          "checked": false
-        },
-        {
-          "id": "gg_clothes_shoes",
-          "label": {
-            "bg": "Топло/непромокаемо яке и здрави обувки",
-            "en": "Weatherproof jacket & sturdy shoes",
-            "cs": "Nepromokavá bunda a pevná obuv"
-          },
-          "checked": false
-        },
-        {
-          "id": "gg_food",
-          "label": {
-            "bg": "Храна за бърза консумация + храна за любимците",
-            "en": "Ready-to-eat food + pet food",
-            "cs": "Jídlo k okamžité spotřebě + krmivo"
-          },
-          "checked": false
-        },
-        {
-          "id": "gg_tools",
-          "label": {
-            "bg": "Свирка, запалка/кибрит и мултитул",
-            "en": "Whistle, waterproof fire & multitool",
-            "cs": "Píšťalka, zapalovač/sirky a multitool"
-          },
-          "checked": false
-        },
-        {
-          "id": "gg_car_nav",
-          "label": {
-            "bg": "Зарядно за кола и офлайн карта",
-            "en": "Car charger & offline maps",
-            "cs": "Autonabíječka a offline mapy"
-          },
-          "checked": false
+            "bg": "Аптечка и лични лекарства (с рецепта/описание на английски)",
+            "en": "First aid kit & prescription meds (with English generic names)",
+            "cs": "Lékárnička a osobní léky (s názvem účinné látky)",
+            "de": "Erste-Hilfe-Set & persönliche Medikamente (mit Wirkstoffname)",
+            "fr": "Trousse de secours et médicaments personnels (DCI en anglais)",
+            "es": "Botiquín y medicación personal (con principio activo)",
+            "it": "Kit di pronto soccorso e farmaci personali (principio attivo)",
+            "pl": "Apteczka i leki osobiste (z nazwą substancji czynnej)",
+            "ro": "Trusă de prim ajutor și medicamente personale",
+            "el": "Φαρμακείο & προσωπικά φάρμακα (με δραστική ουσία)",
+            "uk": "Аптечка та особисті ліки (з міжнародною назвою)",
+            "nl": "EHBO-set & persoonlijke medicijnen (met stofnaam)",
+            "pt": "Kit de primeiros socorros e medicação pessoal",
+            "sv": "Första hjälpen-kit & personliga mediciner",
+            "hu": "Elsősegélycsomag és személyes gyógyszerek",
+            "hr": "Prva pomoć i osobni lijekovi",
+            "sr": "Прва помоћ и лични лекови",
+            "tr": "İlk yardım çantası ve kişisel ilaçlar"
+          }
         }
       ]
     },
     {
       "id": "main_backpack",
       "title": {
-        "bg": "Основна 72h раница",
-        "en": "Main 72h Backpack",
-        "cs": "Hlavní 72h batoh"
+        "bg": "Основна 72h раница (30–45 L)",
+        "en": "Main 72h Backpack (30–45 L)",
+        "cs": "Hlavní 72h batoh (30–45 l)",
+        "de": "Haupt-72h-Rucksack (30–45 L)",
+        "fr": "Sac à dos principal 72h (30–45 L)",
+        "es": "Mochila principal 72h (30–45 L)",
+        "it": "Zaino principale 72h (30–45 L)",
+        "pl": "Główny plecak 72h (30–45 L)",
+        "ro": "Rucsac principal 72h (30–45 L)",
+        "el": "Κύριο σακίδιο 72 ωρών (30–45 L)",
+        "uk": "Основний 72-год рюкзак (30–45 л)",
+        "nl": "Hoofdrugzak 72u (30–45 L)",
+        "pt": "Mochila principal 72h (30–45 L)",
+        "sv": "Huvudryggsäck 72h (30–45 L)",
+        "hu": "Fő 72 órás hátizsák (30–45 L)",
+        "hr": "Glavni 72h ruksak (30–45 L)",
+        "sr": "Главни 72h ранац (30–45 L)",
+        "tr": "Ana 72 saatlik sırt çantası (30–45 L)"
       },
       "items": [
         {
-          "id": "pack_30_45l",
+          "id": "pack_raincover",
           "label": {
-            "bg": "Раница 30–45 L с дъждобран",
-            "en": "30–45 L backpack with rain cover",
-            "cs": "Batoh 30–45 l s pláštěnkou"
-          },
-          "checked": false
+            "bg": "Раница 30–45 L с дъждобран, поясен колан и етикет (име, тел., кръвна група)",
+            "en": "30–45 L backpack with rain cover, hip belt & ID/blood-type tag",
+            "cs": "Batoh 30–45 l s pláštěnkou, bederním pásem a štítkem (jméno, tel., krevní skupina)",
+            "de": "30–45 L Rucksack mit Regenhülle, Hüftgurt & Notfall-Etikett",
+            "fr": "Sac à dos 30–45 L avec housse de pluie, ceinture et étiquette ID",
+            "es": "Mochila 30–45 L con funda impermeable, cinturón y etiqueta ID",
+            "it": "Zaino 30–45 L con coprizaino antipioggia, cintura e targhetta ID",
+            "pl": "Plecak 30–45 L z pokrowcem przeciwdeszczowym i identyfikatorem",
+            "ro": "Rucsac 30–45 L cu husă de ploaie și etichetă ID",
+            "el": "Σακίδιο 30–45 L με αδιάβροχο κάλυμμα & ετικέτα στοιχείων",
+            "uk": "Рюкзак 30–45 л з дощовиком, поясним ременем та биркою",
+            "nl": "30–45 L rugzak met regenhoes, heupband & ID-label",
+            "pt": "Mochila 30–45 L com capa de chuva e etiqueta de identificação",
+            "sv": "30–45 L ryggsäck med regnskydd, höftbälte & ID-bricka",
+            "hu": "30–45 L hátizsák esővédővel, derékpánttal és névcímkével",
+            "hr": "Ruksak 30–45 L s navlakom za kišu i ID oznakom",
+            "sr": "Ранац 30–45 L са кабаницом и ID ознаком",
+            "tr": "Yağmurluklu, bel kemerli ve kimlik etiketli 30–45 L sırt çantası"
+          }
         },
         {
-          "id": "id_tag",
+          "id": "clothing_layers",
           "label": {
-            "bg": "Етикет с име, телефон и кръвна група",
-            "en": "Name, phone & blood type tag",
-            "cs": "Štítek se jménem, telefonem a krevní skupinou"
-          },
-          "checked": false
+            "bg": "Дрехи за 3 дни (3 чифта чорапи, бельо, термобельо, полар, непромокаемо яке)",
+            "en": "3-day clothing (3 pairs socks, underwear, thermal layer, fleece, rain shell)",
+            "cs": "Oblečení na 3 dny (3 páry ponožek, prádlo, termoprádlo, mikina, nepromokavá bunda)",
+            "de": "Kleidung für 3 Tage (3 Paar Socken, Unterwäsche, Thermoschicht, Fleece, Regenjacke)",
+            "fr": "Vêtements 3 jours (3 paires chaussettes, sous-vêtements, thermique, polaire, veste pluie)",
+            "es": "Ropa para 3 días (3 pares calcetines, ropa interior, térmica, polar, chaqueta lluvia)",
+            "it": "Abbigliamento 3 giorni (3 paia calze, intimo, termico, pile, giacca antipioggia)",
+            "pl": "Ubrania na 3 dni (3 pary skarpet, bielizna, termiczna, polar, kurtka przeciwdeszczowa)",
+            "ro": "Haine pentru 3 zile (3 perechi șosete, lenjerie, strat termic, polar, geacă ploaie)",
+            "el": "Ρούχα 3 ημερών (3 ζευγάρια κάλτσες, εσώρουχα, ισοθερμικό, φλις, αδιάβροχο)",
+            "uk": "Одяг на 3 дні (3 пари шкарпеток, білизна, термобілизна, фліс, дощовик)",
+            "nl": "Kleding voor 3 dagen (3 paar sokken, ondergoed, thermolaag, fleece, regenjas)",
+            "pt": "Roupa para 3 dias (3 pares meias, roupa interior, térmica, polar, impermeável)",
+            "sv": "Kläder för 3 dagar (3 par strumpor, underkläder, underställ, fleece, regnjacka)",
+            "hu": "3 napi ruházat (3 pár zokni, fehérnemű, aláöltözet, polár, esőkabát)",
+            "hr": "Odjeća za 3 dana (3 para čarapa, donje rublje, termo sloj, flis, kabanica)",
+            "sr": "Одећа за 3 дана (3 пара чарапа, веш, термо слој, флис, кишна јакна)",
+            "tr": "3 günlük giysi (3 çift çorap, iç çamaşırı, termal katman, polar, yağmurluk)"
+          }
         },
         {
-          "id": "clothing_3d",
+          "id": "shoes_mylar",
           "label": {
-            "bg": "Дрехи за 3 дни (чорапи, бельо, термобельо, топъл слой, яке)",
-            "en": "3-day clothing (socks, underwear, base layer, warm layer, jacket)",
-            "cs": "Oblečení na 3 dny (ponožky, prádlo, funkční vrstva, mikina, bunda)"
-          },
-          "checked": false
-        },
-        {
-          "id": "footwear",
-          "label": {
-            "bg": "Здрави обувки + резервни връзки и лепенки за пришки",
-            "en": "Sturdy shoes + spare laces & blister plasters",
-            "cs": "Pevná obuv + náhradní tkaničky a náplasti na puchýře"
-          },
-          "checked": false
-        },
-        {
-          "id": "thermal_blanket",
-          "label": {
-            "bg": "Термоодеяло и шапка/ръкавици",
-            "en": "Emergency mylar blanket & hat/gloves",
-            "cs": "Termoizolační fólie a čepice/rukavice"
-          },
-          "checked": false
+            "bg": "Разтъпкани обувки, резервни връзки, лепенки за пришки и термоодеяло",
+            "en": "Broken-in shoes, spare laces, blister plasters & emergency mylar blanket",
+            "cs": "Rozchozená obuv, náhradní tkaničky, náplasti na puchýře a termofólie",
+            "de": "Eingelaufene Schuhe, Ersatzschnürsenkel, Blasenpflaster & Rettungsdecke",
+            "fr": "Chaussures rodées, lacets de rechange, pansements ampoules et couverture de survie",
+            "es": "Calzado cómodo, cordones de repuesto, apósitos ampollas y manta térmica",
+            "it": "Scarpe rodate, lacci di ricambio, cerotti vesciche e coperta termica",
+            "pl": "Rozchodzone buty, zapasowe sznurówki, plastry na pęcherze i koc termiczny",
+            "ro": "Încălțăminte comodă, șireturi de rezervă, plasturi bășici și folie termică",
+            "el": "Άνετα παπούτσια, εφεδρικά κορδόνια, επιθέματα φουσκαλών & ισοθερμική κουβέρτα",
+            "uk": "Зручне взуття, запасні шнурки, пластирі від мозолів та термоковдра",
+            "nl": "Ingelopen schoenen, reserveveters, blarenpleisters & reddingsdeken",
+            "pt": "Calçado confortável, atacadores extra, pensos bolhas e manta térmica",
+            "sv": "Ingångna skor, reservsnören, skavsårsplåster & räddningsfilt",
+            "hu": "Bejáratott cipő, tartalék cipőfűző, vízhólyagtapasz és izolációs fólia",
+            "hr": "Razgažena obuća, rezervne vezice, flasteri za žuljeve i termo deka",
+            "sr": "Разгажена обућа, резервне пертле, фластери за жуљеве и термо ћебе",
+            "tr": "Ayağa alışmış ayakkabı, yedek bağcık, su toplama bandı ve termal battaniye"
+          }
         }
       ]
     },
     {
       "id": "pet_backpack",
       "title": {
-        "bg": "Раница за домашни любимци",
-        "en": "Pet Emergency Backpack",
-        "cs": "Batoh pro domácí mazlíčky"
+        "bg": "Раница за домашни любимци (EU Pet Passport)",
+        "en": "Pet Emergency Backpack (EU Pet Passport)",
+        "cs": "Batoh pro mazlíčky (EU pas zvířete)",
+        "de": "Haustier-Notfallrucksack (EU-Heimtierausweis)",
+        "fr": "Sac d'urgence animaux (Passeport européen)",
+        "es": "Mochila para mascotas (Pasaporte europeo)",
+        "it": "Zaino emergenza animali (Passaporto UE)",
+        "pl": "Plecak dla zwierząt (Paszport UE)",
+        "ro": "Rucsac animale de companie (Pașaport UE)",
+        "el": "Σακίδιο κατοικιδίων (Ευρωπαϊκό διαβατήριο)",
+        "uk": "Рюкзак для тварин (Європейський ветпаспорт)",
+        "nl": "Noodrugzak huisdieren (EU-dierenpaspoort)",
+        "pt": "Mochila para animais (Passaporte europeu)",
+        "sv": "Husdjursryggsäck (EU-pass för sällskapsdjur)",
+        "hu": "Kisállat hátizsák (EU kisállatútlevél)",
+        "hr": "Ruksak za ljubimce (EU putovnica za kućne ljubimce)",
+        "sr": "Ранац за љубимце (ЕУ пасош за кућне љубимце)",
+        "tr": "Evcil hayvan sırt çantası (AB Evcil Hayvan Pasaportu)"
       },
       "items": [
         {
-          "id": "pet_bowls",
+          "id": "pet_eu_docs_gear",
           "label": {
-            "bg": "Сгъваеми купи за вода и храна",
-            "en": "Collapsible food & water bowls",
-            "cs": "Skládací misky na krmivo a vodu"
-          },
-          "checked": false
-        },
-        {
-          "id": "pet_food_water",
-          "label": {
-            "bg": "Храна (5–7 дни) и отделна питейна вода",
-            "en": "Food (5–7 days) & separate drinking water",
-            "cs": "Krmivo (5–7 dní) a samostatná pitná voda"
-          },
-          "checked": false
-        },
-        {
-          "id": "pet_leash_id",
-          "label": {
-            "bg": "Повод, нагръдник, резервен нашийник с таг и торбички",
-            "en": "Leash, harness, backup collar with ID tag & waste bags",
-            "cs": "Vodítko, postroj, záložní obojek se známkou a sáčky"
-          },
-          "checked": false
-        },
-        {
-          "id": "pet_meds_comfort",
-          "label": {
-            "bg": "Лекарства/вет. данни и любима играчка/одеялце",
-            "en": "Meds/vet info & comfort toy/blanket",
-            "cs": "Léky/údaje od veta a oblíbená hračka/deka"
-          },
-          "checked": false
+            "bg": "Европейски вет. паспорт (микрочип/ваксини), храна за 5–7 дни, вода, сгъваеми купи, повод и нагръдник",
+            "en": "EU Pet Passport (microchip/vaccines), 5–7 days food, water, collapsible bowls, leash & harness",
+            "cs": "EU pas zvířete (čip/očkování), krmivo na 5–7 dní, voda, skládací misky, vodítko a postroj",
+            "de": "EU-Heimtierausweis (Chip/Impfung), Futter für 5–7 Tage, Wasser, Faltnäpfe, Leine & Geschirr",
+            "fr": "Passeport européen (puce/vaccins), nourriture 5–7 j, eau, gamelles pliables, laisse et harnais",
+            "es": "Pasaporte europeo (microchip/vacunas), comida 5–7 días, agua, cuencos plegables, correa y arnés",
+            "it": "Passaporto UE (microchip/vaccini), cibo 5–7 gg, acqua, ciotole pieghevoli, guinzaglio e pettorina",
+            "pl": "Paszport UE (mikroczip/szczepienia), karma na 5–7 dni, woda, składane miski, smycz i szelki",
+            "ro": "Pașaport UE (microcip/vaccinuri), hrană 5–7 zile, apă, boluri pliabile, lesă și ham",
+            "el": "Ευρωπαϊκό διαβατήριο (μικροτσίπ/εμβόλια), τροφή 5–7 ημ., νερό, πτυσσόμενα μπολ, λουρί",
+            "uk": "Європейський ветпаспорт (чіп/щеплення), корм на 5–7 днів, вода, складні миски, повідець",
+            "nl": "EU-dierenpaspoort (chip/vaccins), voer 5–7 dagen, water, opvouwbare bakjes, riem & tuigje",
+            "pt": "Passaporte europeu (chip/vacinas), ração 5–7 dias, água, tigelas dobráveis, trela e peitoral",
+            "sv": "EU-husdjurspass (chip/vaccin), foder 5–7 dagar, vatten, hopfällbara skålar, koppel & sele",
+            "hu": "EU kisállatútlevél (mikrochip/oltások), 5–7 napi eledel, víz, összecsukható tálak, póráz",
+            "hr": "EU putovnica ljubimca (čip/cjepiva), hrana 5–7 dana, voda, sklopive zdjelice, povodac i orma",
+            "sr": "ЕУ пасош љубимца (чип/вакцине), храна 5–7 дана, вода, склопиве чиније, поводац и ам",
+            "tr": "AB Evcil Hayvan Pasaportu (çip/aşılar), 5–7 günlük mama, su, katlanır kaplar, tasma ve göğüs tasması"
+          }
         }
       ]
     },
     {
-      "id": "water_food_cook",
+      "id": "light_power_vehicle",
       "title": {
-        "bg": "Вода, храна и приготвяне",
-        "en": "Water, Food & Cooking",
-        "cs": "Voda, jídlo a vaření"
+        "bg": "Светлина, захранване и автомобил (Европа)",
+        "en": "Light, Power & Cross-Border Vehicle (Europe)",
+        "cs": "Světlo, energie a auto v Evropě",
+        "de": "Licht, Strom & Fahrzeug in Europa",
+        "fr": "Lumière, énergie et véhicule en Europe",
+        "es": "Luz, energía y vehículo en Europa",
+        "it": "Luce, energia e veicolo in Europa",
+        "pl": "Światło, zasilanie i samochód w Europie",
+        "ro": "Lumină, energie și vehicul în Europa",
+        "el": "Φως, ενέργεια & όχημα στην Ευρώπη",
+        "uk": "Світло, живлення та авто в Європі",
+        "nl": "Licht, stroom & voertuig in Europa",
+        "pt": "Luz, energia e veículo na Europa",
+        "sv": "Ljus, ström & fordon i Europa",
+        "hu": "Világítás, energia és jármű Európában",
+        "hr": "Svjetlo, napajanje i vozilo u Europi",
+        "sr": "Светло, напајање и возило у Европи",
+        "tr": "Işık, güç ve Avrupa'da araç"
       },
       "items": [
         {
-          "id": "water_9_12l",
+          "id": "eu_gear_car",
           "label": {
-            "bg": "Питейна вода (9–12 L/човек за 72ч) + филтър/таблетки",
-            "en": "Drinking water (9–12 L/person for 72h) + filter/tablets",
-            "cs": "Pitná voda (9–12 l/osoba na 72 h) + filtr/tablety"
-          },
-          "checked": false
-        },
-        {
-          "id": "nonperishable_food",
-          "label": {
-            "bg": "Консерви, енергийни блокчета, ядки и сушени плодове",
-            "en": "Canned goods, energy bars, nuts & dried fruit",
-            "cs": "Konzervy, energetické tyčinky, ořechy a sušené ovoce"
-          },
-          "checked": false
-        },
-        {
-          "id": "stove_kit",
-          "label": {
-            "bg": "Котлон, водоустойчив огън, метално канче и мултитул",
-            "en": "Camp stove, waterproof fire, metal mug & multitool",
-            "cs": "Vařič, voděodolný oheň, kovový hrnek a multitool"
-          },
-          "checked": false
-        }
-      ]
-    },
-    {
-      "id": "light_comms_power",
-      "title": {
-        "bg": "Светлина, комуникация и ток",
-        "en": "Light, Comms & Power",
-        "cs": "Světlo, komunikace a energie"
-      },
-      "items": [
-        {
-          "id": "headlamp_torch",
-          "label": {
-            "bg": "Челник + резервни батерии + фенерче",
-            "en": "Headlamp + spare batteries + flashlight",
-            "cs": "Čelovka + náhradní baterie + svítilna"
-          },
-          "checked": false
-        },
-        {
-          "id": "powerbank_cables",
-          "label": {
-            "bg": "Powerbank + кабели + зарядно за кола/соларен панел",
-            "en": "Power bank + cables + car/solar charger",
-            "cs": "Powerbanka + kabely + autonabíječka/solární panel"
-          },
-          "checked": false
-        },
-        {
-          "id": "radio_whistle",
-          "label": {
-            "bg": "Радио, свирка и светлинни пръчки",
-            "en": "Radio, whistle & glow sticks",
-            "cs": "Rádio, píšťalka a chemická světla"
-          },
-          "checked": false
-        }
-      ]
-    },
-    {
-      "id": "med_hygiene_docs",
-      "title": {
-        "bg": "Аптечка, хигиена и документи",
-        "en": "First Aid, Hygiene & Docs",
-        "cs": "Lékárnička, hygiena a doklady"
-      },
-      "items": [
-        {
-          "id": "first_aid",
-          "label": {
-            "bg": "Аптечка и лични лекарства",
-            "en": "First aid kit & personal medications",
-            "cs": "Lékárnička a osobní léky"
-          },
-          "checked": false
-        },
-        {
-          "id": "hygiene_kit",
-          "label": {
-            "bg": "Хигиенни принадлежности, мокри кърпички и дезинфектант",
-            "en": "Hygiene items, wet wipes & hand sanitizer",
-            "cs": "Hygienické potřeby, vlhčené ubrousky a dezinfekce"
-          },
-          "checked": false
-        },
-        {
-          "id": "docs_cash",
-          "label": {
-            "bg": "Водоустойчив плик с копия на документи, ключове и дребни пари",
-            "en": "Waterproof pouch with ID copies, keys & cash/coins",
-            "cs": "Vodotěsné pouzdro s kopiemi dokladů, klíči a hotovostí"
-          },
-          "checked": false
+            "bg": "Челник, радио, свирка, мултитул, светлоотразителни жилетки (за всички в колата), Зелена карта и офлайн карти",
+            "en": "Headlamp, radio, whistle, multitool, hi-vis vests (for all occupants), Green Card insurance & offline maps",
+            "cs": "Čelovka, rádio, píšťalka, multitool, reflexní vesty (pro všechny v autě), Zelená karta a offline mapy",
+            "de": "Stirnlampe, Radio, Pfeife, Multitool, Warnwesten (für alle Insassen), Grüne Karte & Offline-Karten",
+            "fr": "Lampe frontale, radio, sifflet, multitool, gilets haute visibilité (tous passagers), Carte Verte et cartes hors ligne",
+            "es": "Linterna frontal, radio, silbato, multiherramienta, chalecos reflectantes, Carta Verde y mapas offline",
+            "it": "Lampada frontale, radio, fischietto, multitool, giubbotti catarifrangenti, Carta Verde e mappe offline",
+            "pl": "Czołówka, radio, gwizdek, multitool, kamizelki odblaskowe (dla wszystkich), Zielona Karta i mapy offline",
+            "ro": "Lanternă frontală, radio, fluier, multitool, veste reflectorizante, Carte Verde și hărți offline",
+            "el": "Φακός κεφαλής, ραδιόφωνο, σφυρίχτρα, πολυεργαλείο, ανακλαστικά γιλέκα, Πράσινη Κάρτα & χάρτες offline",
+            "uk": "Налобний ліхтар, радіо, свисток, мультитул, світловідбивні жилети, Зелена карта та офлайн-карти",
+            "nl": "Hoofdlamp, radio, fluitje, multitool, veiligheidshesjes (voor iedereen), Groene Kaart & offline kaarten",
+            "pt": "Lanterna frontal, rádio, apito, multiferramentas, coletes refletores, Carta Verde e mapas offline",
+            "sv": "Pannlampa, radio, visselpipa, multiverktyg, reflexvästar (alla i bilen), Gröna kortet & offlinekartor",
+            "hu": "Fejlámpa, rádió, síp, multiszerszám, láthatósági mellények (minden utasnak), Zöldkártya és offline térképek",
+            "hr": "Naglavna lampa, radio, zviždaljka, multitool, reflektirajući prsluci, Zelena karta i offline karte",
+            "sr": "Чеона лампа, радио, пиштаљка, мултитул, рефлектујући прслуци, Зелена карта и офлајн мапе",
+            "tr": "Kafa lambası, radyo, düdük, çok amaçlı çakı, reflektörlü yelekler, Yeşil Kart sigortası ve çevrimdışı haritalar"
+          }
         }
       ]
     }

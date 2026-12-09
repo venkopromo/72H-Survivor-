@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>72h Survival & ICE Card</title>
+  <title>72h Survival &amp; ICE Card</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -23,23 +23,29 @@
           <select id="langSelect" class="lang-select" aria-label="Language">
             <option value="en">🇬🇧 English (EN)</option>
             <option value="bg">🇧🇬 Български (BG)</option>
+            <option value="cs">🇨🇿 Čeština (CS)</option>
             <option value="de">🇩🇪 Deutsch (DE)</option>
             <option value="fr">🇫🇷 Français (FR)</option>
             <option value="es">🇪🇸 Español (ES)</option>
             <option value="it">🇮🇹 Italiano (IT)</option>
-            <option value="cs">🇨🇿 Čeština (CZ)</option>
             <option value="pl">🇵🇱 Polski (PL)</option>
             <option value="ro">🇷🇴 Română (RO)</option>
+            <option value="el">🇬🇷 Ελληνικά (EL)</option>
             <option value="uk">🇺🇦 Українська (UK)</option>
-            <option value="ru">🇷🇺 Русский (RU)</option>
+            <option value="nl">🇳🇱 Nederlands (NL)</option>
+            <option value="pt">🇵🇹 Português (PT)</option>
+            <option value="sv">🇸🇪 Svenska (SV)</option>
+            <option value="hu">🇭🇺 Magyar (HU)</option>
+            <option value="hr">🇭🇷 Hrvatski (HR)</option>
+            <option value="sr">🇷🇸 Српски (SR)</option>
             <option value="tr">🇹🇷 Türkçe (TR)</option>
           </select>
         </div>
       </div>
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="ice" id="tab-ice">🆘 <span data-i18n="tab_ice">ICE Card</span></button>
-        <button class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Kit</span></button>
-        <button class="tab-btn" data-tab="timer" id="tab-timer">⏱️ <span data-i18n="tab_timer">72h Phases</span></button>
+        <button type="button" class="tab-btn active" data-tab="ice" id="tab-ice">🆘 <span data-i18n="tab_ice">ICE Card</span></button>
+        <button type="button" class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Kit</span></button>
+        <button type="button" class="tab-btn" data-tab="timer" id="tab-timer">⏱️ <span data-i18n="tab_timer">72h Phases</span></button>
       </nav>
     </div>
   </header>
@@ -83,14 +89,14 @@
             <label data-i18n="lbl_contact1">📞 Emergency Contact 1</label>
             <div class="contact-row">
               <span id="prevContact1Name">—</span>
-              <a id="prevContact1Link" href="#" class="call-pill">—</a>
+              <a id="prevContact1Link" href="tel:112" class="call-pill">—</a>
             </div>
           </div>
           <div class="ice-field full contact-box">
             <label data-i18n="lbl_contact2">📞 Emergency Contact 2</label>
             <div class="contact-row">
               <span id="prevContact2Name">—</span>
-              <a id="prevContact2Link" href="#" class="call-pill">—</a>
+              <a id="prevContact2Link" href="tel:112" class="call-pill">—</a>
             </div>
           </div>
         </div>
@@ -143,8 +149,8 @@
               <option value="B-">B- (B Rh-)</option>
               <option value="AB+">AB+ (AB Rh+)</option>
               <option value="AB-">AB- (AB Rh-)</option>
-              <option value="0+">0+ (O Rh+)</option>
-              <option value="0-">0- (O Rh-)</option>
+              <option value="O+">O+ (O Rh+)</option>
+              <option value="O-">O- (O Rh-)</option>
               <option value="Unknown">Unknown</option>
             </select>
           </label>
@@ -164,7 +170,7 @@
           </label>
           <label>
             <span data-i18n="lbl_c1_phone">Phone 1</span>
-            <input type="tel" id="inpC1Phone" placeholder="+1 234 567 890" />
+            <input type="tel" id="inpC1Phone" placeholder="+420 123 456 789" />
           </label>
         </div>
         <div class="row-2">
@@ -174,7 +180,7 @@
           </label>
           <label>
             <span data-i18n="lbl_c2_phone">Phone 2</span>
-            <input type="tel" id="inpC2Phone" placeholder="112 / 911" />
+            <input type="tel" id="inpC2Phone" placeholder="112" />
           </label>
         </div>
         <button type="submit" class="btn btn-primary full-width">💾 <span data-i18n="btn_save">Save Offline</span></button>
@@ -199,8 +205,8 @@
         <h3 data-i18n="timer_title">Critical 72-Hour Countdown</h3>
         <div class="timer-display" id="timerDisplay">72:00:00</div>
         <div class="timer-controls">
-          <button class="btn btn-primary" id="btnStartTimer">▶️ <span data-i18n="btn_start">Start</span></button>
-          <button class="btn btn-secondary" id="btnResetTimer">🔄 <span data-i18n="btn_reset">Reset</span></button>
+          <button type="button" class="btn btn-primary" id="btnStartTimer">▶️ <span data-i18n="btn_start">Start</span></button>
+          <button type="button" class="btn btn-secondary" id="btnResetTimer">🔄 <span data-i18n="btn_reset">Reset</span></button>
         </div>
       </div>
       <div class="phases-list">
