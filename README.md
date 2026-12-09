@@ -1,10 +1,7 @@
-# 72h Emergency Survival & ICE Card (Offline PWA)
+# 72h Emergency Survival & ICE Card (Universal Multi-Language Offline PWA)
 
-## Включени функции
-1. **🆘 ICE Карта (In Case of Emergency)**:
-   - Кръвна група, дата на раждане, алергии, хронични заболявания и медикаменти.
-   - 2 спешни контакта с директно избиране (`tel:`) + бутон за 112.
-   - **Генератор на тапет за заключен екран (PNG 1080x2340)**: автоматично позиционира медицинския картон под часовника на заключения екран, за да могат парамедиците да го видят без отключване на телефона.
-2. **🎒 Офлайн чеклист за 72-часова раница** (Вода/Храна, Първа помощ, Енергия/Документи).
-3. **⏱️ 72-часов таймер и фази на оцеляване** (0–3 ч., 3–24 ч., 24–72 ч.).
-4. **Многоезичен интерфейс**: Български (BG), Чешки (CZ) и Английски (EN) + пълен офлайн режим (`sw.js`).
+## Features
+- **100% Universal & Privacy-First**: Ships completely blank with zero pre-filled personal data. Every user enters their own details, stored strictly in their browser's `localStorage`.
+- **12 Languages Included**: Auto-detects browser language and provides a switcher for **EN, BG, DE, FR, ES, IT, CZ, PL, RO, UK, RU, TR**.
+- **ICE Lock Screen Generator (PNG 1080×2340)**: Generates a high-contrast medical ID wallpaper positioned below the lock screen clock.
+- **72h Go-Bag Checklist & Phase Timer**: Fully offline via Service Worker (`sw.js`).
