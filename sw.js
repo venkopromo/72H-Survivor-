@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.4.0';
+const APP_VERSION = 'v1.6.0';
 const CACHE_NAME = `emergency-survival-eu-${APP_VERSION}`;
 
 const ASSETS_TO_CACHE = [

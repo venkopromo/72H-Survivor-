@@ -1,10 +1,10 @@
 {
-  "name": "72h Survival & ICE Card (Europe)",
-  "short_name": "72h ICE",
+  "name": "72h & 180d Survival + ICE Card (Europe)",
+  "short_name": "72h/180d ICE",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#070d19",
+  "theme_color": "#070d19",
   "icons": [
     {
       "src": "icon-192.png",

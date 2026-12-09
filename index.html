@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>72h Survival &amp; ICE Card</title>
+  <meta name="theme-color" content="#070d19" />
+  <title>72h &amp; 180d Survival + ICE Card — Europe</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -16,13 +16,16 @@
       <div class="header-top">
         <div class="brand">
           <span class="pulse-dot"></span>
-          <h1>72h SURVIVAL &amp; ICE</h1>
+          <div>
+            <h1>72h / 180d SURVIVAL &amp; ICE</h1>
+            <span class="brand-sub">EUROPE • 112 EMERGENCY &amp; STOCKPILE</span>
+          </div>
         </div>
         <div class="lang-select-wrap">
           <label for="langSelect" class="sr-only">Language</label>
           <select id="langSelect" class="lang-select" aria-label="Language">
-            <option value="en">🇬🇧 English (EN)</option>
             <option value="bg">🇧🇬 Български (BG)</option>
+            <option value="en">🇬🇧 English (EN)</option>
             <option value="cs">🇨🇿 Čeština (CS)</option>
             <option value="de">🇩🇪 Deutsch (DE)</option>
             <option value="fr">🇫🇷 Français (FR)</option>
@@ -44,7 +47,8 @@
       </div>
       <nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="ice" id="tab-ice">🆘 <span data-i18n="tab_ice">ICE Card</span></button>
-        <button type="button" class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Kit</span></button>
+        <button type="button" class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Backpacks</span></button>
+        <button type="button" class="tab-btn" data-tab="stock180" id="tab-stock180">📦 <span data-i18n="tab_180">180d Stockpile</span></button>
         <button type="button" class="tab-btn" data-tab="timer" id="tab-timer">⏱️ <span data-i18n="tab_timer">72h Phases</span></button>
       </nav>
     </div>
@@ -56,15 +60,14 @@
       <div class="ice-banner">
         <div>
           <strong data-i18n="ice_alert_title">IN CASE OF EMERGENCY (ICE)</strong>
-          <p data-i18n="ice_alert_sub">Critical medical info for paramedics and first responders.</p>
+          <p data-i18n="ice_alert_sub">Critical medical info for paramedics and first responders (EU 112).</p>
         </div>
         <a href="tel:112" class="sos-call-btn">📞 112</a>
       </div>
 
-      <!-- Live Preview Card -->
       <div class="ice-card-preview" id="icePreviewCard">
         <div class="ice-card-header">
-          <span class="ice-badge">🆘 ICE • MEDICAL ID</span>
+          <span class="ice-badge">🆘 ICE • EUROPEAN MEDICAL ID</span>
           <span class="blood-badge" id="prevBlood">—</span>
         </div>
         <h2 id="prevName" data-i18n="placeholder_name">Your Full Name</h2>
@@ -102,7 +105,6 @@
         </div>
       </div>
 
-      <!-- Lock Screen Generator Actions -->
       <div class="action-bar">
         <button type="button" class="btn btn-primary" id="btnGenerateLockscreen">
           📱 <span data-i18n="btn_lockscreen">Generate Lock Screen Wallpaper (PNG)</span>
@@ -117,7 +119,6 @@
         </div>
       </div>
 
-      <!-- Canvas Output Preview -->
       <div id="lockscreenOutput" class="lockscreen-box hidden">
         <p class="hint" data-i18n="lockscreen_hint">Save the image below and set it as your phone's Lock Screen wallpaper:</p>
         <canvas id="lockscreenCanvas" width="1080" height="2340" style="display:none;"></canvas>
@@ -127,12 +128,11 @@
         </a>
       </div>
 
-      <!-- ICE Edit Form -->
       <form id="iceForm" class="card-form">
         <h3 data-i18n="form_ice_title">Edit ICE Profile (Stored Locally on Device)</h3>
         <label>
           <span data-i18n="lbl_fullname">Full Name</span>
-          <input type="text" id="inpName" data-i18n-placeholder="ph_fullname" placeholder="e.g. Alex Morgan" />
+          <input type="text" id="inpName" placeholder="e.g. Venelin Kolev" />
         </label>
         <div class="row-2">
           <label>
@@ -157,26 +157,26 @@
         </div>
         <label>
           <span data-i18n="lbl_allergies">Allergies (medications, food, insects)</span>
-          <input type="text" id="inpAllergies" data-i18n-placeholder="ph_allergies" placeholder="e.g. Penicillin, Peanuts, None" />
+          <input type="text" id="inpAllergies" placeholder="e.g. None" />
         </label>
         <label>
           <span data-i18n="lbl_meds">Medical Conditions &amp; Medications</span>
-          <textarea id="inpMeds" rows="2" data-i18n-placeholder="ph_meds" placeholder="e.g. None / Asthma / Diabetes"></textarea>
+          <textarea id="inpMeds" rows="2" placeholder="e.g. None"></textarea>
         </label>
         <div class="row-2">
           <label>
             <span data-i18n="lbl_c1_name">Contact 1 (Name / Relation)</span>
-            <input type="text" id="inpC1Name" data-i18n-placeholder="ph_c1_name" placeholder="e.g. Spouse / Parent" />
+            <input type="text" id="inpC1Name" placeholder="e.g. Emi" />
           </label>
           <label>
             <span data-i18n="lbl_c1_phone">Phone 1</span>
-            <input type="tel" id="inpC1Phone" placeholder="+420 123 456 789" />
+            <input type="tel" id="inpC1Phone" placeholder="+420 ..." />
           </label>
         </div>
         <div class="row-2">
           <label>
             <span data-i18n="lbl_c2_name">Contact 2 (Name / Relation)</span>
-            <input type="text" id="inpC2Name" data-i18n-placeholder="ph_c2_name" placeholder="e.g. Doctor / Friend" />
+            <input type="text" id="inpC2Name" placeholder="e.g. Family" />
           </label>
           <label>
             <span data-i18n="lbl_c2_phone">Phone 2</span>
@@ -187,16 +187,67 @@
       </form>
     </section>
 
-    <!-- 72H CHECKLIST TAB -->
+    <!-- 72H BACKPACKS TAB -->
     <section id="panel-checklist" class="tab-panel">
       <div class="progress-card">
         <div class="progress-header">
-          <span data-i18n="kit_readiness">72h Go-Bag Readiness</span>
-          <strong id="kitPercent">0%</strong>
+          <div>
+            <span class="progress-title" data-i18n="kit_readiness">72h Backpacks Readiness</span>
+            <small id="kitCountLabel" class="progress-sub">0 / 0 items</small>
+          </div>
+          <div class="header-actions-mini">
+            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd72Item">➕ <span data-i18n="btn_add_item">Add</span></button>
+            <strong id="kitPercent" class="pct-pill">0%</strong>
+          </div>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="kitProgressFill"></div></div>
+        <div class="filter-bar" id="packFilters">
+          <button type="button" class="filter-chip active" data-filter="all" data-i18n="flt_all">All</button>
+          <button type="button" class="filter-chip" data-filter="grab_and_go_5min" data-i18n="flt_5min">⚡ 5-Min</button>
+          <button type="button" class="filter-chip" data-filter="main_backpack" data-i18n="flt_main">🎒 Main Bag</button>
+          <button type="button" class="filter-chip" data-filter="pet_backpack" data-i18n="flt_pet">🐾 Pet Bag</button>
+          <button type="button" class="filter-chip" data-filter="water_food_cook" data-i18n="flt_food">💧 Water &amp; Food</button>
+          <button type="button" class="filter-chip" data-filter="med_docs_car" data-i18n="flt_med">🩺 Meds &amp; Car</button>
+        </div>
       </div>
       <div id="checklistContainer" class="checklist-groups"></div>
+      <div class="reset-bar">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnReset72Defaults">🔄 <span data-i18n="btn_reset_defaults">Restore Default Lists</span></button>
+      </div>
+    </section>
+
+    <!-- 180 DAYS STOCKPILE & ROTATION TAB -->
+    <section id="panel-stock180" class="tab-panel">
+      <div class="progress-card">
+        <div class="progress-header">
+          <div>
+            <span class="progress-title" data-i18n="stock180_title">📦 180-Day Home Stockpile &amp; Rotation</span>
+            <small id="stock180Summary" class="progress-sub">0 / 0 stocked</small>
+          </div>
+          <div class="header-actions-mini">
+            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd180Item">➕ <span data-i18n="btn_add_item">Add</span></button>
+            <strong id="stock180Percent" class="pct-pill">0%</strong>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="stock180Fill"></div></div>
+
+        <div class="rotation-banner" id="rotationAlertBox"></div>
+
+        <div class="filter-bar" id="stock180Filters">
+          <button type="button" class="filter-chip active" data-filter180="all" data-i18n="flt_all">All</button>
+          <button type="button" class="filter-chip" data-filter180="due" data-i18n="flt_due">⏰ Needs Rotation</button>
+          <button type="button" class="filter-chip" data-filter180="s180_water" data-i18n="flt_180_water">💧 Water (6 mo)</button>
+          <button type="button" class="filter-chip" data-filter180="s180_food" data-i18n="flt_180_food">🥫 Dry &amp; Canned Food</button>
+          <button type="button" class="filter-chip" data-filter180="s180_energy" data-i18n="flt_180_energy">🔋 Power, Fuel &amp; Heat</button>
+          <button type="button" class="filter-chip" data-filter180="s180_med_hygiene" data-i18n="flt_180_med">🩺 Meds &amp; Hygiene</button>
+          <button type="button" class="filter-chip" data-filter180="s180_pets" data-i18n="flt_180_pets">🐾 Pets (180d)</button>
+        </div>
+      </div>
+
+      <div id="stock180Container" class="checklist-groups"></div>
+      <div class="reset-bar">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnReset180Defaults">🔄 <span data-i18n="btn_reset_defaults">Restore Default Lists</span></button>
+      </div>
     </section>
 
     <!-- 72H PHASES TIMER TAB -->
@@ -228,6 +279,64 @@
       </div>
     </section>
   </main>
+
+  <!-- UNIVERSAL EDIT / ADD ITEM MODAL -->
+  <div id="itemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalHeading">Edit Item</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close">✕</button>
+      </div>
+      <form id="itemModalForm">
+        <input type="hidden" id="modMode" />
+        <input type="hidden" id="modScope" />
+        <input type="hidden" id="modGroupId" />
+        <input type="hidden" id="modItemId" />
+
+        <label id="modCategoryWrap" class="hidden">
+          <span data-i18n="lbl_category">Category / Backpack</span>
+          <select id="modCategorySelect"></select>
+        </label>
+
+        <label>
+          <span data-i18n="lbl_item_name">Item Name</span>
+          <input type="text" id="modTitle" required />
+        </label>
+
+        <div class="row-2">
+          <label>
+            <span data-i18n="lbl_item_qty">Quantity / Volume</span>
+            <input type="text" id="modQty" placeholder="e.g. 2×1.5 L / 10 kg" />
+          </label>
+          <label id="modCycleWrap">
+            <span data-i18n="lbl_rotate_days">Rotation Cycle (days)</span>
+            <select id="modCycleDays">
+              <option value="90">90 days (3 mo)</option>
+              <option value="180" selected>180 days (6 mo)</option>
+              <option value="365">365 days (12 mo)</option>
+              <option value="730">730 days (24 mo)</option>
+              <option value="1825">1825 days (5 yr)</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="modNextDateWrap">
+          <span data-i18n="lbl_next_rotation">Next Renewal / Expiry Date</span>
+          <input type="date" id="modNextDate" />
+        </label>
+
+        <label>
+          <span data-i18n="lbl_item_spec">Concrete Details / Notes</span>
+          <textarea id="modSpec" rows="3" placeholder="Exact brands, weights, storage place..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger-outline" id="btnDeleteItem">🗑️ <span data-i18n="btn_delete">Delete</span></button>
+          <button type="submit" class="btn btn-primary">💾 <span data-i18n="btn_save">Save</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
