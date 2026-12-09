@@ -215,7 +215,8 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.setAttribute('aria-selected', 'true');
     const panel = document.getElementById(`panel-${btn.dataset.tab}`);
     if (panel) panel.classList.add('active');
-  });,
+  });
+  },
   fr: {
     tab_ice: "Carte ICE",
     tab_kit: "Sacs 72h",
