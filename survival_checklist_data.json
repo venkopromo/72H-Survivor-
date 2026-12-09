@@ -1,0 +1,363 @@
+{
+  "version": "1.2",
+  "duration_hours": 72,
+  "packing_rules": {
+    "max_weight_kg_adult": "10-12",
+    "max_body_weight_percent": "15-20%",
+    "zones": [
+      {
+        "zone": "bottom",
+        "label": {
+          "bg": "Най-отдолу (леки и обемни)",
+          "en": "Bottom (light & bulky)",
+          "cs": "Dospod (lehké a objemné)"
+        },
+        "examples": {
+          "bg": "Спален чувал, термофолио, резервни дрехи",
+          "en": "Sleeping bag, mylar blanket, spare clothes",
+          "cs": "Spacák, termofólie, náhradní oblečení"
+        }
+      },
+      {
+        "zone": "middle_spine",
+        "label": {
+          "bg": "В средата до гърба (най-тежките)",
+          "en": "Middle near spine (heaviest)",
+          "cs": "Doprostřed k zádům (nejtěžší)"
+        },
+        "examples": {
+          "bg": "Вода, консерви, котлон, powerbank",
+          "en": "Water, canned food, stove, power bank",
+          "cs": "Voda, konzervy, vařič, powerbanka"
+        }
+      },
+      {
+        "zone": "top_pockets",
+        "label": {
+          "bg": "Най-отгоре и странични джобове (бърз достъп)",
+          "en": "Top & side pockets (quick access)",
+          "cs": "Nahoru a boční kapsy (rychlý přístup)"
+        },
+        "examples": {
+          "bg": "Дъждобран, аптечка, челник, документи, свирка",
+          "en": "Rain cover, first aid, headlamp, docs, whistle",
+          "cs": "Pláštěnka, lékárnička, čelovka, doklady, píšťalka"
+        }
+      }
+    ]
+  },
+  "packs": [
+    {
+      "id": "grab_and_go_5min",
+      "title": {
+        "bg": "Топ 10 при 5 минути за тръгване",
+        "en": "Top 10 — 5-Minute Grab & Go",
+        "cs": "Top 10 — Odchod do 5 minut"
+      },
+      "items": [
+        {
+          "id": "gg_docs_cash",
+          "label": {
+            "bg": "Водоустойчив плик с документи, ключове и пари в брой",
+            "en": "Waterproof pouch with IDs, keys & cash",
+            "cs": "Vodotěsné pouzdro s doklady, klíči a hotovostí"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_phone_power",
+          "label": {
+            "bg": "Телефон, Powerbank и кабели",
+            "en": "Phone, power bank & cables",
+            "cs": "Telefon, powerbanka a kabely"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_packs",
+          "label": {
+            "bg": "Основна 72h раница + раница за домашни любимци",
+            "en": "Main 72h backpack + pet bag",
+            "cs": "Hlavní 72h batoh + batoh pro mazlíčky"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_water",
+          "label": {
+            "bg": "Питейна вода (готови бутилки)",
+            "en": "Drinking water (ready bottles)",
+            "cs": "Pitná voda (připravené lahve)"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_meds",
+          "label": {
+            "bg": "Лични лекарства и аптечка",
+            "en": "Personal meds & first aid kit",
+            "cs": "Osobní léky a lékárnička"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_light",
+          "label": {
+            "bg": "Челник / фенерче",
+            "en": "Headlamp / flashlight",
+            "cs": "Čelovka / svítilna"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_clothes_shoes",
+          "label": {
+            "bg": "Топло/непромокаемо яке и здрави обувки",
+            "en": "Weatherproof jacket & sturdy shoes",
+            "cs": "Nepromokavá bunda a pevná obuv"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_food",
+          "label": {
+            "bg": "Храна за бърза консумация + храна за любимците",
+            "en": "Ready-to-eat food + pet food",
+            "cs": "Jídlo k okamžité spotřebě + krmivo"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_tools",
+          "label": {
+            "bg": "Свирка, запалка/кибрит и мултитул",
+            "en": "Whistle, waterproof fire & multitool",
+            "cs": "Píšťalka, zapalovač/sirky a multitool"
+          },
+          "checked": false
+        },
+        {
+          "id": "gg_car_nav",
+          "label": {
+            "bg": "Зарядно за кола и офлайн карта",
+            "en": "Car charger & offline maps",
+            "cs": "Autonabíječka a offline mapy"
+          },
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "main_backpack",
+      "title": {
+        "bg": "Основна 72h раница",
+        "en": "Main 72h Backpack",
+        "cs": "Hlavní 72h batoh"
+      },
+      "items": [
+        {
+          "id": "pack_30_45l",
+          "label": {
+            "bg": "Раница 30–45 L с дъждобран",
+            "en": "30–45 L backpack with rain cover",
+            "cs": "Batoh 30–45 l s pláštěnkou"
+          },
+          "checked": false
+        },
+        {
+          "id": "id_tag",
+          "label": {
+            "bg": "Етикет с име, телефон и кръвна група",
+            "en": "Name, phone & blood type tag",
+            "cs": "Štítek se jménem, telefonem a krevní skupinou"
+          },
+          "checked": false
+        },
+        {
+          "id": "clothing_3d",
+          "label": {
+            "bg": "Дрехи за 3 дни (чорапи, бельо, термобельо, топъл слой, яке)",
+            "en": "3-day clothing (socks, underwear, base layer, warm layer, jacket)",
+            "cs": "Oblečení na 3 dny (ponožky, prádlo, funkční vrstva, mikina, bunda)"
+          },
+          "checked": false
+        },
+        {
+          "id": "footwear",
+          "label": {
+            "bg": "Здрави обувки + резервни връзки и лепенки за пришки",
+            "en": "Sturdy shoes + spare laces & blister plasters",
+            "cs": "Pevná obuv + náhradní tkaničky a náplasti na puchýře"
+          },
+          "checked": false
+        },
+        {
+          "id": "thermal_blanket",
+          "label": {
+            "bg": "Термоодеяло и шапка/ръкавици",
+            "en": "Emergency mylar blanket & hat/gloves",
+            "cs": "Termoizolační fólie a čepice/rukavice"
+          },
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "pet_backpack",
+      "title": {
+        "bg": "Раница за домашни любимци",
+        "en": "Pet Emergency Backpack",
+        "cs": "Batoh pro domácí mazlíčky"
+      },
+      "items": [
+        {
+          "id": "pet_bowls",
+          "label": {
+            "bg": "Сгъваеми купи за вода и храна",
+            "en": "Collapsible food & water bowls",
+            "cs": "Skládací misky na krmivo a vodu"
+          },
+          "checked": false
+        },
+        {
+          "id": "pet_food_water",
+          "label": {
+            "bg": "Храна (5–7 дни) и отделна питейна вода",
+            "en": "Food (5–7 days) & separate drinking water",
+            "cs": "Krmivo (5–7 dní) a samostatná pitná voda"
+          },
+          "checked": false
+        },
+        {
+          "id": "pet_leash_id",
+          "label": {
+            "bg": "Повод, нагръдник, резервен нашийник с таг и торбички",
+            "en": "Leash, harness, backup collar with ID tag & waste bags",
+            "cs": "Vodítko, postroj, záložní obojek se známkou a sáčky"
+          },
+          "checked": false
+        },
+        {
+          "id": "pet_meds_comfort",
+          "label": {
+            "bg": "Лекарства/вет. данни и любима играчка/одеялце",
+            "en": "Meds/vet info & comfort toy/blanket",
+            "cs": "Léky/údaje od veta a oblíbená hračka/deka"
+          },
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "water_food_cook",
+      "title": {
+        "bg": "Вода, храна и приготвяне",
+        "en": "Water, Food & Cooking",
+        "cs": "Voda, jídlo a vaření"
+      },
+      "items": [
+        {
+          "id": "water_9_12l",
+          "label": {
+            "bg": "Питейна вода (9–12 L/човек за 72ч) + филтър/таблетки",
+            "en": "Drinking water (9–12 L/person for 72h) + filter/tablets",
+            "cs": "Pitná voda (9–12 l/osoba na 72 h) + filtr/tablety"
+          },
+          "checked": false
+        },
+        {
+          "id": "nonperishable_food",
+          "label": {
+            "bg": "Консерви, енергийни блокчета, ядки и сушени плодове",
+            "en": "Canned goods, energy bars, nuts & dried fruit",
+            "cs": "Konzervy, energetické tyčinky, ořechy a sušené ovoce"
+          },
+          "checked": false
+        },
+        {
+          "id": "stove_kit",
+          "label": {
+            "bg": "Котлон, водоустойчив огън, метално канче и мултитул",
+            "en": "Camp stove, waterproof fire, metal mug & multitool",
+            "cs": "Vařič, voděodolný oheň, kovový hrnek a multitool"
+          },
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "light_comms_power",
+      "title": {
+        "bg": "Светлина, комуникация и ток",
+        "en": "Light, Comms & Power",
+        "cs": "Světlo, komunikace a energie"
+      },
+      "items": [
+        {
+          "id": "headlamp_torch",
+          "label": {
+            "bg": "Челник + резервни батерии + фенерче",
+            "en": "Headlamp + spare batteries + flashlight",
+            "cs": "Čelovka + náhradní baterie + svítilna"
+          },
+          "checked": false
+        },
+        {
+          "id": "powerbank_cables",
+          "label": {
+            "bg": "Powerbank + кабели + зарядно за кола/соларен панел",
+            "en": "Power bank + cables + car/solar charger",
+            "cs": "Powerbanka + kabely + autonabíječka/solární panel"
+          },
+          "checked": false
+        },
+        {
+          "id": "radio_whistle",
+          "label": {
+            "bg": "Радио, свирка и светлинни пръчки",
+            "en": "Radio, whistle & glow sticks",
+            "cs": "Rádio, píšťalka a chemická světla"
+          },
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "med_hygiene_docs",
+      "title": {
+        "bg": "Аптечка, хигиена и документи",
+        "en": "First Aid, Hygiene & Docs",
+        "cs": "Lékárnička, hygiena a doklady"
+      },
+      "items": [
+        {
+          "id": "first_aid",
+          "label": {
+            "bg": "Аптечка и лични лекарства",
+            "en": "First aid kit & personal medications",
+            "cs": "Lékárnička a osobní léky"
+          },
+          "checked": false
+        },
+        {
+          "id": "hygiene_kit",
+          "label": {
+            "bg": "Хигиенни принадлежности, мокри кърпички и дезинфектант",
+            "en": "Hygiene items, wet wipes & hand sanitizer",
+            "cs": "Hygienické potřeby, vlhčené ubrousky a dezinfekce"
+          },
+          "checked": false
+        },
+        {
+          "id": "docs_cash",
+          "label": {
+            "bg": "Водоустойчив плик с копия на документи, ключове и дребни пари",
+            "en": "Waterproof pouch with ID copies, keys & cash/coins",
+            "cs": "Vodotěsné pouzdro s kopiemi dokladů, klíči a hotovostí"
+          },
+          "checked": false
+        }
+      ]
+    }
+  ]
+}
