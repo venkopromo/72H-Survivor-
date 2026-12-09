@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.7.0';
+const APP_VERSION = 'v1.7.6';
 const ICE_STORAGE_KEY = 'ice_profile_eu_v1_7';
 const KIT_CHECKED_KEY = 'survival_kit_checked_v1_7';
 const KIT_DATA_KEY = 'survival_kit_custom_v1_7';
@@ -146,76 +146,6 @@ const UI_STRINGS = {
     btn_rotate_now: "🔄 Heute erneuert",
     alert_rot_due: "⚠️ {n} Vorratsartikel müssen bald geprüft/erneuert werden!",
     alert_rot_ok: "✅ Alle 180-Tage-Vorräte sind aktuell."
-  }
-};
-
-let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'bg';
-let currentFilter = 'all';
-let currentFilter180 = 'all';
-let baseJsonData = null;
-let packs72 = [];
-let stock180 = [];
-let checked72 = JSON.parse(localStorage.getItem(KIT_CHECKED_KEY) || '{}');
-let checked180 = JSON.parse(localStorage.getItem(STOCK180_CHECKED_KEY) || '{}');
-
-function addDaysISO(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + Number(days || 180));
-  return d.toISOString().split('T')[0];
-}
-
-function daysUntil(isoDate) {
-  if (!isoDate) return 999;
-  const target = new Date(isoDate + 'T00:00:00');
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return Math.round((target - today) / 86400000);
-}
-
-function t(key) {
-  const dict = UI_STRINGS[currentLang] || UI_STRINGS.en;
-  return dict[key] || UI_STRINGS.en[key] || UI_STRINGS.bg[key] || key;
-}
-
-function getLocalized(obj) {
-  if (!obj) return '';
-  if (typeof obj === 'string') return obj;
-  return obj[currentLang] || obj.bg || obj.en || Object.values(obj)[0] || '';
-}
-
-function showIceFeedback(msgKey) {
-  const el = document.getElementById('iceSaveFeedback');
-  if (!el) return;
-  el.textContent = t(msgKey);
-  el.classList.remove('hidden');
-  setTimeout(() => el.classList.add('hidden'), 2600);
-}
-
-function applyTranslations() {
-  document.documentElement.lang = currentLang;
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    el.textContent = t(key);
-  });
-  loadIceProfile();
-  renderChecklist();
-  renderStock180();
-  renderTimer();
-}
-
-// Navigation Tabs
-document.querySelectorAll('.tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach((b) => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    const panel = document.getElementById(`panel-${btn.dataset.tab}`);
-    if (panel) panel.classList.add('active');
-  });
   },
   fr: {
     tab_ice: "Carte ICE",
@@ -1226,6 +1156,74 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
     alert_rot_ok: "✅ Tüm 180 günlük stoklar güncel."
   }
 });
+};
+
+let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'bg';
+let currentFilter = 'all';
+let currentFilter180 = 'all';
+let baseJsonData = null;
+let packs72 = [];
+let stock180 = [];
+let checked72 = JSON.parse(localStorage.getItem(KIT_CHECKED_KEY) || '{}');
+let checked180 = JSON.parse(localStorage.getItem(STOCK180_CHECKED_KEY) || '{}');
+
+function addDaysISO(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + Number(days || 180));
+  return d.toISOString().split('T')[0];
+}
+
+function daysUntil(isoDate) {
+  if (!isoDate) return 999;
+  const target = new Date(isoDate + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / 86400000);
+}
+
+function t(key) {
+  const dict = UI_STRINGS[currentLang] || UI_STRINGS.en;
+  return dict[key] || UI_STRINGS.en[key] || UI_STRINGS.bg[key] || key;
+}
+
+function getLocalized(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[currentLang] || obj.bg || obj.en || Object.values(obj)[0] || '';
+}
+
+function showIceFeedback(msgKey) {
+  const el = document.getElementById('iceSaveFeedback');
+  if (!el) return;
+  el.textContent = t(msgKey);
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  loadIceProfile();
+  renderChecklist();
+  renderStock180();
+  renderTimer();
+}
+
+// Navigation Tabs
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const panel = document.getElementById(`panel-${btn.dataset.tab}`);
+    if (panel) panel.classList.add('active');
 
 // 72h Filter Chips
 document.querySelectorAll('#packFilters .filter-chip').forEach((chip) => {
