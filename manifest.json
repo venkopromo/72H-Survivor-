@@ -1,9 +1,0 @@
-{
-  "name": "72h Emergency Survival & ICE Card",
-  "short_name": "72h & ICE",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
-  "icons": []
-}
