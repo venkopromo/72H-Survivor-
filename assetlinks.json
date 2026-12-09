@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.venkopromo.twa",
-        "sha256_cert_fingerprints": ["7D:30:F2:81:CA:2C:92:03:07:FD:C4:8F:9D:94:A3:EF:19:9A:A9:76:09:B0:3E:89:CB:39:72:43:6C:FF:A3:B8"]
-      }
-    }]
