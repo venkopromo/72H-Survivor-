@@ -1,11 +1,11 @@
-const APP_VERSION = 'v1.6.0';
-const ICE_STORAGE_KEY = 'ice_profile_eu_v1_6';
-const KIT_CHECKED_KEY = 'survival_kit_checked_v1_6';
-const KIT_DATA_KEY = 'survival_kit_custom_v1_6';
-const STOCK180_CHECKED_KEY = 'stock180_checked_v1_6';
-const STOCK180_DATA_KEY = 'stock180_custom_v1_6';
-const LANG_STORAGE_KEY = 'survival_lang_eu_v1_6';
-const TIMER_STORAGE_KEY = 'survival_timer_eu_v1_6';
+const APP_VERSION = 'v1.7.0';
+const ICE_STORAGE_KEY = 'ice_profile_eu_v1_7';
+const KIT_CHECKED_KEY = 'survival_kit_checked_v1_7';
+const KIT_DATA_KEY = 'survival_kit_custom_v1_7';
+const STOCK180_CHECKED_KEY = 'stock180_checked_v1_7';
+const STOCK180_DATA_KEY = 'stock180_custom_v1_7';
+const LANG_STORAGE_KEY = 'survival_lang_eu_v1_7';
+const TIMER_STORAGE_KEY = 'survival_timer_eu_v1_7';
 
 const UI_STRINGS = {
   bg: {
@@ -20,6 +20,8 @@ const UI_STRINGS = {
     btn_download_png: "Изтегли PNG тапет", form_ice_title: "Редакция на ICE профил (пази се само в телефона)",
     lbl_fullname: "Пълно име", lbl_c1_name: "Контакт 1 (Име / Връзка)", lbl_c1_phone: "Телефон 1",
     lbl_c2_name: "Контакт 2 (Име / Връзка)", lbl_c2_phone: "Телефон 2", btn_save: "Запази",
+    ice_saved_msg: "✅ ICE профилът е запазен локално.",
+    ice_cleared_msg: "🗑️ ICE данните са изчистени.",
     kit_readiness: "Готовност на 72ч раници", timer_title: "Критично 72-часово броене",
     btn_start: "Старт", btn_pause: "Пауза", btn_reset: "Нулирай",
     p1_title: "Оценка и подслон (0–3 ч.)", p1_desc: "Проверете за травми, прегледайте ICE картите, осигурете топлина и радио.",
@@ -53,6 +55,8 @@ const UI_STRINGS = {
     btn_download_png: "Download Lock Screen PNG", form_ice_title: "Edit ICE Profile (Stored Locally on Device)",
     lbl_fullname: "Full Name", lbl_c1_name: "Contact 1 (Name / Relation)", lbl_c1_phone: "Phone 1",
     lbl_c2_name: "Contact 2 (Name / Relation)", lbl_c2_phone: "Phone 2", btn_save: "Save",
+    ice_saved_msg: "✅ ICE profile saved locally.",
+    ice_cleared_msg: "🗑️ ICE profile cleared.",
     kit_readiness: "72h Backpacks Readiness", timer_title: "Critical 72-Hour Countdown",
     btn_start: "Start", btn_pause: "Pause", btn_reset: "Reset",
     p1_title: "Assessment & Shelter (0–3 hrs)", p1_desc: "Check for injuries, review ICE cards, secure warmth and emergency radio.",
@@ -86,6 +90,8 @@ const UI_STRINGS = {
     btn_download_png: "Stáhnout PNG tapetu", form_ice_title: "Upravit ICE profil (uloženo lokálně v zařízení)",
     lbl_fullname: "Celé jméno", lbl_c1_name: "Kontakt 1 (Jméno / Vztah)", lbl_c1_phone: "Telefon 1",
     lbl_c2_name: "Kontakt 2 (Jméno / Vztah)", lbl_c2_phone: "Telefon 2", btn_save: "Uložit",
+    ice_saved_msg: "✅ ICE profil uložen lokálně.",
+    ice_cleared_msg: "🗑️ ICE údaje vymazány.",
     kit_readiness: "Připravenost 72h batohů", timer_title: "Kritický 72hodinový odpočet",
     btn_start: "Start", btn_pause: "Pauza", btn_reset: "Reset",
     p1_title: "Vyhodnocení a úkryt (0–3 hod.)", p1_desc: "Zkontrolujte zranění, ICE karty, zajistěte teplo a nouzové rádio.",
@@ -118,6 +124,8 @@ const UI_STRINGS = {
     btn_download_png: "PNG herunterladen", form_ice_title: "ICE-Profil bearbeiten (lokal gespeichert)",
     lbl_fullname: "Vollständiger Name", lbl_c1_name: "Kontakt 1 (Name / Beziehung)", lbl_c1_phone: "Telefon 1",
     lbl_c2_name: "Kontakt 2 (Name / Beziehung)", lbl_c2_phone: "Telefon 2", btn_save: "Speichern",
+    ice_saved_msg: "✅ ICE-Profil lokal gespeichert.",
+    ice_cleared_msg: "🗑️ ICE-Daten gelöscht.",
     kit_readiness: "72h-Rucksäcke Status", timer_title: "Kritischer 72-Stunden-Countdown",
     btn_start: "Start", btn_pause: "Pause", btn_reset: "Reset",
     p1_title: "Lage & Schutz (0–3 Std.)", p1_desc: "Verletzungen prüfen, ICE-Karten checken, Wärme und Notfallradio sichern.",
@@ -166,7 +174,7 @@ function daysUntil(isoDate) {
 
 function t(key) {
   const dict = UI_STRINGS[currentLang] || UI_STRINGS.en;
-  return dict[key] || UI_STRINGS.en[key] || key;
+  return dict[key] || UI_STRINGS.en[key] || UI_STRINGS.bg[key] || key;
 }
 
 function getLocalized(obj) {
@@ -175,22 +183,36 @@ function getLocalized(obj) {
   return obj[currentLang] || obj.bg || obj.en || Object.values(obj)[0] || '';
 }
 
+function showIceFeedback(msgKey) {
+  const el = document.getElementById('iceSaveFeedback');
+  if (!el) return;
+  el.textContent = t(msgKey);
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
 function applyTranslations() {
   document.documentElement.lang = currentLang;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     el.textContent = t(key);
   });
+  loadIceProfile();
   renderChecklist();
   renderStock180();
+  renderTimer();
 }
 
 // Navigation Tabs
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
     document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
     btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
     const panel = document.getElementById(`panel-${btn.dataset.tab}`);
     if (panel) panel.classList.add('active');
   });
@@ -252,12 +274,12 @@ function loadIceProfile() {
   document.getElementById('prevContact1Name').textContent = data.c1Name || '—';
   const c1Link = document.getElementById('prevContact1Link');
   c1Link.textContent = data.c1Phone || '—';
-  c1Link.href = data.c1Phone ? `tel:${data.c1Phone.replace(/\s+/g, '')}` : 'tel:112';
+  c1Link.href = data.c1Phone ? `tel:${data.c1Phone.replace(/[^+0-9]/g, '')}` : 'tel:112';
 
   document.getElementById('prevContact2Name').textContent = data.c2Name || '—';
   const c2Link = document.getElementById('prevContact2Link');
   c2Link.textContent = data.c2Phone || '—';
-  c2Link.href = data.c2Phone ? `tel:${data.c2Phone.replace(/\s+/g, '')}` : 'tel:112';
+  c2Link.href = data.c2Phone ? `tel:${data.c2Phone.replace(/[^+0-9]/g, '')}` : 'tel:112';
 }
 
 document.getElementById('iceForm').addEventListener('submit', (e) => {
@@ -275,6 +297,7 @@ document.getElementById('iceForm').addEventListener('submit', (e) => {
   };
   localStorage.setItem(ICE_STORAGE_KEY, JSON.stringify(payload));
   loadIceProfile();
+  showIceFeedback('ice_saved_msg');
 });
 
 document.getElementById('btnToggleEditIce').addEventListener('click', () => {
@@ -284,6 +307,7 @@ document.getElementById('btnToggleEditIce').addEventListener('click', () => {
 document.getElementById('btnClearIce').addEventListener('click', () => {
   localStorage.removeItem(ICE_STORAGE_KEY);
   loadIceProfile();
+  showIceFeedback('ice_cleared_msg');
 });
 
 document.getElementById('btnGenerateLockscreen').addEventListener('click', () => {
@@ -297,8 +321,8 @@ document.getElementById('btnGenerateLockscreen').addEventListener('click', () =>
   ctx.fillStyle = '#dc2626';
   ctx.fillRect(60, 420, 960, 110);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 46px sans-serif';
-  ctx.fillText('🆘 IN CASE OF EMERGENCY (EU 112)', 90, 492);
+  ctx.font = 'bold 44px sans-serif';
+  ctx.fillText('🆘 IN CASE OF EMERGENCY (EU 112)', 90, 490);
 
   ctx.fillStyle = '#162136';
   ctx.fillRect(60, 560, 960, 1120);
@@ -310,7 +334,7 @@ document.getElementById('btnGenerateLockscreen').addEventListener('click', () =>
     ctx.fillText(label, 100, y);
     y += 52;
     ctx.fillStyle = color;
-    ctx.font = 'bold 46px sans-serif';
+    ctx.font = 'bold 44px sans-serif';
     ctx.fillText((val || '—').slice(0, 34), 100, y);
     y += 88;
   };
@@ -443,6 +467,7 @@ function renderChecklist() {
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = isChecked;
+      cb.setAttribute('aria-label', getLocalized(item.title));
       cb.addEventListener('change', () => {
         checked72[item.id] = cb.checked;
         localStorage.setItem(KIT_CHECKED_KEY, JSON.stringify(checked72));
@@ -475,6 +500,7 @@ function renderChecklist() {
       editBtn.className = 'edit-icon-btn';
       editBtn.textContent = '✏️';
       editBtn.title = t('modal_edit_title');
+      editBtn.setAttribute('aria-label', `${t('modal_edit_title')}: ${getLocalized(item.title)}`);
       editBtn.addEventListener('click', () => openItemModal('edit', '72h', pack.id, item));
       badges.appendChild(editBtn);
 
@@ -563,6 +589,7 @@ function renderStock180() {
       const cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = isChecked;
+      cb.setAttribute('aria-label', getLocalized(item.title));
       cb.addEventListener('change', () => {
         checked180[item.id] = cb.checked;
         localStorage.setItem(STOCK180_CHECKED_KEY, JSON.stringify(checked180));
@@ -595,6 +622,7 @@ function renderStock180() {
       editBtn.className = 'edit-icon-btn';
       editBtn.textContent = '✏️';
       editBtn.title = t('modal_edit_title');
+      editBtn.setAttribute('aria-label', `${t('modal_edit_title')}: ${getLocalized(item.title)}`);
       editBtn.addEventListener('click', () => openItemModal('edit', '180d', groupObj.id, item));
       badges.appendChild(editBtn);
 
@@ -609,7 +637,6 @@ function renderStock180() {
         body.appendChild(specSpan);
       }
 
-      // Rotation Status & Renew Button
       const rotRow = document.createElement('div');
       rotRow.className = 'rotation-row';
 
@@ -689,6 +716,9 @@ function openItemModal(mode, scope, groupId, item = null) {
       opt.textContent = getLocalized(g.title);
       catSelect.appendChild(opt);
     });
+    if (groupId && groups.some((g) => g.id === groupId)) {
+      catSelect.value = groupId;
+    }
   } else {
     catWrap.classList.add('hidden');
   }
@@ -709,10 +739,21 @@ function openItemModal(mode, scope, groupId, item = null) {
   }
 
   modal.classList.remove('hidden');
+  document.getElementById('modTitle').focus();
 }
 
-document.getElementById('btnCloseModal').addEventListener('click', () => {
+function closeItemModal() {
   modal.classList.add('hidden');
+}
+
+document.getElementById('btnCloseModal').addEventListener('click', closeItemModal);
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeItemModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+    closeItemModal();
+  }
 });
 
 document.getElementById('modCycleDays').addEventListener('change', (e) => {
@@ -720,11 +761,17 @@ document.getElementById('modCycleDays').addEventListener('change', (e) => {
 });
 
 document.getElementById('btnAdd72Item').addEventListener('click', () => {
-  openItemModal('add', '72h', packs72[0]?.id || '');
+  const defaultGroup = currentFilter !== 'all' && packs72.some((p) => p.id === currentFilter)
+    ? currentFilter
+    : (packs72[0]?.id || '');
+  openItemModal('add', '72h', defaultGroup);
 });
 
 document.getElementById('btnAdd180Item').addEventListener('click', () => {
-  openItemModal('add', '180d', stock180[0]?.id || '');
+  const defaultGroup = currentFilter180 !== 'all' && currentFilter180 !== 'due' && stock180.some((s) => s.id === currentFilter180)
+    ? currentFilter180
+    : (stock180[0]?.id || '');
+  openItemModal('add', '180d', defaultGroup);
 });
 
 document.getElementById('itemModalForm').addEventListener('submit', (e) => {
@@ -741,6 +788,8 @@ document.getElementById('itemModalForm').addEventListener('submit', (e) => {
   const newSpec = document.getElementById('modSpec').value.trim();
   const cycleDays = Number(document.getElementById('modCycleDays').value || 180);
   const nextDate = document.getElementById('modNextDate').value || addDaysISO(cycleDays);
+
+  if (!newTitle) return;
 
   const list = scope === '72h' ? packs72 : stock180;
   const grp = list.find((g) => g.id === groupId);
@@ -779,7 +828,7 @@ document.getElementById('itemModalForm').addEventListener('submit', (e) => {
     renderStock180();
   }
 
-  modal.classList.add('hidden');
+  closeItemModal();
 });
 
 document.getElementById('btnDeleteItem').addEventListener('click', () => {
@@ -801,7 +850,7 @@ document.getElementById('btnDeleteItem').addEventListener('click', () => {
     renderStock180();
   }
 
-  modal.classList.add('hidden');
+  closeItemModal();
 });
 
 document.getElementById('btnReset72Defaults').addEventListener('click', () => {
@@ -819,6 +868,7 @@ document.getElementById('btnReset180Defaults').addEventListener('click', () => {
 
 // 72h Countdown Timer
 let remainingSec = parseInt(localStorage.getItem(TIMER_STORAGE_KEY) || String(72 * 3600), 10);
+if (Number.isNaN(remainingSec) || remainingSec < 0) remainingSec = 72 * 3600;
 let timerInterval = null;
 
 function formatTime(sec) {
@@ -831,16 +881,19 @@ function formatTime(sec) {
 function renderTimer() {
   const el = document.getElementById('timerDisplay');
   if (el) el.textContent = formatTime(remainingSec);
+  const startBtn = document.getElementById('btnStartTimer');
+  if (startBtn) {
+    startBtn.innerHTML = timerInterval
+      ? `⏸️ <span>${t('btn_pause')}</span>`
+      : `▶️ <span>${t('btn_start')}</span>`;
+  }
 }
 
 document.getElementById('btnStartTimer').addEventListener('click', () => {
-  const btn = document.getElementById('btnStartTimer');
   if (timerInterval) {
     clearInterval(timerInterval);
     timerInterval = null;
-    btn.innerHTML = `▶️ <span>${t('btn_start')}</span>`;
   } else {
-    btn.innerHTML = `⏸️ <span>${t('btn_pause')}</span>`;
     timerInterval = setInterval(() => {
       if (remainingSec > 0) {
         remainingSec--;
@@ -849,9 +902,11 @@ document.getElementById('btnStartTimer').addEventListener('click', () => {
       } else {
         clearInterval(timerInterval);
         timerInterval = null;
+        renderTimer();
       }
     }, 1000);
   }
+  renderTimer();
 });
 
 document.getElementById('btnResetTimer').addEventListener('click', () => {
@@ -861,14 +916,13 @@ document.getElementById('btnResetTimer').addEventListener('click', () => {
   }
   remainingSec = 72 * 3600;
   localStorage.setItem(TIMER_STORAGE_KEY, String(remainingSec));
-  document.getElementById('btnStartTimer').innerHTML = `▶️ <span>${t('btn_start')}</span>`;
   renderTimer();
 });
 
 // Service Worker Auto-Update
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').then((reg) => reg.update());
+    navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});
   });
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -879,7 +933,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-loadIceProfile();
 applyTranslations();
-renderTimer();
 initData();

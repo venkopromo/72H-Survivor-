@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
-          <span class="pulse-dot"></span>
+          <span class="pulse-dot" aria-hidden="true"></span>
           <div>
             <h1>72h / 180d SURVIVAL &amp; ICE</h1>
             <span class="brand-sub">EUROPE • 112 EMERGENCY &amp; STOCKPILE</span>
@@ -45,22 +45,31 @@
           </select>
         </div>
       </div>
-      <nav class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="ice" id="tab-ice">🆘 <span data-i18n="tab_ice">ICE Card</span></button>
-        <button type="button" class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Backpacks</span></button>
-        <button type="button" class="tab-btn" data-tab="stock180" id="tab-stock180">📦 <span data-i18n="tab_180">180d Stockpile</span></button>
-        <button type="button" class="tab-btn" data-tab="timer" id="tab-timer">⏱️ <span data-i18n="tab_timer">72h Phases</span></button>
+
+      <nav class="tabs" role="tablist" aria-label="Main sections">
+        <button type="button" class="tab-btn active" data-tab="ice" id="tab-ice" role="tab" aria-selected="true">
+          🆘 <span data-i18n="tab_ice">ICE Карта</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="checklist" id="tab-checklist" role="tab" aria-selected="false">
+          🎒 <span data-i18n="tab_kit">72ч Раници</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="stock180" id="tab-stock180" role="tab" aria-selected="false">
+          📦 <span data-i18n="tab_180">180д Запаси</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="timer" id="tab-timer" role="tab" aria-selected="false">
+          ⏱️ <span data-i18n="tab_timer">72ч Фази</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <!-- ICE CARD TAB -->
-    <section id="panel-ice" class="tab-panel active">
+    <section id="panel-ice" class="tab-panel active" role="tabpanel" aria-labelledby="tab-ice">
       <div class="ice-banner">
         <div>
-          <strong data-i18n="ice_alert_title">IN CASE OF EMERGENCY (ICE)</strong>
-          <p data-i18n="ice_alert_sub">Critical medical info for paramedics and first responders (EU 112).</p>
+          <strong data-i18n="ice_alert_title">ПРИ СПЕШЕН СЛУЧАЙ (ICE)</strong>
+          <p data-i18n="ice_alert_sub">Критична медицинска информация за спешни екипи (Европа 112).</p>
         </div>
         <a href="tel:112" class="sos-call-btn">📞 112</a>
       </div>
@@ -70,33 +79,33 @@
           <span class="ice-badge">🆘 ICE • EUROPEAN MEDICAL ID</span>
           <span class="blood-badge" id="prevBlood">—</span>
         </div>
-        <h2 id="prevName" data-i18n="placeholder_name">Your Full Name</h2>
+        <h2 id="prevName" class="ice-name" data-i18n="placeholder_name">Трите ви имена</h2>
         <div class="ice-grid">
           <div class="ice-field">
-            <label data-i18n="lbl_dob">Date of Birth</label>
+            <label data-i18n="lbl_dob">Дата на раждане</label>
             <div id="prevDob">—</div>
           </div>
           <div class="ice-field">
-            <label data-i18n="lbl_blood">Blood Type</label>
+            <label data-i18n="lbl_blood">Кръвна група</label>
             <div id="prevBloodText">—</div>
           </div>
           <div class="ice-field full">
-            <label data-i18n="lbl_allergies">⚠️ Allergies</label>
+            <label data-i18n="lbl_allergies">⚠️ Алергии</label>
             <div id="prevAllergies" class="danger-text">—</div>
           </div>
           <div class="ice-field full">
-            <label data-i18n="lbl_meds">💊 Medications / Conditions</label>
+            <label data-i18n="lbl_meds">💊 Лекарства / Заболявания</label>
             <div id="prevMeds">—</div>
           </div>
           <div class="ice-field full contact-box">
-            <label data-i18n="lbl_contact1">📞 Emergency Contact 1</label>
+            <label data-i18n="lbl_contact1">📞 Спешен контакт 1</label>
             <div class="contact-row">
               <span id="prevContact1Name">—</span>
               <a id="prevContact1Link" href="tel:112" class="call-pill">—</a>
             </div>
           </div>
           <div class="ice-field full contact-box">
-            <label data-i18n="lbl_contact2">📞 Emergency Contact 2</label>
+            <label data-i18n="lbl_contact2">📞 Спешен контакт 2</label>
             <div class="contact-row">
               <span id="prevContact2Name">—</span>
               <a id="prevContact2Link" href="tel:112" class="call-pill">—</a>
@@ -107,40 +116,40 @@
 
       <div class="action-bar">
         <button type="button" class="btn btn-primary" id="btnGenerateLockscreen">
-          📱 <span data-i18n="btn_lockscreen">Generate Lock Screen Wallpaper (PNG)</span>
+          📱 <span data-i18n="btn_lockscreen">Създай тапет за заключен екран (PNG)</span>
         </button>
         <div class="row-2">
           <button type="button" class="btn btn-secondary" id="btnToggleEditIce">
-            ✏️ <span data-i18n="btn_edit_ice">Edit Info</span>
+            ✏️ <span data-i18n="btn_edit_ice">Редактирай</span>
           </button>
           <button type="button" class="btn btn-danger-outline" id="btnClearIce">
-            🗑️ <span data-i18n="btn_clear_ice">Clear Data</span>
+            🗑️ <span data-i18n="btn_clear_ice">Изчисти</span>
           </button>
         </div>
       </div>
 
       <div id="lockscreenOutput" class="lockscreen-box hidden">
-        <p class="hint" data-i18n="lockscreen_hint">Save the image below and set it as your phone's Lock Screen wallpaper:</p>
+        <p class="hint" data-i18n="lockscreen_hint">Запази снимката и я задай като тапет на заключения екран:</p>
         <canvas id="lockscreenCanvas" width="1080" height="2340" style="display:none;"></canvas>
         <img id="lockscreenImg" alt="ICE Lock Screen Wallpaper" />
         <a id="downloadLockscreen" download="ICE-LockScreen.png" class="btn btn-success full-width">
-          ⬇️ <span data-i18n="btn_download_png">Download Lock Screen PNG</span>
+          ⬇️ <span data-i18n="btn_download_png">Изтегли PNG тапет</span>
         </a>
       </div>
 
       <form id="iceForm" class="card-form">
-        <h3 data-i18n="form_ice_title">Edit ICE Profile (Stored Locally on Device)</h3>
+        <h3 data-i18n="form_ice_title">Редакция на ICE профил (пази се само в телефона)</h3>
         <label>
-          <span data-i18n="lbl_fullname">Full Name</span>
-          <input type="text" id="inpName" placeholder="e.g. Venelin Kolev" />
+          <span data-i18n="lbl_fullname">Пълно име</span>
+          <input type="text" id="inpName" placeholder="напр. Венелин Николаев Колев" />
         </label>
         <div class="row-2">
           <label>
-            <span data-i18n="lbl_dob">Date of Birth</span>
+            <span data-i18n="lbl_dob">Дата на раждане</span>
             <input type="date" id="inpDob" />
           </label>
           <label>
-            <span data-i18n="lbl_blood">Blood Type</span>
+            <span data-i18n="lbl_blood">Кръвна група</span>
             <select id="inpBlood">
               <option value="">—</option>
               <option value="A+">A+ (A Rh+)</option>
@@ -156,76 +165,79 @@
           </label>
         </div>
         <label>
-          <span data-i18n="lbl_allergies">Allergies (medications, food, insects)</span>
-          <input type="text" id="inpAllergies" placeholder="e.g. None" />
+          <span data-i18n="lbl_allergies">Алергии (медикаменти, храни, насекоми)</span>
+          <input type="text" id="inpAllergies" placeholder="напр. Няма / Без алергии" />
         </label>
         <label>
-          <span data-i18n="lbl_meds">Medical Conditions &amp; Medications</span>
-          <textarea id="inpMeds" rows="2" placeholder="e.g. None"></textarea>
+          <span data-i18n="lbl_meds">Медицински състояния и лекарства</span>
+          <textarea id="inpMeds" rows="2" placeholder="напр. Няма"></textarea>
         </label>
         <div class="row-2">
           <label>
-            <span data-i18n="lbl_c1_name">Contact 1 (Name / Relation)</span>
-            <input type="text" id="inpC1Name" placeholder="e.g. Emi" />
+            <span data-i18n="lbl_c1_name">Контакт 1 (Име / Връзка)</span>
+            <input type="text" id="inpC1Name" placeholder="напр. Емилия (съпруга)" />
           </label>
           <label>
-            <span data-i18n="lbl_c1_phone">Phone 1</span>
+            <span data-i18n="lbl_c1_phone">Телефон 1</span>
             <input type="tel" id="inpC1Phone" placeholder="+420 ..." />
           </label>
         </div>
         <div class="row-2">
           <label>
-            <span data-i18n="lbl_c2_name">Contact 2 (Name / Relation)</span>
-            <input type="text" id="inpC2Name" placeholder="e.g. Family" />
+            <span data-i18n="lbl_c2_name">Контакт 2 (Име / Връзка)</span>
+            <input type="text" id="inpC2Name" placeholder="напр. Семейство" />
           </label>
           <label>
-            <span data-i18n="lbl_c2_phone">Phone 2</span>
+            <span data-i18n="lbl_c2_phone">Телефон 2</span>
             <input type="tel" id="inpC2Phone" placeholder="112" />
           </label>
         </div>
-        <button type="submit" class="btn btn-primary full-width">💾 <span data-i18n="btn_save">Save Offline</span></button>
+        <button type="submit" class="btn btn-primary full-width">💾 <span data-i18n="btn_save">Запази</span></button>
+        <div id="iceSaveFeedback" class="status-msg hidden" role="status"></div>
       </form>
     </section>
 
     <!-- 72H BACKPACKS TAB -->
-    <section id="panel-checklist" class="tab-panel">
+    <section id="panel-checklist" class="tab-panel" role="tabpanel" aria-labelledby="tab-checklist">
       <div class="progress-card">
         <div class="progress-header">
           <div>
-            <span class="progress-title" data-i18n="kit_readiness">72h Backpacks Readiness</span>
-            <small id="kitCountLabel" class="progress-sub">0 / 0 items</small>
+            <span class="progress-title" data-i18n="kit_readiness">Готовност на 72ч раници</span>
+            <small id="kitCountLabel" class="progress-sub">0 / 0 бр.</small>
           </div>
           <div class="header-actions-mini">
-            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd72Item">➕ <span data-i18n="btn_add_item">Add</span></button>
+            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd72Item">➕ <span data-i18n="btn_add_item">Добави</span></button>
             <strong id="kitPercent" class="pct-pill">0%</strong>
           </div>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="kitProgressFill"></div></div>
         <div class="filter-bar" id="packFilters">
-          <button type="button" class="filter-chip active" data-filter="all" data-i18n="flt_all">All</button>
-          <button type="button" class="filter-chip" data-filter="grab_and_go_5min" data-i18n="flt_5min">⚡ 5-Min</button>
-          <button type="button" class="filter-chip" data-filter="main_backpack" data-i18n="flt_main">🎒 Main Bag</button>
-          <button type="button" class="filter-chip" data-filter="pet_backpack" data-i18n="flt_pet">🐾 Pet Bag</button>
-          <button type="button" class="filter-chip" data-filter="water_food_cook" data-i18n="flt_food">💧 Water &amp; Food</button>
-          <button type="button" class="filter-chip" data-filter="med_docs_car" data-i18n="flt_med">🩺 Meds &amp; Car</button>
+          <button type="button" class="filter-chip active" data-filter="all" data-i18n="flt_all">Всички</button>
+          <button type="button" class="filter-chip" data-filter="grab_and_go_5min" data-i18n="flt_5min">⚡ 5-Мин</button>
+          <button type="button" class="filter-chip" data-filter="main_backpack" data-i18n="flt_main">🎒 Основна раница</button>
+          <button type="button" class="filter-chip" data-filter="pet_backpack" data-i18n="flt_pet">🐾 Домашни любимци</button>
+          <button type="button" class="filter-chip" data-filter="water_food_cook" data-i18n="flt_food">💧 Вода и храна</button>
+          <button type="button" class="filter-chip" data-filter="med_docs_car" data-i18n="flt_med">🩺 Аптечка и кола</button>
         </div>
       </div>
+
       <div id="checklistContainer" class="checklist-groups"></div>
+
       <div class="reset-bar">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnReset72Defaults">🔄 <span data-i18n="btn_reset_defaults">Restore Default Lists</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnReset72Defaults">🔄 <span data-i18n="btn_reset_defaults">Възстанови началните списъци</span></button>
       </div>
     </section>
 
     <!-- 180 DAYS STOCKPILE & ROTATION TAB -->
-    <section id="panel-stock180" class="tab-panel">
+    <section id="panel-stock180" class="tab-panel" role="tabpanel" aria-labelledby="tab-stock180">
       <div class="progress-card">
         <div class="progress-header">
           <div>
-            <span class="progress-title" data-i18n="stock180_title">📦 180-Day Home Stockpile &amp; Rotation</span>
-            <small id="stock180Summary" class="progress-sub">0 / 0 stocked</small>
+            <span class="progress-title" data-i18n="stock180_title">📦 180-дневни домашни запаси и периодична ротация</span>
+            <small id="stock180Summary" class="progress-sub">0 / 0 бр.</small>
           </div>
           <div class="header-actions-mini">
-            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd180Item">➕ <span data-i18n="btn_add_item">Add</span></button>
+            <button type="button" class="btn-mini btn-accent-mini" id="btnAdd180Item">➕ <span data-i18n="btn_add_item">Добави</span></button>
             <strong id="stock180Percent" class="pct-pill">0%</strong>
           </div>
         </div>
@@ -234,57 +246,59 @@
         <div class="rotation-banner" id="rotationAlertBox"></div>
 
         <div class="filter-bar" id="stock180Filters">
-          <button type="button" class="filter-chip active" data-filter180="all" data-i18n="flt_all">All</button>
-          <button type="button" class="filter-chip" data-filter180="due" data-i18n="flt_due">⏰ Needs Rotation</button>
-          <button type="button" class="filter-chip" data-filter180="s180_water" data-i18n="flt_180_water">💧 Water (6 mo)</button>
-          <button type="button" class="filter-chip" data-filter180="s180_food" data-i18n="flt_180_food">🥫 Dry &amp; Canned Food</button>
-          <button type="button" class="filter-chip" data-filter180="s180_energy" data-i18n="flt_180_energy">🔋 Power, Fuel &amp; Heat</button>
-          <button type="button" class="filter-chip" data-filter180="s180_med_hygiene" data-i18n="flt_180_med">🩺 Meds &amp; Hygiene</button>
-          <button type="button" class="filter-chip" data-filter180="s180_pets" data-i18n="flt_180_pets">🐾 Pets (180d)</button>
+          <button type="button" class="filter-chip active" data-filter180="all" data-i18n="flt_all">Всички</button>
+          <button type="button" class="filter-chip" data-filter180="due" data-i18n="flt_due">⏰ За обновяване</button>
+          <button type="button" class="filter-chip" data-filter180="s180_water" data-i18n="flt_180_water">💧 Вода (6 мес.)</button>
+          <button type="button" class="filter-chip" data-filter180="s180_food" data-i18n="flt_180_food">🥫 Суха и консервирана храна</button>
+          <button type="button" class="filter-chip" data-filter180="s180_energy" data-i18n="flt_180_energy">🔋 Ток, газ и гориво</button>
+          <button type="button" class="filter-chip" data-filter180="s180_med_hygiene" data-i18n="flt_180_med">🩺 Аптечка и хигиена</button>
+          <button type="button" class="filter-chip" data-filter180="s180_pets" data-i18n="flt_180_pets">🐾 Любимци (180д)</button>
         </div>
       </div>
 
       <div id="stock180Container" class="checklist-groups"></div>
+
       <div class="reset-bar">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnReset180Defaults">🔄 <span data-i18n="btn_reset_defaults">Restore Default Lists</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnReset180Defaults">🔄 <span data-i18n="btn_reset_defaults">Възстанови началните списъци</span></button>
       </div>
     </section>
 
     <!-- 72H PHASES TIMER TAB -->
-    <section id="panel-timer" class="tab-panel">
+    <section id="panel-timer" class="tab-panel" role="tabpanel" aria-labelledby="tab-timer">
       <div class="timer-card">
-        <h3 data-i18n="timer_title">Critical 72-Hour Countdown</h3>
+        <h3 data-i18n="timer_title">Критично 72-часово броене</h3>
         <div class="timer-display" id="timerDisplay">72:00:00</div>
         <div class="timer-controls">
-          <button type="button" class="btn btn-primary" id="btnStartTimer">▶️ <span data-i18n="btn_start">Start</span></button>
-          <button type="button" class="btn btn-secondary" id="btnResetTimer">🔄 <span data-i18n="btn_reset">Reset</span></button>
+          <button type="button" class="btn btn-primary" id="btnStartTimer">▶️ <span data-i18n="btn_start">Старт</span></button>
+          <button type="button" class="btn btn-reset-action" id="btnResetTimer">🔄 <span data-i18n="btn_reset">Нулирай</span></button>
         </div>
       </div>
+
       <div class="phases-list">
         <div class="phase-item">
           <span class="phase-tag">0 – 3 h</span>
-          <strong data-i18n="p1_title">Assessment &amp; Shelter (0–3 hrs)</strong>
-          <p data-i18n="p1_desc">Check for injuries, review ICE cards, secure warmth and emergency radio.</p>
+          <strong data-i18n="p1_title">Оценка и подслон (0–3 ч.)</strong>
+          <p data-i18n="p1_desc">Проверете за травми, прегледайте ICE картите, осигурете топлина и радио.</p>
         </div>
         <div class="phase-item">
           <span class="phase-tag">3 – 24 h</span>
-          <strong data-i18n="p2_title">Water &amp; Comms (3–24 hrs)</strong>
-          <p data-i18n="p2_desc">Ensure at least 3L water per person/day. Conserve phone battery (airplane mode + offline maps).</p>
+          <strong data-i18n="p2_title">Вода и комуникации (3–24 ч.)</strong>
+          <p data-i18n="p2_desc">Осигурете поне 3 л вода на човек/ден. Пестете батерията (самолетен режим + офлайн карти).</p>
         </div>
         <div class="phase-item">
           <span class="phase-tag">24 – 72 h</span>
-          <strong data-i18n="p3_title">Food, Hygiene &amp; Evacuation (24–72 hrs)</strong>
-          <p data-i18n="p3_desc">Ration calories, monitor official channels, and keep documents in a waterproof pouch.</p>
+          <strong data-i18n="p3_title">Храна, хигиена и евакуация (24–72 ч.)</strong>
+          <p data-i18n="p3_desc">Разпределете калориите, следете официалните канали и дръжте документите във водоустойчив плик.</p>
         </div>
       </div>
     </section>
   </main>
 
   <!-- UNIVERSAL EDIT / ADD ITEM MODAL -->
-  <div id="itemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div id="itemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modalHeading">Edit Item</h3>
+        <h3 id="modalHeading">Редакция на артикул</h3>
         <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close">✕</button>
       </div>
       <form id="itemModalForm">
@@ -294,22 +308,22 @@
         <input type="hidden" id="modItemId" />
 
         <label id="modCategoryWrap" class="hidden">
-          <span data-i18n="lbl_category">Category / Backpack</span>
+          <span data-i18n="lbl_category">Категория / Раница</span>
           <select id="modCategorySelect"></select>
         </label>
 
         <label>
-          <span data-i18n="lbl_item_name">Item Name</span>
+          <span data-i18n="lbl_item_name">Име на артикула</span>
           <input type="text" id="modTitle" required />
         </label>
 
         <div class="row-2">
           <label>
-            <span data-i18n="lbl_item_qty">Quantity / Volume</span>
-            <input type="text" id="modQty" placeholder="e.g. 2×1.5 L / 10 kg" />
+            <span data-i18n="lbl_item_qty">Количество / Обем</span>
+            <input type="text" id="modQty" placeholder="напр. 2×1.5 L / 10 кг" />
           </label>
           <label id="modCycleWrap">
-            <span data-i18n="lbl_rotate_days">Rotation Cycle (days)</span>
+            <span data-i18n="lbl_rotate_days">Период на обновяване</span>
             <select id="modCycleDays">
               <option value="90">90 days (3 mo)</option>
               <option value="180" selected>180 days (6 mo)</option>
@@ -321,18 +335,18 @@
         </div>
 
         <label id="modNextDateWrap">
-          <span data-i18n="lbl_next_rotation">Next Renewal / Expiry Date</span>
+          <span data-i18n="lbl_next_rotation">Следваща дата за проверка/подмяна</span>
           <input type="date" id="modNextDate" />
         </label>
 
         <label>
-          <span data-i18n="lbl_item_spec">Concrete Details / Notes</span>
-          <textarea id="modSpec" rows="3" placeholder="Exact brands, weights, storage place..."></textarea>
+          <span data-i18n="lbl_item_spec">Конкретни детайли / Бележки</span>
+          <textarea id="modSpec" rows="3" placeholder="Марки, грамажи, място на съхранение..."></textarea>
         </label>
 
         <div class="modal-actions">
-          <button type="button" class="btn btn-danger-outline" id="btnDeleteItem">🗑️ <span data-i18n="btn_delete">Delete</span></button>
-          <button type="submit" class="btn btn-primary">💾 <span data-i18n="btn_save">Save</span></button>
+          <button type="button" class="btn btn-danger-outline" id="btnDeleteItem">🗑️ <span data-i18n="btn_delete">Изтрий</span></button>
+          <button type="submit" class="btn btn-primary">💾 <span data-i18n="btn_save">Запази</span></button>
         </div>
       </form>
     </div>
