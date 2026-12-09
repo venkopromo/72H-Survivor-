@@ -168,6 +168,24 @@ textarea{font:13px/1.5 var(--mono);resize:vertical}
 .meta{display:grid;gap:4px;min-width:0;flex:1}
 .t{font-weight:700;color:#fff;font-size:14.5px;line-height:1.3}
 .n{font:11.5px var(--mono);color:var(--mu);line-height:1.35}
+.badge-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;
+  padding:4px 9px;border-radius:8px;
+  background:rgba(56,189,248,0.12);color:var(--sky);
+  border:1px solid rgba(56,189,248,0.32);
+}
+.ice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.ice-grid{grid-template-columns:1fr}}
+.phase-card{
+  background:rgba(0,0,0,0.42);border-left:3px solid var(--org);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;display:grid;gap:4px;
+}
+.phase-card.grn{border-left-color:var(--ol)}
+.phase-card.sky{border-left-color:var(--sky)}
+.phase-card.red{border-left-color:var(--red)}
 .shop-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .shop-link{
   display:inline-flex;align-items:center;gap:4px;
@@ -548,15 +566,40 @@ dialog p{margin:0 0 16px}
     </div>
   </section>
 
-  <!-- TAB 4: STORES & OFFLINE APPS -->
+  <!-- TAB 4: UNIVERSAL PREP HUB (ICE CARD, 72H TIMELINE, OFFLINE PHONE SETUP) -->
   <section id="v-gear" class="view">
     <div class="card stack">
-      <div>
-        <div class="lbl org" id="ui-shops-lbl">🛒 Къде да купим екипировката</div>
-        <b style="font-size:16px;color:#fff" id="ui-shops-title">Проверени магазини (CZ / BG / EU)</b>
+      <div class="row">
+        <div>
+          <div class="lbl org" id="ui-ice-lbl">🪪 ОФЛАЙН ЛИЧЕН & ВЕТЕРИНАРЕН ПАСПОРТ (ICE)</div>
+          <b style="font-size:16px;color:#fff" id="ui-ice-title">Аварийна карта: Семейство & Чихуахуа 🐕</b>
+        </div>
+        <button class="btn sm org" onclick="toggleIceEdit()" id="btn-ice-edit">✏️ Редактирай</button>
       </div>
-      <p class="muted sm" style="margin:0" id="ui-shops-desc">Директни линкове към магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.</p>
-      <div class="store-grid" id="storeGrid"></div>
+      <p class="muted sm" style="margin:0" id="ui-ice-desc">Съхранява се 100% локално на телефона. Покажете го на спасители, лекари или гранични власти без интернет.</p>
+      <div id="ice-view" class="stack"></div>
+      <div id="ice-form" class="stack" style="display:none">
+        <div class="ice-grid">
+          <input id="ice-p1" placeholder="Човек 1 (Име, кръвна група, алергии)">
+          <input id="ice-p2" placeholder="Човек 2 (Име, кръвна група, алергии)">
+          <input id="ice-dog" placeholder="Куче (Име, порода, микрочип №, ваксини)">
+          <input id="ice-contacts" placeholder="Спешни контакти / Ветеринар 24/7">
+          <input id="ice-rally" placeholder="Сборен пункт 1 (Близък) / Пункт 2 (Извън града)">
+          <input id="ice-meds" placeholder="Важни медикаменти / Дозировки">
+        </div>
+        <div class="row end">
+          <button class="btn sm" onclick="toggleIceEdit(false)" id="ui-ice-cancel">Отказ</button>
+          <button class="btn org sm" onclick="saveIce()" id="ui-ice-save">💾 Запази картата</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <div>
+        <div class="lbl sky" id="ui-plan-lbl">⏱ УНИВЕРСАЛЕН ПЛАН ЗА ДЕЙСТВИЕ</div>
+        <b style="font-size:16px;color:#fff" id="ui-plan-title">Хронология на първите 72 часа</b>
+      </div>
+      <div class="stack" id="timelineList"></div>
     </div>
 
     <div class="card stack">
@@ -586,6 +629,28 @@ dialog p{margin:0 0 16px}
     </div>
 
     <div class="card stack">
+      <div class="row">
+        <b id="ui-calc-title">💧 Калкулатор за вода и храна (Офлайн)</b>
+        <span class="tag">2+1 🐕</span>
+      </div>
+      <div class="grid2">
+        <div>
+          <label class="lbl" id="ui-calc-days-lbl">Брой дни (1–14)</label>
+          <input id="calcDays" type="number" min="1" max="30" value="3" oninput="updateRationCalc()" style="margin-top:4px">
+        </div>
+        <div>
+          <label class="lbl" id="ui-calc-mode-lbl">Режим</label>
+          <select id="calcMode" onchange="updateRationCalc()" style="margin-top:4px">
+            <option value="normal" id="ui-mode-norm">Нормален (2.5 л/човек)</option>
+            <option value="ration" id="ui-mode-rat">Икономичен (1.5 л/човек)</option>
+            <option value="heat" id="ui-mode-heat">Жега / Преход (3.5 л/човек)</option>
+          </select>
+        </div>
+      </div>
+      <div class="nav-metrics" id="calcResult"></div>
+    </div>
+
+    <div class="card stack">
       <div class="row"><b id="ui-radio-title">📻 План за радиовръзка (PMR446)</b><span class="tag" id="ui-radio-tag">БЕЗ ЛИЦЕНЗ</span></div>
       <p class="muted sm" style="margin:0" id="ui-radio-desc">При срив на GSM мрежите използвайте предварително уговорени канали:</p>
       <div class="grid2 mono">
@@ -598,9 +663,11 @@ dialog p{margin:0 0 16px}
     <div class="card stack">
       <div class="row">
         <b id="ui-notes-title">📓 Авариен бележник (офлайн)</b>
-        <div style="display:flex;gap:8px;align-items:center">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <span id="saved" class="mono sm green">ЗАПАЗЕНО</span>
-          <button class="btn sm" onclick="exportBackup()" id="ui-btn-backup">💾 Backup</button>
+          <button class="btn sm" onclick="exportBackup()" id="ui-btn-backup">💾 Export</button>
+          <button class="btn sm" onclick="$('impFile').click()" id="ui-btn-import">📂 Import</button>
+          <input id="impFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
         </div>
       </div>
       <textarea id="notes" rows="6" oninput="saveNotes()"></textarea>
@@ -613,7 +680,7 @@ dialog p{margin:0 0 16px}
   <button id="tab-list" class="on" onclick="tab('list')"><span>📋</span><span id="ui-nav-list">Комплект</span></button>
   <button id="tab-map" onclick="tab('map')"><span>🗺️</span><span id="ui-nav-map">Карти</span></button>
   <button id="tab-proto" onclick="tab('proto')"><span>🩺</span><span id="ui-nav-proto">Протокол</span></button>
-  <button id="tab-gear" onclick="tab('gear')"><span>🛒</span><span id="ui-nav-gear">Магазини</span></button>
+  <button id="tab-gear" onclick="tab('gear')"><span>🎒</span><span id="ui-nav-gear">Подготовка</span></button>
   <button id="tab-em" onclick="tab('em')"><span>🚨</span><span id="ui-nav-em">Авариен</span></button>
 </nav>
 
@@ -749,9 +816,24 @@ const I18N = {
     setStart: "🚩 Старт",
     setDest: "🎯 Цел",
     elevLbl: "Надм. вис.",
-    shopsLbl: "🛒 Къде да купим екипировката",
-    shopsTitle: "Проверени магазини (CZ / BG / EU)",
-    shopsDesc: "Директни линкове към магазини за туристическа екипировка, аптечка, батерии и аксесоари за чихуахуа.",
+    iceLbl: "🪪 ОФЛАЙН ЛИЧЕН & ВЕТЕРИНАРЕН ПАСПОРТ (ICE)",
+    iceTitle: "Аварийна карта: Семейство & Чихуахуа 🐕",
+    iceDesc: "Съхранява се 100% локално на телефона. Покажете го на спасители, лекари или гранични власти без интернет.",
+    iceEdit: "✏️ Редактирай",
+    iceCancel: "Отказ",
+    iceSave: "💾 Запази картата",
+    iceSavedToast: "Аварийната карта е запазена офлайн!",
+    planLbl: "⏱ УНИВЕРСАЛЕН ПЛАН ЗА ДЕЙСТВИЕ",
+    planTitle: "Хронология на първите 72 часа",
+    calcTitle: "💧 Калкулатор за вода и храна (Офлайн)",
+    calcDaysLbl: "Брой дни (1–30)",
+    calcModeLbl: "Режим",
+    modeNorm: "Нормален (2.5 л/човек)",
+    modeRat: "Икономичен (1.5 л/човек)",
+    modeHeat: "Жега / Преход (3.5 л/човек)",
+    toastImportOk: "Данните са възстановени успешно!",
+    toastImportErr: "Невалиден резервен файл (.json)",
+    importLabel: "📂 Import",
     appsLbl: "📱 Подготовка на смартфона",
     appsTitle: "7 задължителни офлайн инструмента",
     appsDesc: "Инсталирайте ги предварително и изтеглете офлайн данните, докато има интернет:",
@@ -769,7 +851,7 @@ const I18N = {
     notesTitle: "📓 Авариен бележник (офлайн)",
     notesSaved: "ЗАПАЗЕНО",
     notesPh: "• Микрочип № на чихуахуато: …\n• Сборен пункт при евакуация: …\n• Телефони на близки и денонощен ветеринар: …\n• Кръвни групи и алергии: …",
-    navList: "Комплект", navMap: "Карти", navProto: "Протокол", navGear: "Магазини", navEm: "Авариен",
+    navList: "Комплект", navMap: "Карти", navProto: "Протокол", navGear: "Подготовка", navEm: "Авариен",
     dlgAddTitle: "Нов артикул",
     phName: "Име (напр. Батерии AA)",
     phNote: "Бележка (по желание)",
@@ -831,9 +913,24 @@ const I18N = {
     setStart: "🚩 Set Start",
     setDest: "🎯 Set Target",
     elevLbl: "Elev.",
-    shopsLbl: "🛒 Where to Buy Gear",
-    shopsTitle: "Trusted Stores (CZ / BG / EU)",
-    shopsDesc: "Direct links to trusted retailers for outdoor survival gear, first-aid kits, power banks, and Chihuahua travel gear.",
+    iceLbl: "🪪 OFFLINE PERSONAL & VET PASSPORT (ICE)",
+    iceTitle: "Emergency Card: Family & Chihuahua 🐕",
+    iceDesc: "Stored 100% locally on your device. Show to rescuers, medics, or border officials with zero internet.",
+    iceEdit: "✏️ Edit",
+    iceCancel: "Cancel",
+    iceSave: "💾 Save Card",
+    iceSavedToast: "Emergency card saved offline!",
+    planLbl: "⏱ UNIVERSAL ACTION PLAN",
+    planTitle: "First 72 Hours Timeline",
+    calcTitle: "💧 Water & Calorie Ration Calculator (Offline)",
+    calcDaysLbl: "Days (1–30)",
+    calcModeLbl: "Conditions",
+    modeNorm: "Normal (2.5 L/adult)",
+    modeRat: "Rationed (1.5 L/adult)",
+    modeHeat: "Heat / Marching (3.5 L/adult)",
+    toastImportOk: "Backup restored successfully!",
+    toastImportErr: "Invalid backup file (.json)",
+    importLabel: "📂 Import",
     appsLbl: "📱 Smartphone Readiness",
     appsTitle: "7 Essential Offline Tools",
     appsDesc: "Install these ahead of time and download offline data while internet is available:",
@@ -851,7 +948,7 @@ const I18N = {
     notesTitle: "📓 Emergency Notebook (Offline)",
     notesSaved: "SAVED",
     notesPh: "• Chihuahua microchip #: …\n• Evacuation rally point: …\n• Family & 24/7 vet phone numbers: …\n• Blood types & allergies: …",
-    navList: "Kit", navMap: "Maps", navProto: "Protocol", navGear: "Stores", navEm: "Emergency",
+    navList: "Kit", navMap: "Maps", navProto: "Protocol", navGear: "Prep", navEm: "Emergency",
     dlgAddTitle: "New Item",
     phName: "Item name (e.g. AA Batteries)",
     phNote: "Note (optional)",
@@ -1020,6 +1117,7 @@ function setProtoSub(sub) {
   activeProtoSub = sub;
   ['scene','items','med'].forEach(k => $('sub-' + k).classList.toggle('on', k === sub));
   renderProtocol();
+updateRationCalc();
 }
 
 function renderStepsHtml(steps) {
@@ -1074,7 +1172,7 @@ function renderProtocol() {
         </div>
         <span class="go-pill">?</span>
       </div>
-      <div class="shop-strip">${p.unattPlaces.map(pl => `<span class="shop-link">${esc(pl)}</span>`).join('')}</div>
+      <div class="badge-strip">${p.unattPlaces.map(pl => `<span class="tag-pill">${esc(pl)}</span>`).join('')}</div>
       <div class="step-card">
         <b style="color:#fff">${esc(p.unattWhatTitle)}</b>
         <ul class="bullet-list">${p.unattWhat.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -1144,175 +1242,153 @@ function renderProtocol() {
 const BASE = [
   [0,'bag1',
     {bg:'Питейна вода — 12–18 л',en:'Drinking water — 12–18 L'},
-    {bg:'3 дни × 2 души (бутилки 0,5 л / 1,5 л)',en:'3 days × 2 adults (0.5 L / 1.5 L bottles)'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vak+na+vodu','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=balena+voda',''],['eMAG BG','https://www.emag.bg/search/kanistra+za+voda','']]
+    {bg:'3 дни × 2 души (бутилки 0,5 л / 1,5 л + таблетки за пречистване)',en:'3 days × 2 adults (0.5 L / 1.5 L bottles + purification tablets)'}
   ],
   [0,'bag1',
     {bg:'Вода за кучето — 1–3 л',en:'Dog drinking water — 1–3 L'},
-    {bg:'200–300 мл/ден + резерв',en:'200–300 ml/day + reserve'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=cestovni+lahev+pro+psa','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=cestovni+lahev','pet']]
+    {bg:'200–300 мл/ден + резерв',en:'200–300 ml/day + reserve'}
   ],
   [0,'bag1',
     {bg:'Консерви и готова храна (6–8 бр.)',en:'Canned & ready-to-eat meals (6–8)'},
-    {bg:'Месо, риба, боб с лесно отваряне',en:'Meat, fish, beans with pull-tab'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=lyofilizovana+strava','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=hotova+jidla+na+cesty','']]
+    {bg:'Месо, риба, боб с лесно отваряне (без нужда от готвене)',en:'Meat, fish, beans with pull-tab (no cooking required)'}
   ],
   [0,'bag2',
     {bg:'Сурови ядки, крекери и протеинови барчета',en:'Raw nuts, crackers & protein bars'},
-    {bg:'500 г ядки + 6–8 барчета за енергия',en:'500 g nuts + 6–8 energy bars'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=energeticke+tycinky','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=orechy+a+susene+ovoce','']]
+    {bg:'500 г ядки + 6–8 барчета за бърза енергия',en:'500 g nuts + 6–8 energy bars for quick calories'}
   ],
   [0,'bag2',
     {bg:'Храна за чихуахуа (300–400 г + паучове)',en:'Chihuahua food (300–400 g + pouches)'},
-    {bg:'В плътен плик с цип + лакомства за успокоение',en:'In zip-lock bag + calming treats'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=granule+civava','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=chihuahua','pet'],['ZooMall BG','https://zoomall.bg/search?q=chihuahua','pet']]
+    {bg:'В плътен плик с цип + лакомства за успокоение',en:'In zip-lock bag + calming treats'}
   ],
   [1,'bag2',
-    {bg:'Аптечка за първа помощ',en:'First aid kit'},
-    {bg:'Стерилни марли, бинт, лепенки, дезинфектант, ножичка',en:'Sterile gauze, bandages, plasters, antiseptic, scissors'},
-    [['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=autolekarnicka','pharma'],['BENU CZ','https://www.benu.cz/vyhledavani?q=lekarnicka','pharma'],['Decathlon CZ','https://www.decathlon.cz/search?Ntt=lekarnicka','outdoor']]
+    {bg:'Аптечка за първа помощ + турникет / марли',en:'First aid kit + tourniquet / sterile gauze'},
+    {bg:'Стерилни марли, еластичен бинт, лепенки, дезинфектант, ножичка, ръкавици',en:'Sterile gauze, elastic bandage, plasters, antiseptic, shears, gloves'}
   ],
   [1,'bag2',
     {bg:'Лични лекарства (за 7–10 дни)',en:'Personal medications (7–10 days)'},
-    {bg:'Хронични лекарства + копие от рецептите',en:'Chronic meds + prescription copies'},
-    [['Dr.Max CZ','https://www.drmax.cz/','pharma'],['BENU CZ','https://www.benu.cz/','pharma']]
+    {bg:'Хронични лекарства + копие от рецептите',en:'Chronic meds + prescription copies'}
   ],
   [1,'bag2',
     {bg:'Общи лекарства (болка, стомах, алергия)',en:'General meds (pain, stomach, allergy)'},
-    {bg:'Обезболяващи, против диария, антихистамин',en:'Painkillers, anti-diarrheal, antihistamine'},
-    [['Dr.Max CZ','https://www.drmax.cz/','pharma'],['Remedium BG','https://remedium.bg/','pharma']]
+    {bg:'Обезболяващи, против диария, антихистамин, електролити',en:'Painkillers, anti-diarrheal, antihistamine, electrolytes'}
   ],
   [1,'bag2',
     {bg:'Санитарни материали и маски FFP2/FFP3',en:'Sanitary supplies & FFP2/FFP3 masks'},
-    {bg:'4 маски, мокри кърпички, гел за ръце, сапун, торбички',en:'4 masks, wet wipes, hand sanitizer, soap, waste bags'},
-    [['dm drogerie CZ','https://www.dm.cz/search?query=vlhcene+ubrousky','pharma'],['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=ffp2','pharma']]
+    {bg:'4 маски, мокри кърпички, гел за ръце, сапун, торбички',en:'4 masks, wet wipes, hand sanitizer, soap, waste bags'}
   ],
   [2,'bag2',
     {bg:'2 фенера или челника + резервни батерии',en:'2 flashlights or headlamps + spare batteries'},
-    {bg:'По един за всеки (LED с дълъг живот)',en:'One per person (long-runtime LED)'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=celovka','outdoor'],['Alza.cz','https://www.alza.cz/celovky/18854572.htm','']]
+    {bg:'По един за всеки (LED с дълъг живот)',en:'One per person (long-runtime LED)'}
   ],
   [2,'bag2',
     {bg:'2 заредени Power Bank (20 000 mAh) + кабели',en:'2 charged Power Banks (20,000 mAh) + cables'},
-    {bg:'За телефоните на двамата (USB-C / Lightning)',en:'For both phones (USB-C / Lightning)'},
-    [['Alza.cz','https://www.alza.cz/powerbanky/18854166.htm',''],['Datart CZ','https://www.datart.cz/powerbanky.html',''],['eMAG BG','https://www.emag.bg/vynshni-baterii/c','']]
+    {bg:'За телефоните на двамата (USB-C / Lightning)',en:'For both phones (USB-C / Lightning)'}
   ],
   [2,'bag2',
     {bg:'Уоки-токи PMR446 (2 бр.)',en:'PMR446 Walkie-Talkies (pair)'},
-    {bg:'Без лиценз • Канали CH 01 и CH 08',en:'License-free • Channels CH 01 & CH 08'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vysilacky','outdoor'],['Alza.cz','https://www.alza.cz/vysilacky/18850213.htm','']]
+    {bg:'Без лиценз в цяла Европа • Канали CH 01 и CH 08',en:'License-free across Europe • Channels CH 01 & CH 08'}
   ],
   [2,'bag1',
     {bg:'Аварийно радио с динамо и солар (FM/AM)',en:'Dynamo & solar emergency radio (FM/AM)'},
-    {bg:'За официални съобщения без интернет и ток',en:'For official broadcasts without power/internet'},
-    [['Alza.cz','https://www.alza.cz/search.htm?exps=dynamo+radio',''],['Amazon DE','https://www.amazon.de/s?k=kurbelradio+notfall','']]
+    {bg:'За официални съобщения без интернет и ток',en:'For official broadcasts without power/internet'}
   ],
   [3,'bag2',
     {bg:'Лични документи + копия във водоустойчив плик',en:'IDs, passports & copies in waterproof pouch'},
-    {bg:'ЛК, паспорти, шофьорски книжки, нотариални актове',en:'ID cards, passports, driver licenses, deeds'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=vodotesne+pouzdro','outdoor'],['Alza.cz','https://www.alza.cz/search.htm?exps=vodotesne+pouzdro+na+doklady','']]
+    {bg:'ЛК, паспорти, шофьорски книжки, застраховки, нотариални актове',en:'ID cards, passports, driver licenses, insurance, deeds'}
   ],
   [3,'bag2',
     {bg:'Пари в брой (дребни банкноти и монети)',en:'Cash in small bills & coins'},
-    {bg:'Разделени на две места (EUR / CZK / BGN)',en:'Split in two places (CZK / EUR / BGN)'},
-    []
+    {bg:'Разделени на две места (EUR и местна валута)',en:'Split in two places (EUR & local currency)'}
   ],
   [3,'bag2',
     {bg:'Хартиена карта, контакти и 2 комплекта ключове',en:'Paper map, contacts & 2 sets of spare keys'},
-    {bg:'Сборен пункт, телефони на близки и ветеринар',en:'Rally point, family & vet phone numbers'},
-    []
+    {bg:'Сборен пункт, телефони на близки и денонощен ветеринар',en:'Rally point, family & 24/7 vet phone numbers'}
   ],
   [4,'bag1',
     {bg:'Термоодеяла / спасителни фолиа (3 бр.)',en:'Emergency thermal blankets (3 pcs)'},
-    {bg:'2 за двамата + 1 за чантата на чихуахуато',en:'2 for adults + 1 to wrap Chihuahua carrier'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=izotermicka+folie','outdoor'],['Dr.Max CZ','https://www.drmax.cz/vyhledavani?q=izotermicka+folie','pharma']]
+    {bg:'2 за двамата + 1 за чантата на чихуахуато',en:'2 for adults + 1 to wrap Chihuahua carrier'}
   ],
   [4,'bag1',
     {bg:'Топли дрехи, термобельо и 2 дъждобрана',en:'Warm clothes, thermal layers & 2 raincoats'},
-    {bg:'По 3 чифта бельо, топли чорапи и удобни обувки',en:'3 pairs underwear, warm socks & sturdy shoes'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=plastenka','outdoor'],['SportsDirect','https://cz.sportsdirect.com/','outdoor']]
+    {bg:'По 3 чифта бельо, топли чорапи и удобни обувки',en:'3 pairs underwear, warm socks & sturdy shoes'}
   ],
   [4,'bag1',
     {bg:'Мултитул, 2 запалки, здраво тиксо и 2 свирки',en:'Multitool, 2 lighters, duct tape & 2 whistles'},
-    {bg:'Базови инструменти за ремонт и сигнализация',en:'Essential tools for repairs & signaling'},
-    [['Decathlon CZ','https://www.decathlon.cz/search?Ntt=pistalka','outdoor'],['Alza.cz','https://www.alza.cz/multifunkcni-noze/18852846.htm','']]
+    {bg:'Базови инструменти за ремонт и звукова сигнализация',en:'Essential tools for repairs & acoustic signaling'}
   ],
   [5,'bag2',
     {bg:'Транспортна чанта / слинг за чихуахуа',en:'Chihuahua carrier bag / sling'},
-    {bg:'Задължително при стълби, тълпи и счупени стъкла',en:'Essential for stairs, crowds & broken glass'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=prepravni+taska+pro+psa','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=prepravni+taska','pet'],['ZooMall BG','https://zoomall.bg/search?q=transportna+chanta','pet']]
+    {bg:'Задължително при стълби, тълпи и счупени стъкла',en:'Essential for stairs, crowds & broken glass'}
   ],
   [5,'bag2',
     {bg:'Нагръдник, повод и медальон с телефон',en:'Harness, leash & engraved ID tag'},
-    {bg:'Нагръдникът е по-безопасен от нашийник при паника',en:'Harness is safer than a collar during panic'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=postroj+pro+civavu','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=postroj+xs','pet']]
+    {bg:'Нагръдникът е по-безопасен от нашийник при паника',en:'Harness is safer than a collar during panic'}
   ],
   [5,'bag2',
     {bg:'Ветеринарен паспорт, микрочип и снимка на кучето',en:'Vet passport, microchip # & current photo'},
-    {bg:'Копия във водоустойчив плик + ампула за паразити',en:'Copies in waterproof pouch + parasite meds'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=antiparazitika+pro+psy','pet']]
+    {bg:'Копия във водоустойчив плик + ампула за паразити',en:'Copies in waterproof pouch + parasite meds'}
   ],
   [5,'bag2',
     {bg:'Топла дрешка за чихуахуа + сгъваема купичка',en:'Warm Chihuahua sweater + collapsible bowl'},
-    {bg:'Чихуахуа изстиват много бързо при стрес и студ',en:'Chihuahuas lose body heat rapidly in stress/cold'},
-    [['Super zoo CZ','https://www.superzoo.cz/vyhledavani/?string=skladaci+miska','pet'],['Zooplus','https://www.zooplus.cz/search/results?q=oblek+pro+civavu','pet']]
+    {bg:'Чихуахуа изстиват много бързо при стрес и студ',en:'Chihuahuas lose body heat rapidly in stress/cold'}
   ]
 ];
 
-const STORES_DATA = [
-  { name: "Decathlon CZ / BG", sub: {bg:"Раници, челници, термоодеяла, дъждобрани",en:"Backpacks, headlamps, thermal blankets"}, url: "https://www.decathlon.cz/" },
-  { name: "Alza.cz / eMAG", sub: {bg:"Power Bank, уоки-токи PMR446, динамо радио",en:"Power banks, PMR446 radios, dynamo radio"}, url: "https://www.alza.cz/" },
-  { name: "Super zoo / Zooplus", sub: {bg:"Чанта за чихуахуа, нагръдник, храна, купички",en:"Chihuahua carrier, harness, food, bowls"}, url: "https://www.superzoo.cz/" },
-  { name: "Dr.Max / BENU", sub: {bg:"Аптечка, марли, дезинфектанти, лекарства",en:"First aid kits, bandages, antiseptics, meds"}, url: "https://www.drmax.cz/" }
-];
+const TIMELINE_DATA = {
+  bg: [
+    { cls: "red", phase: "0 – 2 ЧАСА • НЕЗАБАВНА РЕАКЦИЯ", title: "Оценка, безопасност и тръгване / укриване", text: "Проверете личната безопасност (CONTROL then ACT). Включете телефона на режим пестене на батерия (ниска яркост, изключен Wi-Fi/BT ако не се ползва). Напълнете допълнителни съдове с вода, докато още тече. Сложете чихуахуато в транспортната чанта." },
+    { cls: "", phase: "2 – 12 ЧАСА • СТАБИЛИЗИРАНЕ И ВРЪЗКА", title: "Радиорежим и информационна хигиена", text: "Следете официални източници по FM/AM радио. Ако мрежите са претоварени, пращайте кратки SMS вместо разговори. Включвайте уоки-токитата (CH 01 / CH 08) на всеки кръгъл час за 5 мин." },
+    { cls: "sky", phase: "12 – 48 ЧАСА • РЕЖИМ НА РЕСУРСИТЕ", title: "Разпределение на вода, топлина и хигиена", text: "Консумирайте първо нетрайните храни. Пазете топлината на тялото (слоеве дрехи + термоодеяло за кучето). Поддържайте строга хигиена с мокри кърпички и дезинфектант, за да избегнете стомашни инфекции." },
+    { cls: "grn", phase: "48 – 72 ЧАСА • ДЪЛГОСРОЧНА АДАПТАЦИЯ", title: "Евакуационен коридор или изчакване на помощ", text: "Оценете запасите от вода и батерии. При нужда от придвижване използвайте офлайн картата и компасния азимут към предварително набелязания сборен пункт." }
+  ],
+  en: [
+    { cls: "red", phase: "0 – 2 HOURS • IMMEDIATE RESPONSE", title: "Safety Check, Shelter or Evacuation", text: "Apply CONTROL then ACT. Switch phones to battery saver (low brightness, disable unused radios). Fill extra containers with tap water while pressure lasts. Place the Chihuahua in its carrier bag." },
+    { cls: "", phase: "2 – 12 HOURS • STABILIZATION & COMMS", title: "Radio Schedule & Comms Discipline", text: "Monitor official FM/AM broadcasts. If cell networks are congested, send brief SMS instead of voice calls. Turn on PMR446 radios (CH 01 / CH 08) at the top of each hour for 5 minutes." },
+    { cls: "sky", phase: "12 – 48 HOURS • RESOURCE MANAGEMENT", title: "Water Rationing, Warmth & Hygiene", text: "Eat perishable food first. Conserve body heat (layered clothing + thermal blanket around the dog carrier). Maintain strict hand hygiene to prevent illness." },
+    { cls: "grn", phase: "48 – 72 HOURS • EXTENDED ADAPTATION", title: "Route Movement or Relief Coordination", text: "Reassess water and battery reserves. If relocating, use offline maps and compass bearing toward your pre-agreed rally point." }
+  ]
+};
 
 const PHONE_APPS_DATA = [
   {
     icon: "🗺️",
     title: {bg:"1. Офлайн карти и навигация (пълна топография)",en:"1. Offline Full Topographic Maps"},
-    desc: {bg:"Organic Maps или Mapy.cz — изтеглете картите на Чехия, България, Сърбия, Унгария и Словакия предварително.",en:"Organic Maps or Mapy.cz — download CZ, BG, RS, HU, and SK maps in advance for street-level routing."},
-    links: [["Organic Maps","https://organicmaps.app/"],["Mapy.cz","https://mapy.cz/"]]
+    desc: {bg:"Organic Maps или Mapy.cz — изтеглете картите на страните по маршрута си предварително, за да имате улици и пътеки без интернет.",en:"Organic Maps or Mapy.cz — download maps of countries along your route in advance for street & trail routing without internet."}
   },
   {
     icon: "🚑",
     title: {bg:"2. Първа помощ офлайн",en:"2. Offline First Aid"},
-    desc: {bg:"Záchranka (CZ) + приложение на Червения кръст за спешни протоколи при рани, изгаряния и задушаване.",en:"Záchranka (CZ) + Red Cross First Aid app for step-by-step emergency instructions."},
-    links: [["Záchranka App","https://www.zachrankaapp.cz/"],["Red Cross","https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html"]]
+    desc: {bg:"Официално приложение на Червения кръст / Záchranka за спешни протоколи при рани, изгаряния, задавяне и шок.",en:"Official Red Cross / Záchranka emergency app for step-by-step first aid instructions offline."}
   },
   {
     icon: "📍",
-    title: {bg:"3. Точно споделяне на локация",en:"3. Exact Location Sharing"},
-    desc: {bg:"what3words — разделя света на квадрати 3×3 метра с 3 думи. Работи 100% офлайн за спасители.",en:"what3words — divides the world into 3×3 m squares with 3 words. Works 100% offline."},
-    links: [["what3words","https://what3words.com/"]]
+    title: {bg:"3. Точно споделяне на локация (3 думи)",en:"3. Exact Offline Grid Location"},
+    desc: {bg:"what3words — разделя света на квадрати 3×3 метра с 3 думи. Работи 100% офлайн за предаване на координати на спасители.",en:"what3words — divides the world into 3×3 m squares with 3 words. Works 100% offline for rescue teams."}
   },
   {
     icon: "💬",
     title: {bg:"4. Mesh чат без интернет (Bluetooth)",en:"4. Mesh Chat Without Internet"},
-    desc: {bg:"Briar или Bridgefy — изпращане на съобщения между телефони наблизо през Bluetooth/Wi-Fi Direct при срив на мрежата.",en:"Briar or Bridgefy — peer-to-peer messaging over Bluetooth/Wi-Fi when cell towers are down."},
-    links: [["Briar Project","https://briarproject.org/"]]
+    desc: {bg:"Briar или Bridgefy — изпращане на съобщения между телефони наблизо през Bluetooth/Wi-Fi Direct при срив на мобилната мрежа.",en:"Briar or Bridgefy — peer-to-peer messaging over Bluetooth/Wi-Fi Direct when cell towers are down."}
   },
   {
     icon: "💳",
-    title: {bg:"5. Достъп до пари и валути",en:"5. Money & Currency Access"},
-    desc: {bg:"Revolut / Wise + резервни банкноти в брой (защото ПОС терминалите спират без ток).",en:"Revolut / Wise + physical cash in small bills (card terminals fail during power outages)."},
-    links: [["Revolut","https://www.revolut.com/"]]
+    title: {bg:"5. Финансов резерв (Карти + Кеш)",en:"5. Financial Backup (Cards + Cash)"},
+    desc: {bg:"Мултивалутна карта + физически банкноти в дребни купюри (защото ПОС терминалите спират при липса на ток).",en:"Multi-currency card + physical cash in small bills (card terminals fail during power outages)."}
   },
   {
     icon: "📻",
-    title: {bg:"6. Официални предупреждения",en:"6. Official Alerts"},
-    desc: {bg:"Включете Cell Broadcast (Wireless Emergency Alerts) в настройките на телефона за сирени и съобщения от властите.",en:"Enable Cell Broadcast / Wireless Emergency Alerts in phone settings for government alerts."},
-    links: []
+    title: {bg:"6. Официални предупреждения (Cell Broadcast)",en:"6. Official Emergency Alerts (Cell Broadcast)"},
+    desc: {bg:"Включете Wireless Emergency Alerts / Cell Broadcast в настройките на телефона за сирени и съобщения от властите.",en:"Enable Wireless Emergency Alerts / Cell Broadcast in phone settings for government alerts."}
   },
   {
     icon: "🐕",
-    title: {bg:"7. Офлайн досие на чихуахуато",en:"7. Offline Chihuahua Profile"},
-    desc: {bg:"Снимки на ветеринарния паспорт, номер на микрочип и тази инсталирана PWA програма на началния екран.",en:"Photos of vet passport, microchip number, and this PWA installed on your home screen."},
-    links: []
+    title: {bg:"7. Офлайн досие на кучето",en:"7. Offline Dog Passport & ID"},
+    desc: {bg:"Попълнете аварийната карта по-горе и съхранете снимки на ветеринарния паспорт и микрочипа в телефона.",en:"Fill out the Emergency Card above and keep offline photos of the vet passport and microchip number."}
   }
 ];
 
 const K = 'tac72v5_eu_proto';
-const S = {lang:'bg', ch:[], cu:[], rot:'', notes:'', fromId:'bilovec', toId:'ruse'};
+const S = {lang:'bg', ch:[], cu:[], rot:'', notes:'', fromId:'bilovec', toId:'ruse', ice:{p1:'',p2:'',dog:'',contacts:'',rally:'',meds:''}};
 try { Object.assign(S, JSON.parse(localStorage.getItem(K)) || {}); } catch(e) {}
 if (!['bg','en'].includes(S.lang)) S.lang = 'bg';
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); return true; } catch(e) { return false; } };
@@ -1327,10 +1403,9 @@ function getItems() {
   const baseMapped = BASE.map((b, i) => ({
     id: 'i' + i, cat: b[0], bag: b[1],
     name: b[2][lang] || b[2].bg,
-    note: b[3][lang] || b[3].bg,
-    links: b[4] || []
+    note: b[3][lang] || b[3].bg
   }));
-  const customMapped = (S.cu || []).map(c => ({ ...c, links: [] }));
+  const customMapped = (S.cu || []).map(c => ({ ...c }));
   return [...baseMapped, ...customMapped];
 }
 
@@ -1346,6 +1421,7 @@ function setLang(l) {
   renderGazetteer();
   renderGearAndApps();
   renderProtocol();
+updateRationCalc();
 }
 
 function applyI18n() {
@@ -1378,9 +1454,21 @@ function applyI18n() {
   $('ui-m-time').textContent = d.mTime;
   $('ui-gaz-title').textContent = d.gazTitle;
   $('mapSearch').placeholder = d.mapSearchPh;
-  $('ui-shops-lbl').textContent = d.shopsLbl;
-  $('ui-shops-title').textContent = d.shopsTitle;
-  $('ui-shops-desc').textContent = d.shopsDesc;
+  $('ui-ice-lbl').textContent = d.iceLbl;
+  $('ui-ice-title').textContent = d.iceTitle;
+  $('ui-ice-desc').textContent = d.iceDesc;
+  $('btn-ice-edit').textContent = d.iceEdit;
+  $('ui-ice-cancel').textContent = d.iceCancel;
+  $('ui-ice-save').textContent = d.iceSave;
+  $('ui-plan-lbl').textContent = d.planLbl;
+  $('ui-plan-title').textContent = d.planTitle;
+  $('ui-calc-title').textContent = d.calcTitle;
+  $('ui-calc-days-lbl').textContent = d.calcDaysLbl;
+  $('ui-calc-mode-lbl').textContent = d.calcModeLbl;
+  $('ui-mode-norm').textContent = d.modeNorm;
+  $('ui-mode-rat').textContent = d.modeRat;
+  $('ui-mode-heat').textContent = d.modeHeat;
+  $('ui-btn-import').textContent = d.importLabel;
   $('ui-apps-lbl').textContent = d.appsLbl;
   $('ui-apps-title').textContent = d.appsTitle;
   $('ui-apps-desc').textContent = d.appsDesc;
@@ -1479,17 +1567,11 @@ function render(){
 
   $('list').innerHTML = L.length ? L.map(i => {
     const c = ch.has(i.id), custom = i.id[0] === 'c';
-    const linksHtml = (i.links && i.links.length)
-      ? `<div class="shop-strip" onclick="event.stopPropagation()">
-          ${i.links.map(lk => `<a class="shop-link ${lk[2]||''}" href="${lk[1]}" target="_blank" rel="noopener">🛒 ${esc(lk[0])} ↗</a>`).join('')}
-         </div>`
-      : '';
     return `<div class="item${c?' done':''}" role="button" tabindex="0" onclick="toggleItem('${i.id}')">
       <span class="box">${c ? '✓' : ''}</span>
       <span class="meta">
         <span class="t">${esc(i.name)}</span>
         <span class="n">${esc(i.note ? i.note + ' · ' : '')}${esc(dObj.cats[i.cat])} · ${esc(bagNames[i.bag])}</span>
-        ${linksHtml}
       </span>
       ${custom ? `<button class="del" aria-label="Remove" onclick="event.stopPropagation();delItem('${i.id}')">✕</button>` : ''}
     </div>`;
@@ -1752,13 +1834,68 @@ function tryGpsFix() {
   );
 }
 
+let iceEditing = false;
+function toggleIceEdit(force) {
+  iceEditing = typeof force === 'boolean' ? force : !iceEditing;
+  $('ice-form').style.display = iceEditing ? 'grid' : 'none';
+  $('ice-view').style.display = iceEditing ? 'none' : 'grid';
+  if (iceEditing) {
+    const ic = S.ice || {};
+    $('ice-p1').value = ic.p1 || '';
+    $('ice-p2').value = ic.p2 || '';
+    $('ice-dog').value = ic.dog || '';
+    $('ice-contacts').value = ic.contacts || '';
+    $('ice-rally').value = ic.rally || '';
+    $('ice-meds').value = ic.meds || '';
+  }
+}
+
+function saveIce() {
+  S.ice = {
+    p1: $('ice-p1').value.trim(),
+    p2: $('ice-p2').value.trim(),
+    dog: $('ice-dog').value.trim(),
+    contacts: $('ice-contacts').value.trim(),
+    rally: $('ice-rally').value.trim(),
+    meds: $('ice-meds').value.trim()
+  };
+  save();
+  toggleIceEdit(false);
+  renderIceCard();
+  toast(t().iceSavedToast);
+}
+
+function renderIceCard() {
+  const lang = S.lang || 'bg';
+  const ic = S.ice || {};
+  const emptyTxt = lang === 'bg' ? 'Не е попълнено (натиснете Редактирай)' : 'Not set (tap Edit)';
+  const rows = [
+    [lang === 'bg' ? '👤 Възрастен 1' : '👤 Adult 1', ic.p1],
+    [lang === 'bg' ? '👤 Възрастен 2' : '👤 Adult 2', ic.p2],
+    [lang === 'bg' ? '🐕 Чихуахуа / Чип' : '🐕 Chihuahua / Chip', ic.dog],
+    [lang === 'bg' ? '📞 ICE Контакти & Вет' : '📞 ICE Contacts & Vet', ic.contacts],
+    [lang === 'bg' ? '📍 Сборен пункт' : '📍 Rally Point', ic.rally],
+    [lang === 'bg' ? '💊 Медикаменти' : '💊 Medications', ic.meds]
+  ];
+  $('ice-view').innerHTML = `<div class="ice-grid">${rows.map(([lbl, val]) => `
+    <div class="ch">
+      <small>${esc(lbl)}</small>
+      <b style="color:${val ? '#fff' : 'var(--mu)'};font-weight:${val ? '700' : '400'}">${esc(val || emptyTxt)}</b>
+    </div>
+  `).join('')}</div>`;
+}
+
 function renderGearAndApps() {
   const lang = S.lang || 'bg';
-  $('storeGrid').innerHTML = STORES_DATA.map(st => `
-    <a class="store-btn" href="${st.url}" target="_blank" rel="noopener">
-      <b>🛒 ${esc(st.name)} ↗</b>
-      <small>${esc(st.sub[lang] || st.sub.bg)}</small>
-    </a>
+  renderIceCard();
+
+  const tl = TIMELINE_DATA[lang] || TIMELINE_DATA.bg;
+  $('timelineList').innerHTML = tl.map(item => `
+    <div class="phase-card ${item.cls}">
+      <span class="lbl org">${esc(item.phase)}</span>
+      <b style="color:#fff;font-size:14px">${esc(item.title)}</b>
+      <div class="sm" style="color:#cbd5e1">${esc(item.text)}</div>
+    </div>
   `).join('');
 
   $('phoneAppsList').innerHTML = PHONE_APPS_DATA.map(ap => `
@@ -1768,13 +1905,64 @@ function renderGearAndApps() {
         <div style="min-width:0;flex:1">
           <b style="color:#fff;font-size:14px">${esc(ap.title[lang] || ap.title.bg)}</b>
           <div class="muted sm" style="margin-top:2px">${esc(ap.desc[lang] || ap.desc.bg)}</div>
-          ${ap.links.length ? `<div class="shop-strip" style="margin-top:6px">
-            ${ap.links.map(lk => `<a class="shop-link" href="${lk[1]}" target="_blank" rel="noopener">🔗 ${esc(lk[0])} ↗</a>`).join('')}
-          </div>` : ''}
         </div>
       </div>
     </div>
   `).join('');
+}
+
+function updateRationCalc() {
+  const lang = S.lang || 'bg';
+  const days = Math.max(1, Math.min(30, parseInt($('calcDays').value, 10) || 3));
+  const mode = $('calcMode').value || 'normal';
+  const perAdult = mode === 'ration' ? 1.5 : (mode === 'heat' ? 3.5 : 2.5);
+  const waterAdults = (days * 2 * perAdult).toFixed(1);
+  const waterDog = (days * 0.3).toFixed(1);
+  const kcalTotal = days * 2 * 2100;
+  const dogFoodG = days * 110;
+
+  $('calcResult').innerHTML = `
+    <div class="metric-tile">
+      <small>${lang === 'bg' ? 'Вода (2-ма)' : 'Water (2 Adults)'}</small>
+      <b class="sky">${waterAdults} L</b>
+    </div>
+    <div class="metric-tile">
+      <small>${lang === 'bg' ? 'Калории (2-ма)' : 'Calories (2 Adults)'}</small>
+      <b class="org">${kcalTotal.toLocaleString()} kcal</b>
+    </div>
+    <div class="metric-tile">
+      <small>${lang === 'bg' ? 'Куче (Вода/Храна)' : 'Dog (Water/Food)'}</small>
+      <b class="green">${waterDog}L / ${dogFoodG}g</b>
+    </div>
+  `;
+}
+
+function importBackup(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.ch)) throw new Error('bad');
+      Object.assign(S, parsed);
+      save();
+      $('notes').value = S.notes || '';
+      applyI18n();
+      render();
+      populateMapSelects();
+      updateNav();
+      renderGazetteer();
+      renderGearAndApps();
+      renderProtocol();
+updateRationCalc();
+      toast(t().toastImportOk);
+    } catch(err) {
+      toast(t().toastImportErr);
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
 }
 
 function resetRot(){ S.rot = today(); save(); render(); toast(t().toastRot); }
@@ -1884,6 +2072,7 @@ updateNav();
 renderGazetteer();
 renderGearAndApps();
 renderProtocol();
+updateRationCalc();
 </script>
 </body>
 </html>
