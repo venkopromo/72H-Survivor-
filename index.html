@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>72h Survival & ICE Card</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <span class="pulse-dot"></span>
+          <h1>72h SURVIVAL &amp; ICE</h1>
+        </div>
+        <div class="lang-select-wrap">
+          <label for="langSelect" class="sr-only">Language</label>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">🇬🇧 English (EN)</option>
+            <option value="bg">🇧🇬 Български (BG)</option>
+            <option value="de">🇩🇪 Deutsch (DE)</option>
+            <option value="fr">🇫🇷 Français (FR)</option>
+            <option value="es">🇪🇸 Español (ES)</option>
+            <option value="it">🇮🇹 Italiano (IT)</option>
+            <option value="cs">🇨🇿 Čeština (CZ)</option>
+            <option value="pl">🇵🇱 Polski (PL)</option>
+            <option value="ro">🇷🇴 Română (RO)</option>
+            <option value="uk">🇺🇦 Українська (UK)</option>
+            <option value="ru">🇷🇺 Русский (RU)</option>
+            <option value="tr">🇹🇷 Türkçe (TR)</option>
+          </select>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ice" id="tab-ice">🆘 <span data-i18n="tab_ice">ICE Card</span></button>
+        <button class="tab-btn" data-tab="checklist" id="tab-checklist">🎒 <span data-i18n="tab_kit">72h Kit</span></button>
+        <button class="tab-btn" data-tab="timer" id="tab-timer">⏱️ <span data-i18n="tab_timer">72h Phases</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ICE CARD TAB -->
+    <section id="panel-ice" class="tab-panel active">
+      <div class="ice-banner">
+        <div>
+          <strong data-i18n="ice_alert_title">IN CASE OF EMERGENCY (ICE)</strong>
+          <p data-i18n="ice_alert_sub">Critical medical info for paramedics and first responders.</p>
+        </div>
+        <a href="tel:112" class="sos-call-btn">📞 112</a>
+      </div>
+
+      <!-- Live Preview Card -->
+      <div class="ice-card-preview" id="icePreviewCard">
+        <div class="ice-card-header">
+          <span class="ice-badge">🆘 ICE • MEDICAL ID</span>
+          <span class="blood-badge" id="prevBlood">—</span>
+        </div>
+        <h2 id="prevName" data-i18n="placeholder_name">Your Full Name</h2>
+        <div class="ice-grid">
+          <div class="ice-field">
+            <label data-i18n="lbl_dob">Date of Birth</label>
+            <div id="prevDob">—</div>
+          </div>
+          <div class="ice-field">
+            <label data-i18n="lbl_blood">Blood Type</label>
+            <div id="prevBloodText">—</div>
+          </div>
+          <div class="ice-field full">
+            <label data-i18n="lbl_allergies">⚠️ Allergies</label>
+            <div id="prevAllergies" class="danger-text">—</div>
+          </div>
+          <div class="ice-field full">
+            <label data-i18n="lbl_meds">💊 Medications / Conditions</label>
+            <div id="prevMeds">—</div>
+          </div>
+          <div class="ice-field full contact-box">
+            <label data-i18n="lbl_contact1">📞 Emergency Contact 1</label>
+            <div class="contact-row">
+              <span id="prevContact1Name">—</span>
+              <a id="prevContact1Link" href="#" class="call-pill">—</a>
+            </div>
+          </div>
+          <div class="ice-field full contact-box">
+            <label data-i18n="lbl_contact2">📞 Emergency Contact 2</label>
+            <div class="contact-row">
+              <span id="prevContact2Name">—</span>
+              <a id="prevContact2Link" href="#" class="call-pill">—</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lock Screen Generator Actions -->
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btnGenerateLockscreen">
+          📱 <span data-i18n="btn_lockscreen">Generate Lock Screen Wallpaper (PNG)</span>
+        </button>
+        <div class="row-2">
+          <button type="button" class="btn btn-secondary" id="btnToggleEditIce">
+            ✏️ <span data-i18n="btn_edit_ice">Edit Info</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btnClearIce">
+            🗑️ <span data-i18n="btn_clear_ice">Clear Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Output Preview -->
+      <div id="lockscreenOutput" class="lockscreen-box hidden">
+        <p class="hint" data-i18n="lockscreen_hint">Save the image below and set it as your phone's Lock Screen wallpaper:</p>
+        <canvas id="lockscreenCanvas" width="1080" height="2340" style="display:none;"></canvas>
+        <img id="lockscreenImg" alt="ICE Lock Screen Wallpaper" />
+        <a id="downloadLockscreen" download="ICE-LockScreen.png" class="btn btn-success full-width">
+          ⬇️ <span data-i18n="btn_download_png">Download Lock Screen PNG</span>
+        </a>
+      </div>
+
+      <!-- ICE Edit Form -->
+      <form id="iceForm" class="card-form">
+        <h3 data-i18n="form_ice_title">Edit ICE Profile (Stored Locally on Device)</h3>
+        <label>
+          <span data-i18n="lbl_fullname">Full Name</span>
+          <input type="text" id="inpName" data-i18n-placeholder="ph_fullname" placeholder="e.g. Alex Morgan" />
+        </label>
+        <div class="row-2">
+          <label>
+            <span data-i18n="lbl_dob">Date of Birth</span>
+            <input type="date" id="inpDob" />
+          </label>
+          <label>
+            <span data-i18n="lbl_blood">Blood Type</span>
+            <select id="inpBlood">
+              <option value="">—</option>
+              <option value="A+">A+ (A Rh+)</option>
+              <option value="A-">A- (A Rh-)</option>
+              <option value="B+">B+ (B Rh+)</option>
+              <option value="B-">B- (B Rh-)</option>
+              <option value="AB+">AB+ (AB Rh+)</option>
+              <option value="AB-">AB- (AB Rh-)</option>
+              <option value="0+">0+ (O Rh+)</option>
+              <option value="0-">0- (O Rh-)</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span data-i18n="lbl_allergies">Allergies (medications, food, insects)</span>
+          <input type="text" id="inpAllergies" data-i18n-placeholder="ph_allergies" placeholder="e.g. Penicillin, Peanuts, None" />
+        </label>
+        <label>
+          <span data-i18n="lbl_meds">Medical Conditions &amp; Medications</span>
+          <textarea id="inpMeds" rows="2" data-i18n-placeholder="ph_meds" placeholder="e.g. None / Asthma / Diabetes"></textarea>
+        </label>
+        <div class="row-2">
+          <label>
+            <span data-i18n="lbl_c1_name">Contact 1 (Name / Relation)</span>
+            <input type="text" id="inpC1Name" data-i18n-placeholder="ph_c1_name" placeholder="e.g. Spouse / Parent" />
+          </label>
+          <label>
+            <span data-i18n="lbl_c1_phone">Phone 1</span>
+            <input type="tel" id="inpC1Phone" placeholder="+1 234 567 890" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span data-i18n="lbl_c2_name">Contact 2 (Name / Relation)</span>
+            <input type="text" id="inpC2Name" data-i18n-placeholder="ph_c2_name" placeholder="e.g. Doctor / Friend" />
+          </label>
+          <label>
+            <span data-i18n="lbl_c2_phone">Phone 2</span>
+            <input type="tel" id="inpC2Phone" placeholder="112 / 911" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">💾 <span data-i18n="btn_save">Save Offline</span></button>
+      </form>
+    </section>
+
+    <!-- 72H CHECKLIST TAB -->
+    <section id="panel-checklist" class="tab-panel">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span data-i18n="kit_readiness">72h Go-Bag Readiness</span>
+          <strong id="kitPercent">0%</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="kitProgressFill"></div></div>
+      </div>
+      <div id="checklistContainer" class="checklist-groups"></div>
+    </section>
+
+    <!-- 72H PHASES TIMER TAB -->
+    <section id="panel-timer" class="tab-panel">
+      <div class="timer-card">
+        <h3 data-i18n="timer_title">Critical 72-Hour Countdown</h3>
+        <div class="timer-display" id="timerDisplay">72:00:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btnStartTimer">▶️ <span data-i18n="btn_start">Start</span></button>
+          <button class="btn btn-secondary" id="btnResetTimer">🔄 <span data-i18n="btn_reset">Reset</span></button>
+        </div>
+      </div>
+      <div class="phases-list">
+        <div class="phase-item">
+          <span class="phase-tag">0 – 3 h</span>
+          <strong data-i18n="p1_title">Assessment &amp; Shelter (0–3 hrs)</strong>
+          <p data-i18n="p1_desc">Check for injuries, review ICE cards, secure warmth and emergency radio.</p>
+        </div>
+        <div class="phase-item">
+          <span class="phase-tag">3 – 24 h</span>
+          <strong data-i18n="p2_title">Water &amp; Comms (3–24 hrs)</strong>
+          <p data-i18n="p2_desc">Ensure at least 3L water per person/day. Conserve phone battery (airplane mode + offline maps).</p>
+        </div>
+        <div class="phase-item">
+          <span class="phase-tag">24 – 72 h</span>
+          <strong data-i18n="p3_title">Food, Hygiene &amp; Evacuation (24–72 hrs)</strong>
+          <p data-i18n="p3_desc">Ration calories, monitor official channels, and keep documents in a waterproof pouch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
