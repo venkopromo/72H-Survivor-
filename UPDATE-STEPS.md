@@ -1,3 +1,5 @@
+# 72H Survival PWA — v3 (28 European Languages Edition)
+
 # Обновяване на GitHub репозиторито (72H-Survival-) за премахване на адресната лента
 
 1. Вземи готовия `assetlinks.json` отвътре в сваления от PWABuilder архив **`72H-Survival-Android.zip`** (той вече съдържа точния ти `sha256_cert_fingerprints` за `io.github.venkopromo.twa`).

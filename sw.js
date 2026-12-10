@@ -1,3 +1,4 @@
+/* v3 28-EU-langs */
 const CACHE_NAME = 'survival-72h-eu-v8-universal';
 const TILE_CACHE = 'survival-72h-map-tiles-v1';
 
